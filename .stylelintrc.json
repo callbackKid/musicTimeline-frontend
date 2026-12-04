@@ -1,0 +1,35 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "reportNeedlessDisables": true,
+  "rules": {
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global", "local"] }],
+    "selector-class-pattern": null,
+    "custom-property-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "media-feature-range-notation": null,
+    "import-notation": "string",
+    "alpha-value-notation": null,
+    "color-hex-length": null,
+    "no-descending-specificity": null,
+    "color-named": "never",
+    "color-no-hex": true,
+    "declaration-no-important": true,
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreProperties": ["/^--(sans|serif|display|mono)/"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/app/styles.css"],
+      "rules": {
+        "color-no-hex": null
+      }
+    }
+  ]
+}
