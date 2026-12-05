@@ -25,7 +25,7 @@ The code rules are in `CODE_STYLE.md` and are binding; follow them from the firs
 
 ## Working here
 
-- **Check UI changes in the running app**, not just with the typecheck: light and dark theme, desktop and mobile (390 px wide).
+- **Browser / screenshot checks**: do not run headless browser or screenshot checks (`driver.mjs`) automatically after edits. Run them only when the owner explicitly asks (or invokes `/run-app`, `/check-a11y`, or `/audit-app`).
 - **Tooltips**: every hover/focus hint uses `data-tooltip` (rendered by `TooltipLayer` in `src/shared/ui/TooltipLayer.tsx`), never HTML `title`.
 - **Browser storage**: read and write `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts`, and validate values read back before use.
 - **Tests**: explain, guide, and review when the owner asks about tests; don't write tests unless asked.

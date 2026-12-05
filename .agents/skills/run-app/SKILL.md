@@ -25,7 +25,7 @@ yarn dev --port 5173 --strictPort
 until curl -sf -o /dev/null http://localhost:5173/; do sleep 1; done
 ```
 
-2. Pipe steps to the driver. It runs them once per theme (light, then dark, via `colorScheme`) at 390 px wide by default:
+2. Pipe steps to the driver. It runs them once per theme (light, then dark, via `colorScheme`) at 390 px wide by default. To avoid re-prompting for command approval, write steps to a scratch file and pass it via `< file` (or reuse an existing `.steps` file) instead of inline `<<'EOF'` heredocs:
 
 ```bash
 node .agents/skills/run-app/driver.mjs <<'EOF'
