@@ -7,6 +7,7 @@
   - `yarn verify`
   - `yarn build`
   - `yarn audit --level high`
+- In GitHub (Repo → Settings → Code security), enable **Secret scanning** and **Push protection** to guard manual pushes as well.
 
 ## Unit tests (Vitest)
 
