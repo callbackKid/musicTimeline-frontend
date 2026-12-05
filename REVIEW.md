@@ -6,7 +6,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 - [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code, stale comments, and unnecessary comments on obvious code.
 - [ ] Prefer explicit, self-documenting names for variables, components, functions, and types; add comments only for complex or non-evident logic that explains **why**.
-- [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`) and keep pure logic in `lib/` or `model/`, not inside UI components.
+- [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`), keep pure logic in `lib/` or `model/`, and split oversized components into focused subcomponents and hooks.
 - [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/entities/*`.
 - [ ] Wrap fallible operations (`JSON.parse`, storage APIs, `fetch`) in `try/catch`; clean up timers, listeners, and subscriptions on unmount.
 - [ ] Check security: avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets.
@@ -14,14 +14,14 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 ## Data integrity & storage
 
-- [ ] Read cached browser state through `src/shared/lib/storage.ts` and validate unknown values before use; handle storage write failures (quota or private mode) gracefully.
+- [ ] Read cached browser state through `src/shared/lib/storage.ts` and validate unknown values (both `localStorage` and URL query parameters) before use; handle storage write failures (quota or private mode) gracefully.
 - [ ] When adding or editing catalog entries (artists, albums, years, labels, `relatedArtistIds`), verify all artist IDs are unique, every `relatedArtistIds` reference points to an existing artist, and year coverage remains intact.
 
 ## UI, theming & accessibility
 
 - [ ] Test edge states: empty search, no matching filter combination (and reset button), single-year range, multi-criteria combinations, and long artist/movement names.
 - [ ] Check desktop (`1280 px`) and phone (`390 px`) widths in both **light** and **dark** themes (no clipped controls, good contrast on genre pills and tooltips).
-- [ ] Keep styles in component `.module.css` files using CSS variables from `src/app/styles.css`, never hardcoded colours; respect `prefers-reduced-motion`.
+- [ ] Keep styles in component `.module.css` files using CSS variables from `src/app/styles.css`, never hardcoded colours (hex, named, `rgb`/`rgba`, `hsl`/`hsla`); keep Ant Design theme overrides centralized in `src/app/antdTheme.ts`; respect `prefers-reduced-motion`.
 - [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on interactive hints/icon buttons, `role="group"` / `aria-pressed` or `role="tablist"` / `aria-selected` on toggles, and keyboard navigation (`Tab`, `Enter`, `Escape` to close popovers/drawer/tooltips).
 
 ## Final verification

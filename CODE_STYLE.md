@@ -53,7 +53,8 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## React
 
-- Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file.
+- Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file; split large UI files into focused subcomponents and extract page/feature state into `model/` hooks.
+- Exception: React error boundaries (`src/app/ErrorBoundary.tsx`) use a class component as required by React.
 - Props are typed inline next to the destructuring (or via a local `Props` type); shared shapes are exported interfaces.
 - List the props a component accepts explicitly; avoid catch-all `...props` spreads.
 - Explicit `type="button"` (or `type="submit"`) on every `<button>` (`react/button-has-type`) 🤖.
@@ -68,6 +69,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 ## State and storage
 
 - `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts` 🤖. Validate values read back before using them.
+- URL query parameters (`src/features/timeline-filters/lib/urlState.ts`) are untrusted external input: parse and validate every parameter against allowed values and bounds before applying it to state.
 - Shared browser stores (such as `src/shared/lib/theme.ts`) expose a hook built on `useSyncExternalStore` and plain getters for code outside React.
 - Logic without UI lives in plain functions in `lib/` and `model/` segments so it can be tested without a browser.
 
@@ -84,7 +86,8 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - CSS and CSS Modules are linted by Stylelint (`yarn lint:css`, `.stylelintrc.json`) 🤖.
 - Theme variables, base styles, and resets live in `src/app/styles.css`.
 - Keep styles owned by a component, feature, widget, or page in a `.module.css` file beside its UI (`AlbumCard.module.css`).
-- Colours, fonts, and radii come from CSS variables defined in `src/app/styles.css` (`var(--accent-obi)`, `var(--bg-surface)`…), so both light and dark themes work; hardcoded hex/named colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖.
+- Colours, fonts, and radii come from CSS variables defined in `src/app/styles.css` (`var(--accent-obi)`, `var(--bg-surface)`…), so both light and dark themes work; hardcoded hex, named, `rgb()`/`rgba()`, and `hsl()`/`hsla()` colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖.
+- Ant Design components (`antd`) are themed once via `src/app/antdTheme.ts` and `<ConfigProvider>` in `src/app/App.tsx`, kept in sync with the light/dark tokens in `src/app/styles.css`. Import components by name (`import { Button, Drawer } from 'antd'`) for tree-shaking.
 - Dark theme tokens live once under `:root[data-theme='dark']` in `src/app/styles.css`, applied before first paint by the small inline script in `index.html` and managed by `src/shared/lib/theme.ts`.
 - Check every UI change in light and dark themes and at phone width (390 px).
 - Class names are lowercase with hyphens, named after what the element is (`album-card`, `year-scrubber`), not how it looks.

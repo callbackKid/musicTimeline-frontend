@@ -20,10 +20,10 @@ briefing() {
   else
     echo "No uncommitted changes."
   fi
-  if [ -f DEVEL/todo.md ]; then
+  if [ -f TODO.md ]; then
     echo
-    echo "Open tasks in DEVEL/todo.md (headings only; read the file for details):"
-    grep -E '^#{2,4} ' DEVEL/todo.md | sed 's/^/  /'
+    echo "Open tasks in TODO.md (headings only; read the file for details):"
+    grep -E '^#{2,4} ' TODO.md | sed 's/^/  /'
   fi
 }
 
