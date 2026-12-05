@@ -1,0 +1,228 @@
+.shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 36px;
+}
+
+.scrollControls {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 28px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.scrollNavBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.scrollArrowBtn {
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: all 140ms ease;
+}
+
+.scrollArrowBtn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+}
+
+.scroller {
+  overflow: auto;
+  max-height: calc(100vh - 280px);
+  min-height: 440px;
+  margin: 0 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerRow {
+  display: grid;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.corner {
+  position: sticky;
+  left: 0;
+  z-index: 25;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border-strong);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.cornerArrow {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.yearHead {
+  padding: 10px 8px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  border-right: 1px solid var(--border-hairline);
+}
+
+.yearHeadDecade {
+  color: var(--accent-obi);
+  font-weight: 700;
+}
+
+.yearHeadHighlighted {
+  background: var(--accent-obi-soft);
+  color: var(--accent-obi);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  border-bottom: 1px solid var(--border-hairline);
+  min-height: 92px;
+  transition: background-color 140ms ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:nth-child(even) {
+  background: var(--bg-row-stripe);
+}
+
+.laneFocused {
+  background: var(--bg-lane-focused);
+}
+
+.laneRelated {
+  background: var(--bg-lane-related);
+}
+
+.spanLine {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  border-radius: 999px;
+  opacity: 0.25;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.labelCell {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: var(--bg-surface);
+  border: none;
+  border-right: 1px solid var(--border-strong);
+  padding: 10px 12px 10px 0;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.labelCell:hover {
+  background: var(--bg-hover);
+}
+
+.accentBar {
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  flex-shrink: 0;
+}
+
+.labelContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.laneTitle {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.laneSubtitle {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spanYears {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+}
+
+.cell {
+  padding: 8px 6px;
+  border-right: 1px solid var(--border-cell);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fifthYear {
+  background: var(--bg-fifth-year);
+}
+
+.cellHighlighted {
+  background: var(--bg-year-highlight);
+}
+
+@media (max-width: 760px) {
+  .scrollControls {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .scroller {
+    margin: 0 16px;
+  }
+}

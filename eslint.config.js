@@ -1,5 +1,6 @@
 import javascript from '@eslint/js';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
+import perfectionist from 'eslint-plugin-perfectionist';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -7,9 +8,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import typescript from 'typescript-eslint';
 
-import { importSortPlugin } from './build-tools/importSort.mjs';
-
-// The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
+// The rules below enforce the checkable part of CODE_STYLE.md.
 export default [
   {
     linterOptions: {
@@ -29,11 +28,6 @@ export default [
   {
     files: ['src/**/*.tsx'],
     ...jsxA11y.flatConfigs.recommended,
-    rules: {
-      ...jsxA11y.flatConfigs.recommended.rules,
-      // dialogs, quiz questions and drills intentionally move focus with autoFocus (check-a11y/SKILL.md)
-      'jsx-a11y/no-autofocus': 'off',
-    },
   },
   {
     files: ['src/**/*.{ts,tsx,js}'],
@@ -78,12 +72,7 @@ export default [
     },
   },
   {
-    files: [
-      'api/**/*.{ts,js}',
-      'build-tools/**/*.{ts,js,mjs}',
-      '*.config.{ts,js}',
-      '.prettierrc.js',
-    ],
+    files: ['*.config.{ts,js,mjs}', '.prettierrc.js'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -91,20 +80,28 @@ export default [
     },
   },
   {
-    files: ['.agents/**/*.{ts,js,mjs}', '.codex/**/*.{ts,js,mjs}'],
-    languageOptions: {
-      globals: {
-        ...globals.node,
-        ...globals.browser,
-      },
-    },
-  },
-  {
-    plugins: { 'import-sort': importSortPlugin },
+    plugins: { perfectionist },
     rules: {
-      // imports & exports: grouped automatically, specifiers ordered types -> CONSTANTS -> functions
-      'import-sort/imports': 'error',
-      'import-sort/exports': 'error',
+      'perfectionist/sort-imports': [
+        'error',
+        {
+          type: 'natural',
+          order: 'asc',
+          internalPattern: ['^@/.*'],
+          groups: [
+            'side-effect',
+            'side-effect-style',
+            'builtin',
+            'external',
+            'internal',
+            ['parent', 'sibling', 'index'],
+            'style',
+            'unknown',
+          ],
+        },
+      ],
+      'perfectionist/sort-named-imports': ['error', { type: 'natural', order: 'asc' }],
+      'perfectionist/sort-named-exports': ['error', { type: 'natural', order: 'asc' }],
       // types are imported as types, so they never reach the bundle
       '@typescript-eslint/consistent-type-imports': [
         'error',
@@ -114,10 +111,10 @@ export default [
       '@typescript-eslint/no-non-null-assertion': 'error',
       // === everywhere; `== null` stays allowed for "null or undefined"
       eqeqeq: ['error', 'always', { null: 'ignore' }],
-      // no debug output left behind; the server may log real problems
+      // no debug output left behind; errors and warnings remain allowed for real issues
       'no-console': ['error', { allow: ['error', 'warn'] }],
-      // whole-word names; t is the translation function, a/b are the two sides of a pair
-      'id-length': ['error', { min: 2, exceptions: ['t', 'a', 'b'], properties: 'never' }],
+      // whole-word names; a and b stay allowed for comparator pairs
+      'id-length': ['error', { min: 2, exceptions: ['a', 'b'], properties: 'never' }],
       // a <button> inside a form submits it unless it says type="button"
       'react/button-has-type': 'error',
       'react/jsx-no-target-blank': [
@@ -148,7 +145,7 @@ export default [
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}', 'api/**/*.ts'],
+    files: ['src/**/*.{ts,tsx}'],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -174,6 +171,6 @@ export default [
     },
   },
   {
-    ignores: ['dist/*', 'build/*', 'node_modules/*', '.vercel/*', '**/*.d.ts'],
+    ignores: ['dist/*', 'build/*', 'node_modules/*', '**/*.d.ts'],
   },
 ];

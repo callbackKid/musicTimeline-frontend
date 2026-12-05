@@ -1,0 +1,370 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  background: var(--bg-backdrop);
+  backdrop-filter: blur(2px);
+}
+
+.drawer {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100vw);
+  height: 100%;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.closeBtn {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-paper);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.closeBtn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.obiHero {
+  display: flex;
+  background: var(--obi-canvas);
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.obiStrip {
+  width: 64px;
+  background: var(--obi-accent, var(--accent-obi));
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.obiYear {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-on-accent);
+}
+
+.obiGenre {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-on-accent);
+  opacity: 0.92;
+}
+
+.obiMain {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.obiLabel {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-muted);
+}
+
+.obiTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-on-dark);
+}
+
+.obiCredit {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-on-dark-soft);
+}
+
+.obiGenres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.obiGenreBtn {
+  border: 1px solid var(--border-on-dark);
+  background: var(--obi-chip-bg);
+  color: var(--ink-on-dark);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+
+.obiGenreBtn:hover {
+  background: var(--obi-chip-bg-hover);
+}
+
+.body {
+  padding: 20px 22px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.artistHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.artistName {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.lifespan {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.actionPill {
+  border: 1px solid var(--accent-obi);
+  background: var(--accent-obi-soft);
+  color: var(--accent-obi);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.actionPill:hover {
+  background: var(--accent-obi);
+  color: var(--ink-on-accent);
+}
+
+.facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.factRow {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.factRow dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.factRow dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.factChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.inlineLink {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: var(--accent-indigo);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inlineLink:hover {
+  color: var(--accent-obi);
+}
+
+.chip,
+.genreChip {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.chip:hover {
+  border-color: var(--accent-obi);
+  color: var(--accent-obi);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.discography {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.discographyItem {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  text-align: left;
+  padding: 9px 12px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.discographyItem:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.discographyItemActive {
+  border-color: var(--accent-obi);
+  background: var(--accent-obi-soft);
+}
+
+.discoYear {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-obi);
+  flex-shrink: 0;
+}
+
+.discoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.discoTitle {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.discoMeta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 9px 11px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+
+.relatedCard:hover {
+  border-color: var(--accent-indigo);
+  transform: translateY(-1px);
+}
+
+.relatedName {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.relatedMeta {
+  font-size: 11px;
+  color: var(--ink-muted);
+}

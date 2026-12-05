@@ -20,7 +20,10 @@
     "value-keyword-case": [
       "lower",
       {
-        "ignoreProperties": ["/^--(sans|serif|display|mono)/"]
+        "ignoreProperties": [
+          "/^--font-(sans|serif|display|mono)/",
+          "/^--(sans|serif|display|mono)/"
+        ]
       }
     ]
   },

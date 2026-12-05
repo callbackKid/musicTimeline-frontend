@@ -1,0 +1,150 @@
+/* Editorial album card displayed on both chronological and swimlane timelines. */
+
+import type { CSSProperties } from 'react';
+
+import { GENRE_META, INSTRUMENT_LABELS } from '../model/constants';
+import type { CardVisibleFields, Genre, Instrument, TimelineAlbumEntry } from '../model/types';
+
+import styles from './AlbumCard.module.css';
+
+interface AlbumCardProps {
+  entry: TimelineAlbumEntry;
+  cardFields: CardVisibleFields;
+  compact?: boolean;
+  isSelected: boolean;
+  isArtistFocused: boolean;
+  isRelated: boolean;
+  onSelect: (entry: TimelineAlbumEntry) => void;
+  onHoverArtist: (artistId: string | null) => void;
+  onFilterGenre: (genre: Genre) => void;
+  onFilterLabel: (label: string) => void;
+  onFilterInstrument: (instrument: Instrument) => void;
+}
+
+// Displays a single album release with clickable metadata tags and relation highlights.
+const AlbumCard = ({
+  entry,
+  cardFields,
+  compact = false,
+  isSelected,
+  isArtistFocused,
+  isRelated,
+  onSelect,
+  onHoverArtist,
+  onFilterGenre,
+  onFilterLabel,
+  onFilterInstrument,
+}: AlbumCardProps) => {
+  const { album, artist } = entry;
+  const primaryGenre = album.genres[0];
+  const accentColor = primaryGenre ? GENRE_META[primaryGenre].color : 'var(--accent-indigo)';
+
+  const cardClasses = [
+    styles.card,
+    compact ? styles.compact : '',
+    isSelected ? styles.selected : '',
+    isArtistFocused && !isSelected ? styles.sameArtist : '',
+    isRelated ? styles.related : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const accentStyle = { '--card-accent': accentColor } as CSSProperties;
+
+  return (
+    <article
+      className={cardClasses}
+      style={accentStyle}
+      onMouseEnter={() => onHoverArtist(artist.id)}
+      onMouseLeave={() => onHoverArtist(null)}
+    >
+      <button
+        type="button"
+        className={styles.trigger}
+        onClick={() => onSelect(entry)}
+        aria-label={`${album.title} by ${artist.artistName} (${album.year})`}
+      >
+        <div className={styles.head}>
+          <h3 className={styles.title}>{album.title}</h3>
+          {isRelated && (
+            <span className={styles.relatedPip} data-tooltip="Connected musician">
+              Related
+            </span>
+          )}
+        </div>
+
+        {cardFields.artist && <p className={styles.artist}>{artist.artistName}</p>}
+
+        {cardFields.creditedAs && album.creditedAs && album.creditedAs !== artist.artistName && (
+          <p className={styles.credited}>as {album.creditedAs}</p>
+        )}
+      </button>
+
+      {(cardFields.label || cardFields.genres || cardFields.instruments) && (
+        <div className={styles.meta}>
+          {cardFields.label && (
+            <button
+              type="button"
+              className={styles.labelBtn}
+              data-tooltip={`Filter timeline by label: ${album.label}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onFilterLabel(album.label);
+              }}
+            >
+              {album.label}
+            </button>
+          )}
+
+          {cardFields.genres && album.genres.length > 0 && (
+            <div className={styles.tags}>
+              {album.genres.map((genre) => {
+                const meta = GENRE_META[genre];
+                return (
+                  <button
+                    key={genre}
+                    type="button"
+                    className={styles.genreTag}
+                    style={{
+                      color: meta.color,
+                      backgroundColor: meta.softBg,
+                      borderColor: meta.border,
+                    }}
+                    data-tooltip={`Filter timeline by genre: ${meta.label}`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onFilterGenre(genre);
+                    }}
+                  >
+                    {meta.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {cardFields.instruments && artist.instruments.length > 0 && (
+            <div className={styles.tags}>
+              {artist.instruments.map((instrument) => (
+                <button
+                  key={instrument}
+                  type="button"
+                  className={styles.instrumentTag}
+                  data-tooltip={`Filter timeline by instrument: ${INSTRUMENT_LABELS[instrument]}`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onFilterInstrument(instrument);
+                  }}
+                >
+                  {INSTRUMENT_LABELS[instrument]}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </article>
+  );
+};
+
+export default AlbumCard;

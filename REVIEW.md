@@ -1,40 +1,29 @@
 # Code review checklist
 
-Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`, Vercel serverless functions in `api/`). Automated rules (`eslint`, `stylelint`, `prettier`, `tsc`, `steiger`, `knip`) are covered by `yarn verify`; this checklist covers what linters cannot judge.
+Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`). Automated rules (`eslint`, `stylelint`, `prettier`, `tsc`, `steiger`, `knip`) are covered by `yarn verify`; this checklist covers what linters cannot judge.
 
 ## Code & architecture
 
 - [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code and stale comments.
 - [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`) and keep pure logic in `lib/` or `model/`, not inside UI components.
-- [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/shared/ui/controls`.
-- [ ] Load secondary pages and heavy widgets lazily with `React.lazy()` + `<Suspense fallback={<PageLoading ... />}>` and error handling so the entry bundle stays within `yarn perf:budget`.
-- [ ] Wrap fallible operations (`fetch`, `JSON.parse`, token signing, storage/media APIs) in `try/catch`; guard async effects against stale responses and unmount (`alive` flag, `AbortController`, or request counter), reset loading/disabled states in `try/finally` or `catch`, and clean up timers, listeners, object URLs, and speech playback on unmount or navigation.
-- [ ] Check security and privacy: escape user-supplied URL values with `encodeURIComponent`, reject unsafe URL schemes (like `javascript:`), avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets or student content.
+- [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/entities/*`.
+- [ ] Wrap fallible operations (`JSON.parse`, storage APIs, `fetch`) in `try/catch`; clean up timers, listeners, and subscriptions on unmount.
+- [ ] Check security: avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets.
 - [ ] Keep exact versions in `package.json` (no `^` or `~`) and justify any new dependency over built-in platform APIs.
 
-## Storage, languages & AI requests
+## Data integrity & storage
 
-- [ ] Read cached data through `loadChecked` / `normalizeX` / `asFields` (with a migration on read or key version bump when shapes change), and handle storage write failures (quota or private mode) gracefully.
-- [ ] Check language identity: words, verbs, and caches do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or across documents.
-- [ ] Keep all prompts in `api/_lib/prompts.ts`; validate every server input with `text()` / `asLanguage` / `asLevels` and named limits; wrap every `api/` handler in `try/catch` ending in `fail(response, error)`; check `checkTeacher` on both client and server for teacher-only tools.
-- [ ] Avoid unnecessary paid AI requests: cache results where expected, guard against duplicate submits, and verify return visits do not re-fetch.
+- [ ] Read cached browser state through `src/shared/lib/storage.ts` and validate unknown values before use; handle storage write failures (quota or private mode) gracefully.
+- [ ] When adding or editing catalog entries (artists, albums, years, labels, `relatedArtistIds`), verify all artist IDs are unique, every `relatedArtistIds` reference points to an existing artist, and year coverage remains intact.
 
-## Forms, UI & accessibility
+## UI, theming & accessibility
 
-- [ ] Test bad inputs and states: empty string, spaces only, very long text, emojis, special characters, empty lists, loading (`WaitingFact`), and failed requests ("Try again"); disable submit while a request is in flight.
-- [ ] Check changed screens and neighbours at phone (`390 px`) and desktop (`1280 px`) widths in both light and dark themes (no sideways scroll, no clipped/overflowing controls).
-- [ ] Keep styles in component `.module.css` files using theme variables (`var(--…)`), never hardcoded colours; respect `prefers-reduced-motion`.
-- [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on icon buttons, `role="group"` + `aria-label` on toggle groups, `lang` on learned-language text and translations, keyboard navigation works.
-- [ ] Use `—` for empty values and `Intl` with the active UI locale for dates and numbers.
-
-## Translations & docs
-
-- [ ] Add every new user-facing string to all 7 interface languages (`en`, `ru`, `fr`, `de`, `es`, `pt`, `it`) via `useTranslation()` and run `npx tsx .agents/skills/audit-app/check-texts.ts`.
-- [ ] Add a News entry in `src/pages/news/model/news.ts` (and bump `LATEST_NEWS_DATE` in `src/entities/news/model/seen.ts`) for student-visible changes.
-- [ ] Update `README.md`, `TESTING.md`, or local `DEVEL/` notes when features, commands, or open tasks change.
+- [ ] Test edge states: empty search, no matching filter combination (and reset button), single-year range, multi-criteria combinations, and long artist/movement names.
+- [ ] Check desktop (`1280 px`) and phone (`390 px`) widths in both **light** and **dark** themes (no clipped controls, good contrast on genre pills and tooltips).
+- [ ] Keep styles in component `.module.css` files using CSS variables from `src/app/styles.css`, never hardcoded colours; respect `prefers-reduced-motion`.
+- [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on interactive hints/icon buttons, `role="group"` / `aria-pressed` or `role="tablist"` / `aria-selected` on toggles, and keyboard navigation (`Tab`, `Enter`, `Escape` to close popovers/drawer/tooltips).
 
 ## Final verification
 
-- [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`, `knip`) and `yarn test`; add or update unit tests (or note them in `TESTING.md`) for new pure logic or bug fixes.
-- [ ] Run `yarn build` and `yarn perf:budget` when touching startup code, routes, or dependencies.
-- [ ] Check the change in the running app (and run `check-a11y` for UI changes).
+- [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`, `knip`) and `yarn build`.
+- [ ] Check the change visually in the running app (`yarn dev`).
