@@ -72,6 +72,14 @@ export default [
     },
   },
   {
+    files: ['public/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+      },
+    },
+  },
+  {
     files: ['*.config.{ts,js,mjs}', '.prettierrc.js'],
     languageOptions: {
       globals: {
