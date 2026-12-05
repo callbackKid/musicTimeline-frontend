@@ -80,6 +80,15 @@ export default [
     },
   },
   {
+    files: ['.agents/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
+    },
+  },
+  {
     plugins: { perfectionist },
     rules: {
       'perfectionist/sort-imports': [

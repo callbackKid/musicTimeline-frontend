@@ -1,0 +1,18 @@
+# Main views and interactive states of Music Timeline, for: node .agents/skills/run-app/driver.mjs < this file
+a11y timeline-chronological
+click button Genre
+a11y timeline-swimlane-genre
+click button Instrument
+a11y timeline-swimlane-instrument
+click button Label
+a11y timeline-swimlane-label
+click button Artist
+a11y timeline-swimlane-artist
+click button Year
+a11y timeline-year-return
+---
+# Empty filter state
+fill input[type="search"] @0 zzz_no_matching_album_zzz
+wait-text NO MATCHING RELEASES
+a11y timeline-empty-state
+click button Reset all criteria
