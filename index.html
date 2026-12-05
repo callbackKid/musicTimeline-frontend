@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Japanese Jazz Timeline (1955–1981)</title>
     <script>
-      (function () {
+      (() => {
         try {
-          var stored = window.localStorage.getItem('music-timeline:theme');
-          var theme =
+          const stored = window.localStorage.getItem('music-timeline:theme');
+          const theme =
             stored === 'dark' || stored === 'light'
               ? stored
               : window.matchMedia('(prefers-color-scheme: dark)').matches
