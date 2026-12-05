@@ -1,4 +1,4 @@
-import { Button, Segmented } from 'antd';
+import { Button, Flex, Layout, Segmented, Typography } from 'antd';
 
 import type { GroupByCriterion, LayoutOrientation } from '@/features/timeline-filters';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
@@ -16,10 +16,18 @@ const Header = ({ groupBy, orientation, onOrientationChange }: HeaderProps) => {
   const nextThemeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
-    <header className={styles.masthead}>
-      <div className={styles.mastheadInner}>
-        <h1 className={styles.title}>Japanese Jazz Timeline</h1>
-        <div className={styles.mastheadMeta}>
+    <Layout.Header className={styles.masthead}>
+      <Flex
+        align="flex-end"
+        justify="space-between"
+        gap={24}
+        wrap="wrap"
+        className={styles.mastheadInner}
+      >
+        <Typography.Title level={1} className={styles.title}>
+          Japanese Jazz Timeline
+        </Typography.Title>
+        <Flex align="center" gap={12} wrap="wrap" className={styles.mastheadMeta}>
           {groupBy === 'chronological' && (
             <Segmented<LayoutOrientation>
               aria-label="Timeline layout orientation"
@@ -28,11 +36,19 @@ const Header = ({ groupBy, orientation, onOrientationChange }: HeaderProps) => {
               options={[
                 {
                   value: 'horizontal',
-                  label: <span data-tooltip="Horizontal year-by-year track">Horizontal</span>,
+                  label: (
+                    <Typography.Text data-tooltip="Horizontal year-by-year track">
+                      Horizontal
+                    </Typography.Text>
+                  ),
                 },
                 {
                   value: 'vertical',
-                  label: <span data-tooltip="Vertical editorial list">Vertical</span>,
+                  label: (
+                    <Typography.Text data-tooltip="Vertical editorial list">
+                      Vertical
+                    </Typography.Text>
+                  ),
                 },
               ]}
             />
@@ -75,9 +91,9 @@ const Header = ({ groupBy, orientation, onOrientationChange }: HeaderProps) => {
               )
             }
           />
-        </div>
-      </div>
-    </header>
+        </Flex>
+      </Flex>
+    </Layout.Header>
   );
 };
 

@@ -19,7 +19,7 @@
   box-shadow: var(--shadow-card);
 }
 
-.kicker {
+.card .kicker {
   margin: 0 0 8px;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -28,7 +28,7 @@
   color: var(--accent-obi);
 }
 
-.title {
+.card .title {
   margin: 0 0 10px;
   font-family: var(--font-serif);
   font-size: 24px;
@@ -36,7 +36,7 @@
   line-height: 1.25;
 }
 
-.copy {
+.card .copy {
   margin: 0 0 22px;
   color: var(--ink-secondary);
 }

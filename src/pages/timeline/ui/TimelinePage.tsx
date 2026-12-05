@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button, Flex, Layout, Typography } from 'antd';
 
 import { japaneseJazzArtists } from '@/entities/music';
 import { CriteriaBar, YearScrubber } from '@/features/timeline-filters';
@@ -49,17 +49,21 @@ const TimelinePage = () => {
   const renderTimelineContent = () => {
     if (filteredEntries.length === 0) {
       return (
-        <div className={styles.emptyState} role="status">
-          <p className={styles.emptyKicker}>NO MATCHING RELEASES</p>
-          <h2 className={styles.emptyTitle}>No albums match this combination of criteria</h2>
-          <p className={styles.emptyCopy}>
+        <Flex vertical align="center" className={styles.emptyState} role="status">
+          <Typography.Paragraph className={styles.emptyKicker}>
+            NO MATCHING RELEASES
+          </Typography.Paragraph>
+          <Typography.Title level={2} className={styles.emptyTitle}>
+            No albums match this combination of criteria
+          </Typography.Title>
+          <Typography.Paragraph className={styles.emptyCopy}>
             Try widening the year range or removing one of the active genre, instrument, label, or
             artist filters.
-          </p>
+          </Typography.Paragraph>
           <Button type="primary" onClick={handleResetFilters}>
             Reset all criteria
           </Button>
-        </div>
+        </Flex>
       );
     }
 
@@ -106,7 +110,7 @@ const TimelinePage = () => {
   };
 
   return (
-    <div className={styles.shell}>
+    <Layout className={styles.shell}>
       <Header groupBy={groupBy} orientation={orientation} onOrientationChange={setOrientation} />
       <CriteriaBar
         groupBy={groupBy}
@@ -128,7 +132,7 @@ const TimelinePage = () => {
         activeYear={activeYear}
         onJumpToYear={handleJumpToYear}
       />
-      <main className={styles.stage}>{renderTimelineContent()}</main>
+      <Layout.Content className={styles.stage}>{renderTimelineContent()}</Layout.Content>
       <DetailDrawer
         selection={selection}
         artistsById={artistsById}
@@ -141,7 +145,7 @@ const TimelinePage = () => {
         onFilterByLabel={(label) => applySingleFilter({ labels: [label] })}
         onFilterByMovement={(movement) => applySingleFilter({ movements: [movement] })}
       />
-    </div>
+    </Layout>
   );
 };
 

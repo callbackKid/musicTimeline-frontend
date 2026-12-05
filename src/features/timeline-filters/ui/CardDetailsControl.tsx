@@ -1,4 +1,4 @@
-import { Button, Checkbox, Popover } from 'antd';
+import { Button, Checkbox, Flex, Popover, Typography } from 'antd';
 
 import type { CardVisibleFields } from '@/entities/music';
 
@@ -23,8 +23,10 @@ const CardDetailsControl = ({ cardFields, onCardFieldsChange }: CardDetailsContr
   };
 
   const fieldsPopoverContent = (
-    <div className={styles.fieldsPopoverContent}>
-      <p className={styles.popoverHeading}>Show on album cards</p>
+    <Flex vertical gap={8} className={styles.fieldsPopoverContent}>
+      <Typography.Paragraph className={styles.popoverHeading}>
+        Show on album cards
+      </Typography.Paragraph>
       {CARD_FIELD_OPTIONS.map(([fieldKey, label]) => (
         <Checkbox
           key={fieldKey}
@@ -34,21 +36,21 @@ const CardDetailsControl = ({ cardFields, onCardFieldsChange }: CardDetailsContr
           {label}
         </Checkbox>
       ))}
-    </div>
+    </Flex>
   );
 
   return (
-    <div className={styles.controlGroup}>
-      <span className={styles.controlLabel}>Card details</span>
+    <Flex vertical gap={5}>
+      <Typography.Text className={styles.controlLabel}>Card details</Typography.Text>
       <Popover trigger="click" placement="bottomRight" content={fieldsPopoverContent}>
         <Button data-tooltip="Choose which fields appear on album cards">
-          <span>Fields</span>
-          <span className={styles.btnBadge}>
+          <Typography.Text>Fields</Typography.Text>
+          <Typography.Text className={styles.btnBadge}>
             {Object.values(cardFields).filter(Boolean).length}
-          </span>
+          </Typography.Text>
         </Button>
       </Popover>
-    </div>
+    </Flex>
   );
 };
 

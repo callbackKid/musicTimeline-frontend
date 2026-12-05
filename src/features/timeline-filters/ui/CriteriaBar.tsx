@@ -1,3 +1,4 @@
+import { Flex } from 'antd';
 import { useMemo, useState } from 'react';
 
 import {
@@ -95,8 +96,8 @@ const CriteriaBar = ({
 
   return (
     <section className={styles.panel} aria-label="Timeline criteria and filters">
-      <div className={styles.inner}>
-        <div className={`${styles.row} ${styles.rowPrimary}`}>
+      <Flex vertical gap={12} className={styles.inner}>
+        <Flex align="flex-end" justify="space-between" gap={16} wrap="wrap">
           <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
           <SearchControl value={filters.search} onChange={handleSearchChange} />
           <YearRangeControl
@@ -105,7 +106,7 @@ const CriteriaBar = ({
             onRangeChange={handleYearRangeChange}
           />
           <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
-        </div>
+        </Flex>
 
         <FilterByRow
           activeTab={activeTab}
@@ -132,7 +133,7 @@ const CriteriaBar = ({
             onResetFilters={onResetFilters}
           />
         )}
-      </div>
+      </Flex>
     </section>
   );
 };

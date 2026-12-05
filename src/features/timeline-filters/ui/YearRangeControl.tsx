@@ -1,4 +1,4 @@
-import { Select } from 'antd';
+import { Flex, Select, Typography } from 'antd';
 
 import { ALL_YEARS } from '@/entities/music';
 
@@ -22,9 +22,9 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
   };
 
   return (
-    <div className={styles.controlGroup}>
-      <span className={styles.controlLabel}>Year range</span>
-      <div className={styles.yearRangeInputs}>
+    <Flex vertical gap={5}>
+      <Typography.Text className={styles.controlLabel}>Year range</Typography.Text>
+      <Flex align="center" gap={6}>
         <Select<number>
           aria-label="Start year"
           className={styles.yearSelect}
@@ -33,9 +33,9 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
           popupMatchSelectWidth={false}
           onChange={handleYearStartChange}
         />
-        <span className={styles.rangeDash} aria-hidden="true">
+        <Typography.Text className={styles.rangeDash} aria-hidden="true">
           –
-        </span>
+        </Typography.Text>
         <Select<number>
           aria-label="End year"
           className={styles.yearSelect}
@@ -44,8 +44,8 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
           popupMatchSelectWidth={false}
           onChange={handleYearEndChange}
         />
-      </div>
-    </div>
+      </Flex>
+    </Flex>
   );
 };
 

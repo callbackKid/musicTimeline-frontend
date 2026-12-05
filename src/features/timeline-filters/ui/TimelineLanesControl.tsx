@@ -1,4 +1,4 @@
-import { Segmented } from 'antd';
+import { Flex, Segmented, Typography } from 'antd';
 
 import { GROUP_BY_OPTIONS } from '../model/constants';
 import type { GroupByCriterion } from '../model/types';
@@ -11,18 +11,18 @@ interface TimelineLanesControlProps {
 }
 
 const TimelineLanesControl = ({ groupBy, onGroupByChange }: TimelineLanesControlProps) => (
-  <div className={styles.controlGroup}>
-    <span className={styles.controlLabel}>Timeline lanes</span>
+  <Flex vertical gap={5}>
+    <Typography.Text className={styles.controlLabel}>Timeline lanes</Typography.Text>
     <Segmented<GroupByCriterion>
       aria-label="Group timeline by criterion"
       value={groupBy}
       onChange={onGroupByChange}
       options={GROUP_BY_OPTIONS.map((option) => ({
         value: option.value,
-        label: <span data-tooltip={option.description}>{option.label}</span>,
+        label: <Typography.Text data-tooltip={option.description}>{option.label}</Typography.Text>,
       }))}
     />
-  </div>
+  </Flex>
 );
 
 export default TimelineLanesControl;

@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Flex, Input } from 'antd';
 
 import styles from './CriteriaBar.module.css';
 
@@ -8,7 +8,7 @@ interface SearchControlProps {
 }
 
 const SearchControl = ({ value, onChange }: SearchControlProps) => (
-  <div className={`${styles.controlGroup} ${styles.controlSearch}`}>
+  <Flex vertical gap={5} className={styles.controlSearch}>
     <label className={styles.controlLabel} htmlFor="timeline-search">
       Search archive
     </label>
@@ -31,7 +31,7 @@ const SearchControl = ({ value, onChange }: SearchControlProps) => (
       }
       onChange={(event) => onChange(event.target.value)}
     />
-  </div>
+  </Flex>
 );
 
 export default SearchControl;

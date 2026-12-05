@@ -1,10 +1,11 @@
-import { Button, Drawer } from 'antd';
+import { Button, Descriptions, Drawer, Flex, Typography } from 'antd';
 import { type CSSProperties } from 'react';
 
 import {
   type Artist,
   type Genre,
   GENRE_META,
+  getRelatedArtistSet,
   type Instrument,
   INSTRUMENT_LABELS,
   type SelectionState,
@@ -52,15 +53,7 @@ const DetailDrawer = ({
   const primaryGenre = selectedEntry?.album.genres[0] ?? artist?.genres[0] ?? 'modal';
   const accent = GENRE_META[primaryGenre];
 
-  const relatedIds = new Set<string>(artist?.relatedArtistIds ?? []);
-  if (artist) {
-    for (const candidate of artistsById.values()) {
-      if (candidate.relatedArtistIds?.includes(artist.id)) {
-        relatedIds.add(candidate.id);
-      }
-    }
-    relatedIds.delete(artist.id);
-  }
+  const relatedIds = getRelatedArtistSet(artistsById, artist?.id ?? null);
   const relatedArtists = Array.from(relatedIds)
     .map((id) => artistsById.get(id))
     .filter((item): item is Artist => Boolean(item));
@@ -86,8 +79,8 @@ const DetailDrawer = ({
     >
       {artist && (
         <>
-          <div className={styles.topBar}>
-            <span className={styles.kicker}>LINER NOTES</span>
+          <Flex align="center" justify="space-between" className={styles.topBar}>
+            <Typography.Text className={styles.kicker}>LINER NOTES</Typography.Text>
             <Button
               size="small"
               onClick={onClose}
@@ -96,21 +89,32 @@ const DetailDrawer = ({
             >
               Close ✕
             </Button>
-          </div>
-
+          </Flex>
           {selectedEntry && (
-            <div className={styles.obiHero} style={obiStyle}>
-              <div className={styles.obiStrip}>
-                <span className={styles.obiYear}>{selectedEntry.album.year}</span>
-                <span className={styles.obiGenre}>{accent.label}</span>
-              </div>
-              <div className={styles.obiMain}>
-                <p className={styles.obiLabel}>{selectedEntry.album.label}</p>
-                <h2 className={styles.obiTitle}>{selectedEntry.album.title}</h2>
-                <p className={styles.obiCredit}>
+            <Flex className={styles.obiHero} style={obiStyle}>
+              <Flex
+                vertical
+                align="center"
+                justify="space-between"
+                gap={12}
+                className={styles.obiStrip}
+              >
+                <Typography.Text className={styles.obiYear}>
+                  {selectedEntry.album.year}
+                </Typography.Text>
+                <Typography.Text className={styles.obiGenre}>{accent.label}</Typography.Text>
+              </Flex>
+              <Flex vertical gap={6} className={styles.obiMain}>
+                <Typography.Paragraph className={styles.obiLabel}>
+                  vert {selectedEntry.album.label}
+                </Typography.Paragraph>
+                <Typography.Title level={2} className={styles.obiTitle}>
+                  {selectedEntry.album.title}
+                </Typography.Title>
+                <Typography.Paragraph className={styles.obiCredit}>
                   {selectedEntry.album.creditedAs ?? artist.artistName}
-                </p>
-                <div className={styles.obiGenres}>
+                </Typography.Paragraph>
+                <Flex wrap="wrap" gap={6} className={styles.obiGenres}>
                   {selectedEntry.album.genres.map((genre) => (
                     <button
                       key={genre}
@@ -122,20 +126,22 @@ const DetailDrawer = ({
                       {GENRE_META[genre].label}
                     </button>
                   ))}
-                </div>
-              </div>
-            </div>
+                </Flex>
+              </Flex>
+            </Flex>
           )}
 
-          <div className={styles.body}>
-            <section className={styles.section}>
-              <div className={styles.artistHeader}>
-                <div>
-                  <h3 className={styles.artistName}>{artist.artistName}</h3>
-                  <p className={styles.lifespan}>
+          <Flex vertical gap={24} className={styles.body}>
+            <Flex vertical gap={12}>
+              <Flex align="flex-start" justify="space-between" gap={12} wrap="wrap">
+                <Flex vertical>
+                  <Typography.Title level={3} className={styles.artistName}>
+                    {artist.artistName}
+                  </Typography.Title>
+                  <Typography.Paragraph className={styles.lifespan}>
                     {artist.nationality} · {lifespan}
-                  </p>
-                </div>
+                  </Typography.Paragraph>
+                </Flex>
                 <Button
                   type="primary"
                   ghost
@@ -145,116 +151,141 @@ const DetailDrawer = ({
                 >
                   Show only this artist
                 </Button>
-              </div>
+              </Flex>
 
-              <dl className={styles.facts}>
-                <div className={styles.factRow}>
-                  <dt>Scene / Movement</dt>
-                  <dd>
-                    <button
-                      type="button"
-                      className={styles.inlineLink}
-                      onClick={() => onFilterByMovement(artist.schoolOrMovement)}
-                      data-tooltip="Filter timeline by this scene or movement"
-                    >
-                      {artist.schoolOrMovement}
-                    </button>
-                  </dd>
-                </div>
-                <div className={styles.factRow}>
-                  <dt>Instruments</dt>
-                  <dd className={styles.factChips}>
-                    {artist.instruments.map((instrument) => (
+              <Descriptions
+                column={1}
+                size="small"
+                colon={false}
+                className={styles.facts}
+                styles={{
+                  label: {
+                    width: 112,
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    color: 'var(--ink-muted)',
+                  },
+                }}
+                items={[
+                  {
+                    key: 'movement',
+                    label: 'Scene / Movement',
+                    children: (
                       <button
-                        key={instrument}
+                        type="button"
+                        className={styles.inlineLink}
+                        onClick={() => onFilterByMovement(artist.schoolOrMovement)}
+                        data-tooltip="Filter timeline by this scene or movement"
+                      >
+                        {artist.schoolOrMovement}
+                      </button>
+                    ),
+                  },
+                  {
+                    key: 'instruments',
+                    label: 'Instruments',
+                    children: (
+                      <Flex wrap="wrap" gap={5}>
+                        {artist.instruments.map((instrument) => (
+                          <button
+                            key={instrument}
+                            type="button"
+                            className={styles.chip}
+                            onClick={() => onFilterByInstrument(instrument)}
+                            data-tooltip={`Filter timeline by ${INSTRUMENT_LABELS[instrument]}`}
+                          >
+                            {INSTRUMENT_LABELS[instrument]}
+                          </button>
+                        ))}
+                      </Flex>
+                    ),
+                  },
+                  {
+                    key: 'majorLabel',
+                    label: 'Major Label',
+                    children: (
+                      <button
                         type="button"
                         className={styles.chip}
-                        onClick={() => onFilterByInstrument(instrument)}
-                        data-tooltip={`Filter timeline by ${INSTRUMENT_LABELS[instrument]}`}
+                        onClick={() => onFilterByLabel(artist.majorLabel)}
+                        data-tooltip={`Filter timeline by ${artist.majorLabel}`}
                       >
-                        {INSTRUMENT_LABELS[instrument]}
+                        {artist.majorLabel}
                       </button>
-                    ))}
-                  </dd>
-                </div>
-                <div className={styles.factRow}>
-                  <dt>Major Label</dt>
-                  <dd>
-                    <button
-                      type="button"
-                      className={styles.chip}
-                      onClick={() => onFilterByLabel(artist.majorLabel)}
-                      data-tooltip={`Filter timeline by ${artist.majorLabel}`}
-                    >
-                      {artist.majorLabel}
-                    </button>
-                  </dd>
-                </div>
-                <div className={styles.factRow}>
-                  <dt>Styles</dt>
-                  <dd className={styles.factChips}>
-                    {artist.genres.map((genre) => {
-                      const meta = GENRE_META[genre];
-                      return (
-                        <button
-                          key={genre}
-                          type="button"
-                          className={styles.genreChip}
-                          style={{
-                            color: meta.color,
-                            backgroundColor: meta.softBg,
-                            borderColor: meta.border,
-                          }}
-                          data-tooltip={`Filter timeline by ${meta.label}`}
-                          onClick={() => onFilterByGenre(genre)}
-                        >
-                          {meta.label}
-                        </button>
-                      );
-                    })}
-                  </dd>
-                </div>
-              </dl>
-            </section>
+                    ),
+                  },
+                  {
+                    key: 'styles',
+                    label: 'Styles',
+                    children: (
+                      <Flex wrap="wrap" gap={5}>
+                        {artist.genres.map((genre) => {
+                          const meta = GENRE_META[genre];
+                          return (
+                            <button
+                              key={genre}
+                              type="button"
+                              className={styles.genreChip}
+                              style={{
+                                color: meta.color,
+                                backgroundColor: meta.softBg,
+                                borderColor: meta.border,
+                              }}
+                              data-tooltip={`Filter timeline by ${meta.label}`}
+                              onClick={() => onFilterByGenre(genre)}
+                            >
+                              {meta.label}
+                            </button>
+                          );
+                        })}
+                      </Flex>
+                    ),
+                  },
+                ]}
+              />
+            </Flex>
 
-            <section className={styles.section}>
-              <h4 className={styles.sectionTitle}>
+            <Flex vertical gap={12}>
+              <Typography.Title level={4} className={styles.sectionTitle}>
                 Discography in Archive ({artistEntries.length})
-              </h4>
-              <ul className={styles.discography}>
+              </Typography.Title>
+              <Flex vertical gap={6}>
                 {artistEntries.map((entry) => {
                   const isActive = selectedEntry?.key === entry.key;
                   return (
-                    <li key={entry.key}>
-                      <button
-                        type="button"
-                        className={
-                          isActive
-                            ? `${styles.discographyItem} ${styles.discographyItemActive}`
-                            : styles.discographyItem
-                        }
-                        onClick={() => onSelect({ artistId: artist.id, albumKey: entry.key })}
-                      >
-                        <span className={styles.discoYear}>{entry.album.year}</span>
-                        <span className={styles.discoInfo}>
-                          <span className={styles.discoTitle}>{entry.album.title}</span>
-                          <span className={styles.discoMeta}>
-                            {entry.album.label}
-                            {entry.album.creditedAs ? ` · ${entry.album.creditedAs}` : ''}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
+                    <button
+                      key={entry.key}
+                      type="button"
+                      className={
+                        isActive
+                          ? `${styles.discographyItem} ${styles.discographyItemActive}`
+                          : styles.discographyItem
+                      }
+                      onClick={() => onSelect({ artistId: artist.id, albumKey: entry.key })}
+                    >
+                      <Typography.Text className={styles.discoYear}>
+                        {entry.album.year}
+                      </Typography.Text>
+                      <Flex vertical gap={1}>
+                        <Typography.Text className={styles.discoTitle}>
+                          {entry.album.title}
+                        </Typography.Text>
+                        <Typography.Text className={styles.discoMeta}>
+                          {entry.album.label}
+                          {entry.album.creditedAs ? ` · ${entry.album.creditedAs}` : ''}
+                        </Typography.Text>
+                      </Flex>
+                    </button>
                   );
                 })}
-              </ul>
-            </section>
+              </Flex>
+            </Flex>
 
             {relatedArtists.length > 0 && (
-              <section className={styles.section}>
-                <h4 className={styles.sectionTitle}>
+              <Flex vertical gap={12}>
+                <Typography.Title level={4} className={styles.sectionTitle}>
                   Connected Musicians ({relatedArtists.length})
-                </h4>
+                </Typography.Title>
                 <div className={styles.relatedGrid}>
                   {relatedArtists.map((related) => (
                     <button
@@ -268,19 +299,21 @@ const DetailDrawer = ({
                         })
                       }
                     >
-                      <span className={styles.relatedName}>{related.artistName}</span>
-                      <span className={styles.relatedMeta}>
+                      <Typography.Text className={styles.relatedName}>
+                        {related.artistName}
+                      </Typography.Text>
+                      <Typography.Text className={styles.relatedMeta}>
                         {related.instruments
                           .map((instrument) => INSTRUMENT_LABELS[instrument])
                           .join(', ')}{' '}
                         · {related.albums.length} {related.albums.length === 1 ? 'album' : 'albums'}
-                      </span>
+                      </Typography.Text>
                     </button>
                   ))}
                 </div>
-              </section>
+              </Flex>
             )}
-          </div>
+          </Flex>
         </>
       )}
     </Drawer>
