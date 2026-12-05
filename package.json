@@ -16,7 +16,21 @@
     "format:check": "prettier --check .",
     "fsd": "steiger ./src",
     "knip": "knip",
+    "prepare": "husky",
     "verify": "yarn lint && yarn lint:css && yarn format:check && yarn typecheck && yarn fsd && yarn knip"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "src/**/*.css": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,html,yml,yaml}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
     "react": "19.3.1",
@@ -37,7 +51,9 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
+    "husky": "9.1.7",
     "knip": "6.51.1",
+    "lint-staged": "17.6.3",
     "prettier": "3.10.2",
     "steiger": "0.10.0",
     "stylelint": "18.2.0",
