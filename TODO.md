@@ -7,7 +7,6 @@
   - `yarn verify`
   - `yarn build`
   - `yarn audit --level high`
-- Add `.github/dependabot.yml` for weekly npm and GitHub Actions security updates.
 
 ## Unit tests (Vitest)
 
@@ -17,7 +16,3 @@
   - `src/features/timeline-filters/lib/filterEntries.ts` (`filterAlbumEntries`, `countActiveFilters`, `getVisibleYears`, `groupEntriesByYear`, `buildSwimlanes`).
   - `src/features/timeline-filters/lib/urlState.ts` (`parseTimelineUrlState`, `serializeTimelineUrlState` — invalid/unknown params, inverted year bounds, round-trip stability).
   - `src/shared/lib/storage.ts` (corrupted JSON, unavailable storage fallback).
-
-## Security headers & CSP
-
-- Configure hosting headers (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'`) when deployment target is chosen.
