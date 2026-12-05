@@ -1,11 +1,7 @@
+/* Core surface, ink, border, accent, font, and radius tokens come from src/app/antdTheme.ts. */
 :root {
   color-scheme: light;
 
-  --bg-paper: #f6f1e7;
-  --bg-surface: #fcf9f2;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #efe8da;
-  --bg-hover: #f3ecdf;
   --bg-row-stripe: rgb(246 241 231 / 0.45);
   --bg-fifth-year: rgb(239 232 218 / 0.42);
   --bg-same-artist: #fffdf8;
@@ -16,24 +12,16 @@
   --bg-year-highlight-fade: rgb(194 59 43 / 0);
   --bg-backdrop: rgb(26 23 20 / 0.36);
 
-  --ink-primary: #1a1714;
-  --ink-secondary: #5c5449;
-  --ink-muted: #7c7264;
   --ink-on-accent: #faf6ee;
   --ink-on-dark: #faf6ee;
   --ink-on-dark-muted: rgb(250 246 238 / 0.72);
   --ink-on-dark-soft: rgb(250 246 238 / 0.88);
 
-  --border-hairline: #e0d6c5;
   --border-cell: rgb(224 214 197 / 0.58);
-  --border-strong: #c9bca7;
   --border-obi-soft: #e6bfb8;
   --border-related-ring: rgb(36 73 110 / 0.45);
   --border-on-dark: rgb(250 246 238 / 0.28);
 
-  --accent-obi: #c23b2b;
-  --accent-obi-hover: #96291c;
-  --accent-obi-soft: #faeae7;
   --accent-indigo: #24496e;
   --accent-indigo-soft: #e8eef5;
 
@@ -94,22 +82,12 @@
   --genre-fusion-border: #b5d7da;
 
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
   --radius-lg: 14px;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-paper: #141210;
-  --bg-surface: #1d1a16;
-  --bg-elevated: #25211c;
-  --bg-subtle: #28231d;
-  --bg-hover: #302a23;
   --bg-row-stripe: rgb(37 33 28 / 0.55);
   --bg-fifth-year: rgb(48 42 35 / 0.55);
   --bg-same-artist: #24211b;
@@ -120,24 +98,16 @@
   --bg-year-highlight-fade: rgb(224 90 71 / 0);
   --bg-backdrop: rgb(0 0 0 / 0.62);
 
-  --ink-primary: #f2ebe0;
-  --ink-secondary: #c5baa9;
-  --ink-muted: #988d7e;
   --ink-on-accent: #141210;
   --ink-on-dark: #f6efe4;
   --ink-on-dark-muted: rgb(246 239 228 / 0.68);
   --ink-on-dark-soft: rgb(246 239 228 / 0.88);
 
-  --border-hairline: #312b24;
   --border-cell: rgb(62 55 46 / 0.58);
-  --border-strong: #4a4237;
   --border-obi-soft: #6a332b;
   --border-related-ring: rgb(110 164 214 / 0.6);
   --border-on-dark: rgb(246 239 228 / 0.25);
 
-  --accent-obi: #e05a47;
-  --accent-obi-hover: #f07665;
-  --accent-obi-soft: #361d19;
   --accent-indigo: #6ea4d6;
   --accent-indigo-soft: #1b2c3d;
 
@@ -208,13 +178,18 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-paper);
-  color: var(--ink-primary);
+  background-color: var(--bg-paper, #f6f1e7);
+  color: var(--ink-primary, #1a1714);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme='dark'] body {
+  background-color: var(--bg-paper, #141210);
+  color: var(--ink-primary, #f2ebe0);
 }
 
 button,

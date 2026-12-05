@@ -86,8 +86,8 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - CSS and CSS Modules are linted by Stylelint (`yarn lint:css`, `.stylelintrc.json`) 🤖.
 - Theme variables, base styles, and resets live in `src/app/styles.css`.
 - Keep styles owned by a component, feature, widget, or page in a `.module.css` file beside its UI (`AlbumCard.module.css`).
-- Colours, fonts, and radii come from CSS variables defined in `src/app/styles.css` (`var(--accent-obi)`, `var(--bg-surface)`…), so both light and dark themes work; hardcoded hex, named, `rgb()`/`rgba()`, and `hsl()`/`hsla()` colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖.
-- Ant Design components (`antd`) are themed once via `src/app/antdTheme.ts` and `<ConfigProvider>` in `src/app/App.tsx`, kept in sync with the light/dark tokens in `src/app/styles.css`. Import components by name (`import { Button, Drawer } from 'antd'`) for tree-shaking.
+- Shared light/dark theme tokens (surfaces, inks, borders, primary accent, sans/mono fonts, radii) have a single source of truth in `src/app/antdTheme.ts` (`THEME_PALETTES`), applied to Ant Design via `<ConfigProvider>` and mirrored onto `:root` CSS variables via `applyThemeCssVars` in `src/app/App.tsx`. Domain-specific tokens (genre palette, obi/indigo accents, shadows) live in `src/app/styles.css`.
+- Hardcoded hex, named, `rgb()`/`rgba()`, and `hsl()`/`hsla()` colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. Import Ant Design components by name (`import { Button, Drawer } from 'antd'`) for tree-shaking.
 - Dark theme tokens live once under `:root[data-theme='dark']` in `src/app/styles.css`, applied before first paint by `public/theme-init.js` and managed by `src/shared/lib/theme.ts`.
 - Check every UI change in light and dark themes and at phone width (390 px).
 - Class names are lowercase with hyphens, named after what the element is (`album-card`, `year-scrubber`), not how it looks.

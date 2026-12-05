@@ -5,139 +5,169 @@ import type { Theme } from '@/shared/lib/theme';
 const FONT_SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 const FONT_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
-const LIGHT_THEME: ThemeConfig = {
-  algorithm: antdTheme.defaultAlgorithm,
-  token: {
-    colorPrimary: '#c23b2b',
-    colorPrimaryHover: '#96291c',
-    colorPrimaryActive: '#96291c',
-    colorLink: '#c23b2b',
-    colorLinkHover: '#96291c',
-    colorLinkActive: '#96291c',
-    colorBgBase: '#f6f1e7',
-    colorBgContainer: '#fcf9f2',
-    colorBgElevated: '#ffffff',
-    colorBgLayout: '#f6f1e7',
-    colorText: '#1a1714',
-    colorTextSecondary: '#5c5449',
-    colorTextTertiary: '#7c7264',
-    colorBorder: '#e0d6c5',
-    colorBorderSecondary: '#e0d6c5',
-    fontFamily: FONT_SANS,
-    fontFamilyCode: FONT_MONO,
-    borderRadius: 6,
-    borderRadiusLG: 10,
-    borderRadiusSM: 6,
-    controlHeight: 34,
+const RADIUS_SM = 6;
+const RADIUS_MD = 10;
+const CONTROL_HEIGHT = 34;
+
+interface ThemePalette {
+  accentObi: string;
+  accentObiHover: string;
+  accentObiSoft: string;
+  bgPaper: string;
+  bgSurface: string;
+  bgElevated: string;
+  bgSubtle: string;
+  bgHover: string;
+  inkPrimary: string;
+  inkSecondary: string;
+  inkMuted: string;
+  borderHairline: string;
+  borderStrong: string;
+  segmentedTrackBg: string;
+  segmentedSelectedBg: string;
+}
+
+// Single source of truth for shared light/dark tokens consumed by both Ant Design and CSS Modules.
+const THEME_PALETTES: Record<Theme, ThemePalette> = {
+  light: {
+    accentObi: '#c23b2b',
+    accentObiHover: '#96291c',
+    accentObiSoft: '#faeae7',
+    bgPaper: '#f6f1e7',
+    bgSurface: '#fcf9f2',
+    bgElevated: '#ffffff',
+    bgSubtle: '#efe8da',
+    bgHover: '#f3ecdf',
+    inkPrimary: '#1a1714',
+    inkSecondary: '#5c5449',
+    inkMuted: '#7c7264',
+    borderHairline: '#e0d6c5',
+    borderStrong: '#c9bca7',
+    segmentedTrackBg: '#efe8da',
+    segmentedSelectedBg: '#ffffff',
   },
-  components: {
-    Button: {
-      defaultBg: '#ffffff',
-      defaultColor: '#1a1714',
-      defaultBorderColor: '#e0d6c5',
-      defaultHoverBorderColor: '#c9bca7',
-      defaultHoverColor: '#1a1714',
-      defaultHoverBg: '#f3ecdf',
-    },
-    Drawer: {
-      colorBgElevated: '#fcf9f2',
-    },
-    Input: {
-      colorBgContainer: '#ffffff',
-      hoverBorderColor: '#c9bca7',
-      activeBorderColor: '#c23b2b',
-    },
-    Popover: {
-      colorBgElevated: '#ffffff',
-    },
-    Segmented: {
-      trackBg: '#efe8da',
-      trackPadding: 3,
-      itemSelectedBg: '#ffffff',
-      itemColor: '#5c5449',
-      itemHoverColor: '#1a1714',
-      itemSelectedColor: '#1a1714',
-    },
-    Select: {
-      colorBgContainer: '#ffffff',
-      colorBgElevated: '#ffffff',
-      optionSelectedBg: '#faeae7',
-      optionSelectedColor: '#c23b2b',
-      hoverBorderColor: '#c9bca7',
-    },
-    Tag: {
-      defaultBg: '#ffffff',
-      defaultColor: '#1a1714',
-    },
+  dark: {
+    accentObi: '#e05a47',
+    accentObiHover: '#f07665',
+    accentObiSoft: '#361d19',
+    bgPaper: '#141210',
+    bgSurface: '#1d1a16',
+    bgElevated: '#25211c',
+    bgSubtle: '#28231d',
+    bgHover: '#302a23',
+    inkPrimary: '#f2ebe0',
+    inkSecondary: '#c5baa9',
+    inkMuted: '#988d7e',
+    borderHairline: '#312b24',
+    borderStrong: '#4a4237',
+    segmentedTrackBg: '#141210',
+    segmentedSelectedBg: '#302a23',
   },
 };
 
-const DARK_THEME: ThemeConfig = {
-  algorithm: antdTheme.darkAlgorithm,
-  token: {
-    colorPrimary: '#e05a47',
-    colorPrimaryHover: '#f07665',
-    colorPrimaryActive: '#f07665',
-    colorLink: '#e05a47',
-    colorLinkHover: '#f07665',
-    colorLinkActive: '#f07665',
-    colorBgBase: '#141210',
-    colorBgContainer: '#1d1a16',
-    colorBgElevated: '#25211c',
-    colorBgLayout: '#141210',
-    colorText: '#f2ebe0',
-    colorTextSecondary: '#c5baa9',
-    colorTextTertiary: '#988d7e',
-    colorBorder: '#312b24',
-    colorBorderSecondary: '#312b24',
-    fontFamily: FONT_SANS,
-    fontFamilyCode: FONT_MONO,
-    borderRadius: 6,
-    borderRadiusLG: 10,
-    borderRadiusSM: 6,
-    controlHeight: 34,
-  },
-  components: {
-    Button: {
-      defaultBg: '#25211c',
-      defaultColor: '#f2ebe0',
-      defaultBorderColor: '#312b24',
-      defaultHoverBorderColor: '#4a4237',
-      defaultHoverColor: '#f2ebe0',
-      defaultHoverBg: '#302a23',
+const buildAntdTheme = (mode: Theme): ThemeConfig => {
+  const palette = THEME_PALETTES[mode];
+
+  return {
+    algorithm: mode === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+    token: {
+      colorPrimary: palette.accentObi,
+      colorPrimaryHover: palette.accentObiHover,
+      colorPrimaryActive: palette.accentObiHover,
+      colorLink: palette.accentObi,
+      colorLinkHover: palette.accentObiHover,
+      colorLinkActive: palette.accentObiHover,
+      colorBgBase: palette.bgPaper,
+      colorBgContainer: palette.bgSurface,
+      colorBgElevated: palette.bgElevated,
+      colorBgLayout: palette.bgPaper,
+      colorText: palette.inkPrimary,
+      colorTextSecondary: palette.inkSecondary,
+      colorTextTertiary: palette.inkMuted,
+      colorBorder: palette.borderHairline,
+      colorBorderSecondary: palette.borderHairline,
+      fontFamily: FONT_SANS,
+      fontFamilyCode: FONT_MONO,
+      borderRadius: RADIUS_SM,
+      borderRadiusLG: RADIUS_MD,
+      borderRadiusSM: RADIUS_SM,
+      controlHeight: CONTROL_HEIGHT,
     },
-    Drawer: {
-      colorBgElevated: '#1d1a16',
+    components: {
+      Button: {
+        defaultBg: palette.bgElevated,
+        defaultColor: palette.inkPrimary,
+        defaultBorderColor: palette.borderHairline,
+        defaultHoverBorderColor: palette.borderStrong,
+        defaultHoverColor: palette.inkPrimary,
+        defaultHoverBg: palette.bgHover,
+      },
+      Drawer: {
+        colorBgElevated: palette.bgSurface,
+      },
+      Input: {
+        colorBgContainer: palette.bgElevated,
+        hoverBorderColor: palette.borderStrong,
+        activeBorderColor: palette.accentObi,
+      },
+      Layout: {
+        bodyBg: palette.bgPaper,
+        headerBg: palette.bgSurface,
+        headerPadding: 0,
+        headerHeight: 'auto',
+      },
+      Popover: {
+        colorBgElevated: palette.bgElevated,
+      },
+      Segmented: {
+        trackBg: palette.segmentedTrackBg,
+        trackPadding: 3,
+        itemSelectedBg: palette.segmentedSelectedBg,
+        itemColor: palette.inkSecondary,
+        itemHoverColor: palette.inkPrimary,
+        itemSelectedColor: palette.inkPrimary,
+      },
+      Select: {
+        colorBgContainer: palette.bgElevated,
+        colorBgElevated: palette.bgElevated,
+        optionSelectedBg: palette.accentObiSoft,
+        optionSelectedColor: palette.accentObi,
+        hoverBorderColor: palette.borderStrong,
+      },
+      Tag: {
+        defaultBg: palette.bgElevated,
+        defaultColor: palette.inkPrimary,
+      },
     },
-    Input: {
-      colorBgContainer: '#25211c',
-      hoverBorderColor: '#4a4237',
-      activeBorderColor: '#e05a47',
-    },
-    Popover: {
-      colorBgElevated: '#25211c',
-    },
-    Segmented: {
-      trackBg: '#141210',
-      trackPadding: 3,
-      itemSelectedBg: '#302a23',
-      itemColor: '#c5baa9',
-      itemHoverColor: '#f2ebe0',
-      itemSelectedColor: '#f2ebe0',
-    },
-    Select: {
-      colorBgContainer: '#25211c',
-      colorBgElevated: '#25211c',
-      optionSelectedBg: '#361d19',
-      optionSelectedColor: '#e05a47',
-      hoverBorderColor: '#4a4237',
-    },
-    Tag: {
-      defaultBg: '#25211c',
-      defaultColor: '#f2ebe0',
-    },
-  },
+  };
 };
+
+const LIGHT_THEME = buildAntdTheme('light');
+const DARK_THEME = buildAntdTheme('dark');
 
 export const getAntdTheme = (mode: Theme): ThemeConfig =>
   mode === 'dark' ? DARK_THEME : LIGHT_THEME;
+
+// Mirror Ant Design theme tokens onto :root CSS variables so CSS Modules share the exact same values.
+export const applyThemeCssVars = (mode: Theme): void => {
+  const palette = THEME_PALETTES[mode];
+  const rootStyle = document.documentElement.style;
+
+  rootStyle.setProperty('--bg-paper', palette.bgPaper);
+  rootStyle.setProperty('--bg-surface', palette.bgSurface);
+  rootStyle.setProperty('--bg-elevated', palette.bgElevated);
+  rootStyle.setProperty('--bg-subtle', palette.bgSubtle);
+  rootStyle.setProperty('--bg-hover', palette.bgHover);
+  rootStyle.setProperty('--ink-primary', palette.inkPrimary);
+  rootStyle.setProperty('--ink-secondary', palette.inkSecondary);
+  rootStyle.setProperty('--ink-muted', palette.inkMuted);
+  rootStyle.setProperty('--border-hairline', palette.borderHairline);
+  rootStyle.setProperty('--border-strong', palette.borderStrong);
+  rootStyle.setProperty('--accent-obi', palette.accentObi);
+  rootStyle.setProperty('--accent-obi-hover', palette.accentObiHover);
+  rootStyle.setProperty('--accent-obi-soft', palette.accentObiSoft);
+  rootStyle.setProperty('--font-sans', FONT_SANS);
+  rootStyle.setProperty('--font-mono', FONT_MONO);
+  rootStyle.setProperty('--radius-sm', `${RADIUS_SM}px`);
+  rootStyle.setProperty('--radius-md', `${RADIUS_MD}px`);
+};
