@@ -1,10 +1,7 @@
-/* Light and dark theme store backed by localStorage and data-theme on <html>. */
-
 import { useSyncExternalStore } from 'react';
 
 import { load, save } from './storage';
 
-// Supported UI color themes.
 export type Theme = 'light' | 'dark';
 
 const THEME_STORAGE_KEY = 'music-timeline:theme';
@@ -43,13 +40,10 @@ const subscribe = (listener: () => void): (() => void) => {
   };
 };
 
-// Returns the active theme synchronously for React and non-React callers.
 export const getTheme = (): Theme => currentTheme;
 
-// Switches between light and dark themes and persists the choice.
 export const toggleTheme = (): void => {
   applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 };
 
-// React hook subscribing to the current theme.
 export const useTheme = (): Theme => useSyncExternalStore(subscribe, getTheme, () => 'light');

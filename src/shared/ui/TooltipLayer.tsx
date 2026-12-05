@@ -1,5 +1,3 @@
-/* Global tooltip overlay displaying [data-tooltip] hints on hover and keyboard focus. */
-
 import { useEffect, useState } from 'react';
 
 import styles from './TooltipLayer.module.css';
@@ -33,7 +31,6 @@ const computeTooltipPosition = (target: HTMLElement, text: string): ActiveToolti
   };
 };
 
-// Renders a styled, theme-aware tooltip for any element carrying a data-tooltip attribute.
 const TooltipLayer = () => {
   const [tooltip, setTooltip] = useState<ActiveTooltip | null>(null);
 

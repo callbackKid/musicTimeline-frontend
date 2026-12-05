@@ -1,5 +1,3 @@
-/* Pure filtering, year-grouping, and swimlane construction logic. */
-
 import {
   ALL_GENRES,
   ALL_INSTRUMENTS,
@@ -13,7 +11,6 @@ import {
 
 import type { FilterState, GroupByCriterion, SwimlaneRow } from '../model/types';
 
-// Filters timeline entries against all active criteria in FilterState.
 export const filterAlbumEntries = (
   entries: TimelineAlbumEntry[],
   filters: FilterState
@@ -75,14 +72,12 @@ export const filterAlbumEntries = (
   });
 };
 
-// Returns every year inclusively between yearStart and yearEnd.
 export const getVisibleYears = (yearStart: number, yearEnd: number): number[] => {
   const start = Math.min(yearStart, yearEnd);
   const end = Math.max(yearStart, yearEnd);
   return Array.from({ length: end - start + 1 }, (_item, index) => start + index);
 };
 
-// Groups album entries into a map keyed by release year.
 export const groupEntriesByYear = (
   entries: TimelineAlbumEntry[]
 ): Map<number, TimelineAlbumEntry[]> => {
@@ -98,7 +93,6 @@ export const groupEntriesByYear = (
   return map;
 };
 
-// Counts how many individual filter criteria are currently active.
 export const countActiveFilters = (
   filters: FilterState,
   minYear: number,
@@ -143,7 +137,6 @@ const finalizeSwimlane = (
   };
 };
 
-// Organizes filtered entries into swimlane rows for genre, instrument, label, or artist views.
 export const buildSwimlanes = (
   entries: TimelineAlbumEntry[],
   criterion: Exclude<GroupByCriterion, 'chronological'>,

@@ -1,5 +1,3 @@
-/* Swimlane matrix timeline plotting releases by genre, instrument, label, or artist across years. */
-
 import { type RefObject, useRef } from 'react';
 
 import {
@@ -40,7 +38,6 @@ const YEAR_CELL_WIDTH = 176;
 const MIN_MATRIX_SCROLL_PX = 400;
 const MATRIX_SCROLL_RATIO = 0.6;
 
-// Displays a year-by-year swimlane matrix grouped by the selected criterion.
 const SwimlaneTimeline = ({
   criterion,
   years,
@@ -132,7 +129,6 @@ const SwimlaneTimeline = ({
             minWidth: `${LANE_LABEL_WIDTH + years.length * YEAR_CELL_WIDTH}px`,
           }}
         >
-          {/* Sticky year header axis */}
           <div className={styles.headerRow} style={{ gridTemplateColumns }}>
             <div className={styles.corner}>
               <span>{criterion.toUpperCase()}</span>
@@ -168,7 +164,6 @@ const SwimlaneTimeline = ({
             })}
           </div>
 
-          {/* Swimlane rows */}
           {lanes.map((lane) => {
             const firstIndex = lane.firstYear !== null ? years.indexOf(lane.firstYear) : -1;
             const lastIndex = lane.lastYear !== null ? years.indexOf(lane.lastYear) : -1;

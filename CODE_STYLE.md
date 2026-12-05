@@ -17,6 +17,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Naming
 
+- **Prefer explicit, self-explanatory names over comments**: choose descriptive names for variables, components, functions, and types so intent is clear directly from the code.
 - **Whole words** for every variable, parameter, function, and type: `album`, `artist`, `index`, `event`, `previous`, not `a`, `i`, `e`, `prev`. Short real words are fine: `id`, `key`, `url`, `row`. 🤖 for one-letter names.
 - **Exception**: `a` and `b` are allowed as the two sides of a comparator pair.
 - **No abbreviations in function and type names**: `filterAlbumEntries`, `ChronologicalTimeline`, not `fltEntries`, `ChronoTl`.
@@ -72,9 +73,9 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Comments
 
-- A comment says **why**, or what isn't obvious from the code; it doesn't repeat the code.
-- Exported functions, components, and non-obvious constants get a comment above them.
-- **A comment that fits on one line is `//`**, wherever it is: above a function, a type, a field, or a line of code. `/** … */` only for multi-line comments; a file's purpose goes in a `/* … */` block at its top. Exceptions: JSX keeps `{/* … */}`, CSS keeps `/* … */`.
+- **Do not add comments for self-explanatory code.** Prefer explicit, descriptive names for variables, components, functions, and types over explanatory comments.
+- Only add a comment when a function, component, or block has complex or non-evident logic—explain **why**, invariants, edge cases, or workarounds, never what the code already says.
+- **A comment that fits on one line is `//`**, wherever it is. Use `/** … */` only for multi-line comments. Exceptions: JSX keeps `{/* … */}`, CSS keeps `/* … */`.
 - Comments are in English and stay accurate when code changes.
 - An `eslint-disable` needs a reason on the same line, and is the last resort; unused disable directives are errors 🤖.
 

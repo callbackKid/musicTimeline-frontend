@@ -1,5 +1,3 @@
-/* Chronological year-by-year timeline supporting horizontal track and vertical list layouts. */
-
 import { type RefObject, useRef } from 'react';
 
 import {
@@ -33,7 +31,6 @@ interface ChronologicalTimelineProps {
 const MIN_SCROLL_STEP_PX = 420;
 const SCROLL_VIEWPORT_RATIO = 0.65;
 
-// Displays matching album entries sequentially across every year in the selected range.
 const ChronologicalTimeline = ({
   years,
   entriesByYear,

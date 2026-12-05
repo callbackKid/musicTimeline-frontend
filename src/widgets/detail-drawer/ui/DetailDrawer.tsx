@@ -1,5 +1,3 @@
-/* Slide-over liner notes drawer inspecting an album, its artist, and connected musicians. */
-
 import { type CSSProperties, useEffect } from 'react';
 
 import {
@@ -27,7 +25,6 @@ interface DetailDrawerProps {
   onFilterByMovement: (movement: string) => void;
 }
 
-// Displays vinyl-obi details, artist profile, archive discography, and musician connections.
 const DetailDrawer = ({
   selection,
   artistsById,
@@ -116,7 +113,6 @@ const DetailDrawer = ({
           </button>
         </div>
 
-        {/* Vinyl obi-inspired hero card */}
         {selectedEntry && (
           <div className={styles.obiHero} style={obiStyle}>
             <div className={styles.obiStrip}>
@@ -147,7 +143,6 @@ const DetailDrawer = ({
         )}
 
         <div className={styles.body}>
-          {/* Artist profile metadata */}
           <section className={styles.section}>
             <div className={styles.artistHeader}>
               <div>
@@ -235,7 +230,6 @@ const DetailDrawer = ({
             </dl>
           </section>
 
-          {/* Artist archive discography */}
           <section className={styles.section}>
             <h4 className={styles.sectionTitle}>Discography in Archive ({artistEntries.length})</h4>
             <ul className={styles.discography}>
@@ -267,7 +261,6 @@ const DetailDrawer = ({
             </ul>
           </section>
 
-          {/* Connected musicians */}
           {relatedArtists.length > 0 && (
             <section className={styles.section}>
               <h4 className={styles.sectionTitle}>Connected Musicians ({relatedArtists.length})</h4>

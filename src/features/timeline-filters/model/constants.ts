@@ -1,10 +1,7 @@
-/* Default filter values, era presets, and timeline lane definitions. */
-
 import { type CardVisibleFields, MAX_YEAR, MIN_YEAR } from '@/entities/music';
 
 import type { FilterState, GroupByCriterion } from './types';
 
-// Options for organizing the timeline into lanes.
 export const GROUP_BY_OPTIONS: {
   value: GroupByCriterion;
   label: string;
@@ -37,7 +34,6 @@ export const GROUP_BY_OPTIONS: {
   },
 ];
 
-// Quick year-range presets highlighting eras in Japanese jazz.
 export const ERA_PRESETS: {
   id: string;
   label: string;
@@ -51,7 +47,6 @@ export const ERA_PRESETS: {
   { id: 'late70s', label: '76–81 Fusion Wave', start: 1976, end: 1981 },
 ];
 
-// Initial unfiltered state covering the entire archive span.
 export const DEFAULT_FILTERS: FilterState = {
   search: '',
   genres: [],
@@ -63,7 +58,6 @@ export const DEFAULT_FILTERS: FilterState = {
   yearEnd: MAX_YEAR,
 };
 
-// Default metadata rows shown on timeline album cards.
 export const DEFAULT_CARD_FIELDS: CardVisibleFields = {
   artist: true,
   label: true,

@@ -1,8 +1,5 @@
-/* Pure catalog helpers for flattening releases, extracting facets, and finding related artists. */
-
 import type { Artist, TimelineAlbumEntry } from '../model/types';
 
-// Flattens artists and their albums into chronologically sorted timeline entries.
 export const buildAlbumEntries = (artists: Artist[]): TimelineAlbumEntry[] => {
   const entries: TimelineAlbumEntry[] = [];
 
@@ -28,7 +25,6 @@ export const buildAlbumEntries = (artists: Artist[]): TimelineAlbumEntry[] => {
   });
 };
 
-// Returns unique record labels ordered by release count descending, then alphabetically.
 export const getAllLabels = (entries: TimelineAlbumEntry[]): string[] => {
   const counts = new Map<string, number>();
   for (const entry of entries) {
@@ -40,7 +36,6 @@ export const getAllLabels = (entries: TimelineAlbumEntry[]): string[] => {
   });
 };
 
-// Returns unique scenes/movements ordered by release count descending, then alphabetically.
 export const getAllMovements = (entries: TimelineAlbumEntry[]): string[] => {
   const counts = new Map<string, number>();
   for (const entry of entries) {
@@ -53,11 +48,9 @@ export const getAllMovements = (entries: TimelineAlbumEntry[]): string[] => {
   });
 };
 
-// Indexes artists by their unique ID for constant-time lookup.
 export const getArtistMap = (artists: Artist[]): Map<string, Artist> =>
   new Map(artists.map((artist) => [artist.id, artist]));
 
-// Collects all directly and bidirectionally connected artist IDs for a focused artist.
 export const getRelatedArtistSet = (
   artistsById: Map<string, Artist>,
   focusedArtistId: string | null

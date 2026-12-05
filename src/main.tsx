@@ -1,5 +1,3 @@
-/* Application bootstrap mounting React into #root. */
-
 import './app/styles.css';
 
 import { StrictMode } from 'react';

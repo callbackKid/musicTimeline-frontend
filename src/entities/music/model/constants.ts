@@ -1,20 +1,14 @@
-/* Catalog year bounds, ordered facet lists, and theme-aware genre metadata. */
-
 import type { Genre, Instrument } from './types';
 
-// Earliest release year covered by the Japanese jazz archive.
 export const MIN_YEAR = 1955;
 
-// Latest release year covered by the Japanese jazz archive.
 export const MAX_YEAR = 1981;
 
-// Ordered list of every year from MIN_YEAR through MAX_YEAR.
 export const ALL_YEARS: number[] = Array.from(
   { length: MAX_YEAR - MIN_YEAR + 1 },
   (_item, index) => MIN_YEAR + index
 );
 
-// Canonical display order of genres from postwar bebop to late-70s fusion.
 export const ALL_GENRES: Genre[] = [
   'bebop',
   'big band',
@@ -28,7 +22,6 @@ export const ALL_GENRES: Genre[] = [
   'fusion',
 ];
 
-// Canonical display order of catalog instruments.
 export const ALL_INSTRUMENTS: Instrument[] = [
   'piano',
   'keyboards',
@@ -44,7 +37,6 @@ export const ALL_INSTRUMENTS: Instrument[] = [
   'flute',
 ];
 
-// Display labels and CSS token references for each genre (works in light and dark themes).
 export const GENRE_META: Record<
   Genre,
   { label: string; color: string; softBg: string; border: string }
@@ -111,7 +103,6 @@ export const GENRE_META: Record<
   },
 };
 
-// Human-readable labels for each instrument union value.
 export const INSTRUMENT_LABELS: Record<Instrument, string> = {
   piano: 'Piano',
   keyboards: 'Keyboards',

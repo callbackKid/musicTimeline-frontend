@@ -1,5 +1,3 @@
-/* Interactive 1955–1981 release density bar for jumping directly to any year. */
-
 import { ALL_YEARS } from '@/entities/music';
 
 import styles from './YearScrubber.module.css';
@@ -15,7 +13,6 @@ interface YearScrubberProps {
 const MIN_POPULATED_BAR_HEIGHT = 18;
 const EMPTY_BAR_HEIGHT = 8;
 
-// Renders a proportional release-count sparkline across every archive year.
 const YearScrubber = ({
   yearCounts,
   yearStart,

@@ -1,8 +1,4 @@
-/* Curated Japanese jazz and jazz-fusion catalog spanning 1955–1981. */
-
 import type { Artist } from './types';
-
-// Complete Japanese jazz catalog covering every year from 1955 to 1981.
 
 export const japaneseJazzArtists: Artist[] = [
   {

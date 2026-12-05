@@ -1,5 +1,3 @@
-/* Multi-criteria filter bar for selecting genres, instruments, labels, artists, and scenes. */
-
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -50,7 +48,6 @@ const CARD_FIELD_OPTIONS: [keyof CardVisibleFields, string][] = [
 const toggleValue = <Value extends string>(list: Value[], value: Value): Value[] =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
-// Renders timeline grouping controls, search, year bounds, and interactive criterion pickers.
 const CriteriaBar = ({
   groupBy,
   onGroupByChange,
@@ -155,7 +152,6 @@ const CriteriaBar = ({
   return (
     <section className={styles.panel} aria-label="Timeline criteria and filters">
       <div className={styles.inner}>
-        {/* Primary controls: lane grouping, search, year bounds, card fields */}
         <div className={`${styles.row} ${styles.rowPrimary}`}>
           <div className={styles.controlGroup}>
             <span className={styles.controlLabel}>Timeline lanes</span>
@@ -280,7 +276,6 @@ const CriteriaBar = ({
           </div>
         </div>
 
-        {/* Criterion tabs + era quick presets */}
         <div className={`${styles.row} ${styles.rowTabs}`}>
           <div className={styles.criterionTabs} role="tablist" aria-label="Choose filter criterion">
             <span className={styles.criterionTabsCaption}>Filter by</span>
@@ -334,7 +329,6 @@ const CriteriaBar = ({
           </div>
         </div>
 
-        {/* Clickable value pills for the selected criterion */}
         <div
           className={`${styles.row} ${styles.rowValues}`}
           role="tabpanel"
@@ -485,7 +479,6 @@ const CriteriaBar = ({
           </div>
         </div>
 
-        {/* Active criteria summary strip */}
         {activeFilterCount > 0 && (
           <div className={styles.activeStrip} aria-live="polite">
             <span className={styles.activeStripLabel}>Active criteria</span>

@@ -1,5 +1,3 @@
-/* Editorial album card displayed on both chronological and swimlane timelines. */
-
 import type { CSSProperties } from 'react';
 
 import { GENRE_META, INSTRUMENT_LABELS } from '../model/constants';
@@ -21,7 +19,6 @@ interface AlbumCardProps {
   onFilterInstrument: (instrument: Instrument) => void;
 }
 
-// Displays a single album release with clickable metadata tags and relation highlights.
 const AlbumCard = ({
   entry,
   cardFields,

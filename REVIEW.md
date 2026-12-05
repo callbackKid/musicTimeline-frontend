@@ -4,7 +4,8 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 ## Code & architecture
 
-- [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code and stale comments.
+- [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code, stale comments, and unnecessary comments on obvious code.
+- [ ] Prefer explicit, self-documenting names for variables, components, functions, and types; add comments only for complex or non-evident logic that explains **why**.
 - [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`) and keep pure logic in `lib/` or `model/`, not inside UI components.
 - [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/entities/*`.
 - [ ] Wrap fallible operations (`JSON.parse`, storage APIs, `fetch`) in `try/catch`; clean up timers, listeners, and subscriptions on unmount.

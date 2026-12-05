@@ -1,5 +1,3 @@
-/* Main Japanese Jazz Timeline page combining header, filters, scrubber, timeline board, and drawer. */
-
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -38,7 +36,6 @@ import styles from './TimelinePage.module.css';
 
 const YEAR_HIGHLIGHT_DURATION_MS = 1800;
 
-// Renders the full Japanese Jazz Timeline experience.
 const TimelinePage = () => {
   const theme = useTheme();
   const [groupBy, setGroupBy] = useState<GroupByCriterion>('chronological');
