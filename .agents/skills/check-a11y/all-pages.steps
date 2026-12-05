@@ -1,14 +1,14 @@
 # Main views and interactive states of Music Timeline, for: node .agents/skills/run-app/driver.mjs < this file
 a11y timeline-chronological
-click button Genre
+click-text Genre
 a11y timeline-swimlane-genre
-click button Instrument
+click-text Instrument
 a11y timeline-swimlane-instrument
-click button Label
+click-text Label
 a11y timeline-swimlane-label
-click button Artist
+click-text Artist
 a11y timeline-swimlane-artist
-click button Year
+click-text Year
 a11y timeline-year-return
 ---
 # Empty filter state

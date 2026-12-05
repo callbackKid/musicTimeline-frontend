@@ -4,6 +4,7 @@ export {
   getVisibleYears,
   groupEntriesByYear,
 } from './lib/filterEntries';
+export { parseTimelineUrlState, serializeTimelineUrlState } from './lib/urlState';
 export { DEFAULT_CARD_FIELDS, DEFAULT_FILTERS } from './model/constants';
 export type { FilterState, GroupByCriterion, LayoutOrientation, SwimlaneRow } from './model/types';
 export { default as CriteriaBar } from './ui/CriteriaBar';

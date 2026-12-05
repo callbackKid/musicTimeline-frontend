@@ -37,78 +37,16 @@
   color: var(--ink-muted);
 }
 
-.segmentedControl {
-  display: inline-flex;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 2px;
-  gap: 2px;
-  flex-wrap: wrap;
-}
-
-.segmentedBtn {
-  border: none;
-  background: transparent;
-  padding: 6px 11px;
-  border-radius: 4px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  transition:
-    background-color 140ms ease,
-    color 140ms ease,
-    box-shadow 140ms ease;
-}
-
-.segmentedBtn:hover {
-  color: var(--ink-primary);
-}
-
-.segmentedActive {
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  box-shadow: var(--shadow-segmented);
-}
-
 .controlSearch {
   flex: 1 1 240px;
   min-width: 210px;
   max-width: 380px;
 }
 
-.searchWrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
 .searchIcon {
-  position: absolute;
-  left: 10px;
   width: 15px;
   height: 15px;
   color: var(--ink-muted);
-  pointer-events: none;
-}
-
-.searchInput {
-  width: 100%;
-  height: 34px;
-  padding: 0 12px 0 32px;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease;
-}
-
-.searchInput:focus {
-  outline: none;
-  border-color: var(--accent-indigo);
-  background: var(--bg-elevated);
 }
 
 .yearRangeInputs {
@@ -118,49 +56,12 @@
 }
 
 .yearSelect {
-  height: 34px;
-  padding: 0 10px;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
+  min-width: 82px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
-}
-
-.yearSelect:focus {
-  outline: none;
-  border-color: var(--accent-indigo);
 }
 
 .rangeDash {
   color: var(--ink-muted);
-}
-
-.fieldsPopoverWrap {
-  position: relative;
-}
-
-.ghostBtn {
-  height: 34px;
-  padding: 0 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-primary);
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease;
-}
-
-.ghostBtn:hover,
-.ghostBtnOpen {
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
 }
 
 .btnBadge {
@@ -177,17 +78,8 @@
   font-size: 11px;
 }
 
-.fieldsPopover {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  width: 215px;
-  padding: 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-popover);
-  z-index: 40;
+.fieldsPopoverContent {
+  width: 195px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -200,20 +92,6 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
-}
-
-.checkboxRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.checkboxRow input {
-  accent-color: var(--accent-obi);
-  width: 15px;
-  height: 15px;
 }
 
 .rowTabs {
@@ -394,42 +272,14 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  margin-inline-end: 0;
   border-radius: 999px;
-  border: 1px solid var(--border-obi-soft);
-  background: var(--bg-surface);
-  font-size: 12px;
-  color: var(--ink-primary);
-}
-
-.activeChip:hover {
-  border-color: var(--accent-obi);
+  border-color: var(--border-obi-soft);
 }
 
 .chipPrefix {
   color: var(--ink-muted);
   font-size: 11px;
-}
-
-.chipRemove {
-  color: var(--accent-obi);
-  font-weight: 600;
-  margin-left: 2px;
-}
-
-.resetBtn {
-  border: none;
-  background: transparent;
-  color: var(--accent-obi);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 6px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.resetBtn:hover {
-  color: var(--accent-obi-hover);
 }
 
 @media (max-width: 760px) {

@@ -1,0 +1,145 @@
+import {
+  ALL_GENRES,
+  ALL_INSTRUMENTS,
+  type Genre,
+  type Instrument,
+  MAX_YEAR,
+  MIN_YEAR,
+} from '@/entities/music';
+
+import { DEFAULT_FILTERS } from '../model/constants';
+import type { FilterState, GroupByCriterion, LayoutOrientation } from '../model/types';
+
+export interface TimelineUrlState {
+  groupBy: GroupByCriterion;
+  orientation: LayoutOrientation;
+  filters: FilterState;
+}
+
+export interface TimelineUrlValidationOptions {
+  validLabels: readonly string[];
+  validArtistIds: readonly string[];
+  validMovements: readonly string[];
+}
+
+const VALID_GROUP_BY: readonly GroupByCriterion[] = [
+  'chronological',
+  'genre',
+  'instrument',
+  'label',
+  'artist',
+];
+const VALID_ORIENTATIONS: readonly LayoutOrientation[] = ['horizontal', 'vertical'];
+const VALID_GENRE_SET = new Set<string>(ALL_GENRES);
+const VALID_INSTRUMENT_SET = new Set<string>(ALL_INSTRUMENTS);
+
+const isGroupBy = (value: string): value is GroupByCriterion =>
+  (VALID_GROUP_BY as readonly string[]).includes(value);
+
+const isOrientation = (value: string): value is LayoutOrientation =>
+  (VALID_ORIENTATIONS as readonly string[]).includes(value);
+
+const isGenre = (value: string): value is Genre => VALID_GENRE_SET.has(value);
+
+const isInstrument = (value: string): value is Instrument => VALID_INSTRUMENT_SET.has(value);
+
+const parseYear = (raw: string | null, fallback: number): number => {
+  if (!raw || !/^\d{4}$/.test(raw)) {
+    return fallback;
+  }
+  const parsed = Number(raw);
+  if (parsed < MIN_YEAR || parsed > MAX_YEAR) {
+    return fallback;
+  }
+  return parsed;
+};
+
+const uniqueValues = <Value extends string>(values: Value[]): Value[] =>
+  Array.from(new Set(values));
+
+export const parseTimelineUrlState = (
+  searchString: string,
+  options: TimelineUrlValidationOptions
+): TimelineUrlState => {
+  const params = new URLSearchParams(searchString);
+  const validLabelSet = new Set(options.validLabels);
+  const validArtistSet = new Set(options.validArtistIds);
+  const validMovementSet = new Set(options.validMovements);
+
+  const rawGroupBy = params.get('group');
+  const groupBy: GroupByCriterion =
+    rawGroupBy && isGroupBy(rawGroupBy) ? rawGroupBy : 'chronological';
+
+  const rawOrientation = params.get('layout');
+  const orientation: LayoutOrientation =
+    rawOrientation && isOrientation(rawOrientation) ? rawOrientation : 'horizontal';
+
+  const rawSearch = params.get('q') ?? '';
+  const genres = uniqueValues(params.getAll('genre').filter(isGenre));
+  const instruments = uniqueValues(params.getAll('instrument').filter(isInstrument));
+  const labels = uniqueValues(params.getAll('label').filter((item) => validLabelSet.has(item)));
+  const artistIds = uniqueValues(
+    params.getAll('artist').filter((item) => validArtistSet.has(item))
+  );
+  const movements = uniqueValues(
+    params.getAll('movement').filter((item) => validMovementSet.has(item))
+  );
+
+  const parsedStart = parseYear(params.get('from'), DEFAULT_FILTERS.yearStart);
+  const parsedEnd = parseYear(params.get('to'), DEFAULT_FILTERS.yearEnd);
+  const yearStart = Math.min(parsedStart, parsedEnd);
+  const yearEnd = Math.max(parsedStart, parsedEnd);
+
+  return {
+    groupBy,
+    orientation,
+    filters: {
+      search: rawSearch,
+      genres,
+      instruments,
+      labels,
+      artistIds,
+      movements,
+      yearStart,
+      yearEnd,
+    },
+  };
+};
+
+export const serializeTimelineUrlState = (state: TimelineUrlState): string => {
+  const params = new URLSearchParams();
+
+  if (state.groupBy !== 'chronological') {
+    params.set('group', state.groupBy);
+  }
+  if (state.orientation !== 'horizontal') {
+    params.set('layout', state.orientation);
+  }
+  if (state.filters.search.trim()) {
+    params.set('q', state.filters.search.trim());
+  }
+  for (const genre of state.filters.genres) {
+    params.append('genre', genre);
+  }
+  for (const instrument of state.filters.instruments) {
+    params.append('instrument', instrument);
+  }
+  for (const label of state.filters.labels) {
+    params.append('label', label);
+  }
+  for (const artistId of state.filters.artistIds) {
+    params.append('artist', artistId);
+  }
+  for (const movement of state.filters.movements) {
+    params.append('movement', movement);
+  }
+  if (state.filters.yearStart > MIN_YEAR) {
+    params.set('from', String(state.filters.yearStart));
+  }
+  if (state.filters.yearEnd < MAX_YEAR) {
+    params.set('to', String(state.filters.yearEnd));
+  }
+
+  const query = params.toString();
+  return query ? `?${query}` : '';
+};
