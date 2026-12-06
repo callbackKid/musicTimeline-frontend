@@ -4,10 +4,10 @@ import type { CardVisibleFields } from '@/entities/music';
 
 import styles from './CriteriaBar.module.css';
 
-interface CardDetailsControlProps {
+type CardDetailsControlProps = {
   cardFields: CardVisibleFields;
   onCardFieldsChange: (updater: (previous: CardVisibleFields) => CardVisibleFields) => void;
-}
+};
 
 const CARD_FIELD_OPTIONS: [keyof CardVisibleFields, string][] = [
   ['artist', 'Artist name'],

@@ -1,14 +1,14 @@
-import { ALL_YEARS } from '@/entities/music';
+import { ALL_YEARS, MAX_YEAR, MIN_YEAR } from '@/entities/music';
 
 import styles from './YearScrubber.module.css';
 
-interface YearScrubberProps {
+type YearScrubberProps = {
   yearCounts: Map<number, number>;
   yearStart: number;
   yearEnd: number;
   activeYear: number | null;
   onJumpToYear: (year: number) => void;
-}
+};
 
 const MIN_POPULATED_BAR_HEIGHT = 18;
 const EMPTY_BAR_HEIGHT = 8;
@@ -30,11 +30,11 @@ const YearScrubber = ({
           {ALL_YEARS.map((year) => {
             const count = yearCounts.get(year) ?? 0;
             const inRange = year >= yearStart && year <= yearEnd;
-            const heightPct =
+            const heightPercent =
               count > 0
                 ? Math.max(MIN_POPULATED_BAR_HEIGHT, Math.round((count / maxCount) * 100))
                 : EMPTY_BAR_HEIGHT;
-            const isLandmark = year === 1955 || year % 5 === 0 || year === 1981;
+            const isLandmark = year === MIN_YEAR || year % 5 === 0 || year === MAX_YEAR;
             const isActive = activeYear === year;
             const label = `${year}: ${count} ${count === 1 ? 'album' : 'albums'}`;
 
@@ -58,7 +58,7 @@ const YearScrubber = ({
                 aria-label={`Jump to ${label}`}
               >
                 <span className={styles.track}>
-                  <span className={styles.bar} style={{ height: `${heightPct}%` }} />
+                  <span className={styles.bar} style={{ height: `${heightPercent}%` }} />
                 </span>
                 <span className={isLandmark ? `${styles.year} ${styles.landmark}` : styles.year}>
                   {isLandmark ? year : `'${String(year).slice(2)}`}

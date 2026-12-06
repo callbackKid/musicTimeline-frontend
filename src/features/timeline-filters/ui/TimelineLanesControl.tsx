@@ -5,10 +5,10 @@ import type { GroupByCriterion } from '../model/types';
 
 import styles from './CriteriaBar.module.css';
 
-interface TimelineLanesControlProps {
+type TimelineLanesControlProps = {
   groupBy: GroupByCriterion;
   onGroupByChange: (value: GroupByCriterion) => void;
-}
+};
 
 const TimelineLanesControl = ({ groupBy, onGroupByChange }: TimelineLanesControlProps) => (
   <Flex vertical gap={5}>

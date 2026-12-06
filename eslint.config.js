@@ -124,10 +124,11 @@ export default [
         'error',
         { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
       ],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       // no `value!`: handle the missing case, or prove it can't happen with a check
       '@typescript-eslint/no-non-null-assertion': 'error',
-      // === everywhere; `== null` stays allowed for "null or undefined"
-      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      // === and !== everywhere
+      eqeqeq: ['error', 'always'],
       // no debug output left behind; errors and warnings remain allowed for real issues
       'no-console': ['error', { allow: ['error', 'warn'] }],
       // whole-word names; a and b stay allowed for comparator pairs
@@ -175,6 +176,18 @@ export default [
       '@typescript-eslint/no-misused-promises': [
         'error',
         { checksVoidReturn: { attributes: false } },
+      ],
+      '@typescript-eslint/strict-boolean-expressions': [
+        'error',
+        {
+          allowString: false,
+          allowNumber: false,
+          allowNullableObject: false,
+          allowNullableBoolean: false,
+          allowNullableString: false,
+          allowNullableNumber: false,
+          allowAny: false,
+        },
       ],
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },

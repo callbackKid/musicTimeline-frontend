@@ -20,31 +20,6 @@
   flex-wrap: wrap;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-obi);
-  margin-bottom: 6px;
-}
-
-.eyebrowJp {
-  letter-spacing: 0.16em;
-  font-weight: 500;
-}
-
-.eyebrowDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent-obi);
-  opacity: 0.6;
-}
-
 .masthead .title {
   margin: 0;
   font-family: var(--font-serif);
@@ -55,63 +30,11 @@
   color: var(--ink-primary);
 }
 
-.subtitle {
-  margin: 6px 0 0;
-  color: var(--ink-secondary);
-  font-size: 13.5px;
-  max-width: 620px;
-}
-
 .mastheadMeta {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.statStrip {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 16px;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-}
-
-.statItem {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.15;
-}
-
-.statValue {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-primary);
-}
-
-.statTotal {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.statLabel {
-  font-size: 11px;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 2px;
-}
-
-.statDivider {
-  width: 1px;
-  height: 26px;
-  background: var(--border-hairline);
 }
 
 .themeBtn {

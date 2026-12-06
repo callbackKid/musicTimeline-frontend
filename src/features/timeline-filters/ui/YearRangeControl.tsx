@@ -4,11 +4,11 @@ import { ALL_YEARS } from '@/entities/music';
 
 import styles from './CriteriaBar.module.css';
 
-interface YearRangeControlProps {
+type YearRangeControlProps = {
   yearStart: number;
   yearEnd: number;
   onRangeChange: (yearStart: number, yearEnd: number) => void;
-}
+};
 
 const YEAR_OPTIONS = ALL_YEARS.map((year) => ({ value: year, label: String(year) }));
 

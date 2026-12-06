@@ -5,7 +5,7 @@ import type { CardVisibleFields, Genre, Instrument, TimelineAlbumEntry } from '.
 
 import styles from './AlbumCard.module.css';
 
-interface AlbumCardProps {
+type AlbumCardProps = {
   entry: TimelineAlbumEntry;
   cardFields: CardVisibleFields;
   compact?: boolean;
@@ -17,7 +17,7 @@ interface AlbumCardProps {
   onFilterGenre: (genre: Genre) => void;
   onFilterLabel: (label: string) => void;
   onFilterInstrument: (instrument: Instrument) => void;
-}
+};
 
 const AlbumCard = ({
   entry,
@@ -34,7 +34,8 @@ const AlbumCard = ({
 }: AlbumCardProps) => {
   const { album, artist } = entry;
   const primaryGenre = album.genres[0];
-  const accentColor = primaryGenre ? GENRE_META[primaryGenre].color : 'var(--accent-indigo)';
+  const accentColor =
+    primaryGenre !== undefined ? GENRE_META[primaryGenre].color : 'var(--accent-indigo)';
 
   const cardClasses = [
     styles.card,
@@ -72,9 +73,12 @@ const AlbumCard = ({
 
         {cardFields.artist && <p className={styles.artist}>{artist.artistName}</p>}
 
-        {cardFields.creditedAs && album.creditedAs && album.creditedAs !== artist.artistName && (
-          <p className={styles.credited}>as {album.creditedAs}</p>
-        )}
+        {cardFields.creditedAs &&
+          album.creditedAs !== undefined &&
+          album.creditedAs.length > 0 &&
+          album.creditedAs !== artist.artistName && (
+            <p className={styles.credited}>as {album.creditedAs}</p>
+          )}
       </button>
 
       {(cardFields.label || cardFields.genres || cardFields.instruments) && (

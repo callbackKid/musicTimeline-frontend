@@ -5,11 +5,11 @@ import { toggleTheme, useTheme } from '@/shared/lib/theme';
 
 import styles from './TimelinePage.module.css';
 
-interface HeaderProps {
+type HeaderProps = {
   groupBy: GroupByCriterion;
   orientation: LayoutOrientation;
   onOrientationChange: (orientation: LayoutOrientation) => void;
-}
+};
 
 const Header = ({ groupBy, orientation, onOrientationChange }: HeaderProps) => {
   const theme = useTheme();

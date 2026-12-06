@@ -2,6 +2,8 @@ import { type RefObject, useRef } from 'react';
 
 import {
   AlbumCard,
+  ALL_GENRES,
+  ALL_INSTRUMENTS,
   type CardVisibleFields,
   type Genre,
   GENRE_META,
@@ -14,7 +16,7 @@ import type { GroupByCriterion, SwimlaneRow } from '@/features/timeline-filters'
 
 import styles from './SwimlaneTimeline.module.css';
 
-interface SwimlaneTimelineProps {
+type SwimlaneTimelineProps = {
   criterion: Exclude<GroupByCriterion, 'chronological'>;
   years: number[];
   lanes: SwimlaneRow[];
@@ -30,7 +32,7 @@ interface SwimlaneTimelineProps {
   onFilterGenre: (genre: Genre) => void;
   onFilterLabel: (label: string) => void;
   onFilterInstrument: (instrument: Instrument) => void;
-}
+};
 
 // Fixed pixel widths keep sticky lane labels aligned with year columns and span bars.
 const LANE_LABEL_WIDTH = 216;
@@ -59,7 +61,7 @@ const SwimlaneTimeline = ({
 
   const scrollMatrix = (direction: -1 | 1) => {
     const scroller = scrollerRef.current;
-    if (!scroller) {
+    if (scroller === null) {
       return;
     }
     scroller.scrollBy({
@@ -71,17 +73,23 @@ const SwimlaneTimeline = ({
   const handleLaneHeaderClick = (lane: SwimlaneRow) => {
     switch (criterion) {
       case 'artist': {
-        if (lane.artist) {
+        if (lane.artist !== undefined) {
           onSelectArtist(lane.artist.id);
         }
         return;
       }
       case 'genre': {
-        onFilterGenre(lane.id as Genre);
+        const matchedGenre = ALL_GENRES.find((genre) => genre === lane.id);
+        if (matchedGenre !== undefined) {
+          onFilterGenre(matchedGenre);
+        }
         return;
       }
       case 'instrument': {
-        onFilterInstrument(lane.id as Instrument);
+        const matchedInstrument = ALL_INSTRUMENTS.find((instrument) => instrument === lane.id);
+        if (matchedInstrument !== undefined) {
+          onFilterInstrument(matchedInstrument);
+        }
         return;
       }
       case 'label': {
@@ -150,7 +158,7 @@ const SwimlaneTimeline = ({
                 <div
                   key={year}
                   ref={(node) => {
-                    if (node) {
+                    if (node !== null) {
                       yearRefs.current.set(year, node);
                     } else {
                       yearRefs.current.delete(year);
@@ -185,10 +193,12 @@ const SwimlaneTimeline = ({
               lane.artist !== undefined &&
               focusedArtistId === lane.artist.id;
 
+            const matchedGenre =
+              criterion === 'genre' ? ALL_GENRES.find((genre) => genre === lane.id) : undefined;
             const accentColor =
               lane.accentColor ??
-              (criterion === 'genre'
-                ? (GENRE_META[lane.id as Genre]?.color ?? 'var(--accent-indigo)')
+              (matchedGenre !== undefined
+                ? GENRE_META[matchedGenre].color
                 : 'var(--accent-indigo)');
 
             const rowClasses = [
@@ -205,7 +215,7 @@ const SwimlaneTimeline = ({
                 className={rowClasses}
                 style={{ gridTemplateColumns }}
                 onMouseEnter={() => {
-                  if (criterion === 'artist' && lane.artist) {
+                  if (criterion === 'artist' && lane.artist !== undefined) {
                     onHoverArtist(lane.artist.id);
                   }
                 }}
@@ -244,7 +254,9 @@ const SwimlaneTimeline = ({
                   />
                   <div className={styles.labelContent}>
                     <span className={styles.laneTitle}>{lane.label}</span>
-                    {lane.subtitle && <span className={styles.laneSubtitle}>{lane.subtitle}</span>}
+                    {lane.subtitle !== undefined && lane.subtitle.length > 0 && (
+                      <span className={styles.laneSubtitle}>{lane.subtitle}</span>
+                    )}
                     {lane.firstYear !== null && lane.lastYear !== null && (
                       <span className={styles.spanYears}>
                         {lane.firstYear === lane.lastYear

@@ -100,20 +100,11 @@ export const useTimelineState = () => {
     return buildSwimlanes(filteredEntries, groupBy, filters);
   }, [filteredEntries, groupBy, filters]);
 
-  const visibleArtistCount = useMemo(
-    () => new Set(filteredEntries.map((entry) => entry.artist.id)).size,
-    [filteredEntries]
-  );
-
   const focusedArtistId = hoveredArtistId ?? selection?.artistId ?? null;
   const relatedArtistIds = useMemo(
     () => getRelatedArtistSet(ARTISTS_BY_ID, focusedArtistId),
     [focusedArtistId]
   );
-
-  const isFiltered =
-    filteredEntries.length !== ALL_ENTRIES.length ||
-    visibleArtistCount !== japaneseJazzArtists.length;
 
   const handleResetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
@@ -121,7 +112,7 @@ export const useTimelineState = () => {
 
   const handleJumpToYear = useCallback((year: number) => {
     const target = yearRefs.current.get(year);
-    if (target) {
+    if (target !== undefined) {
       target.scrollIntoView({
         behavior: 'smooth',
         inline: 'center',
@@ -203,10 +194,8 @@ export const useTimelineState = () => {
     entriesByYear,
     yearCounts,
     swimlanes,
-    visibleArtistCount,
     focusedArtistId,
     relatedArtistIds,
-    isFiltered,
     handleResetFilters,
     handleJumpToYear,
     handleSelectEntry,

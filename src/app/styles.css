@@ -10,7 +10,6 @@
   --bg-lane-related: rgb(36 73 110 / 0.04);
   --bg-year-highlight: rgb(194 59 43 / 0.09);
   --bg-year-highlight-fade: rgb(194 59 43 / 0);
-  --bg-backdrop: rgb(26 23 20 / 0.36);
 
   --ink-on-accent: #faf6ee;
   --ink-on-dark: #faf6ee;
@@ -35,9 +34,6 @@
 
   --shadow-card: 0 1px 2px rgb(26 23 20 / 0.05), 0 4px 12px rgb(26 23 20 / 0.04);
   --shadow-card-hover: 0 4px 14px rgb(26 23 20 / 0.1);
-  --shadow-segmented: 0 1px 2px rgb(26 23 20 / 0.08);
-  --shadow-popover: 0 10px 30px rgb(26 23 20 / 0.14);
-  --shadow-drawer: -8px 0 32px rgb(26 23 20 / 0.16);
   --shadow-tooltip: 0 8px 24px rgb(26 23 20 / 0.22);
 
   /* Genre archival palette (light) */
@@ -96,7 +92,6 @@
   --bg-lane-related: rgb(110 164 214 / 0.08);
   --bg-year-highlight: rgb(224 90 71 / 0.16);
   --bg-year-highlight-fade: rgb(224 90 71 / 0);
-  --bg-backdrop: rgb(0 0 0 / 0.62);
 
   --ink-on-accent: #141210;
   --ink-on-dark: #f6efe4;
@@ -121,9 +116,6 @@
 
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.22);
   --shadow-card-hover: 0 6px 18px rgb(0 0 0 / 0.42);
-  --shadow-segmented: 0 1px 3px rgb(0 0 0 / 0.4);
-  --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.55);
-  --shadow-drawer: -10px 0 36px rgb(0 0 0 / 0.58);
   --shadow-tooltip: 0 8px 24px rgb(0 0 0 / 0.48);
 
   /* Genre archival palette (dark) */

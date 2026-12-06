@@ -17,9 +17,9 @@ export const buildAlbumEntries = (artists: Artist[]): TimelineAlbumEntry[] => {
     if (a.album.year !== b.album.year) {
       return a.album.year - b.album.year;
     }
-    const artistCmp = a.artist.artistName.localeCompare(b.artist.artistName);
-    if (artistCmp !== 0) {
-      return artistCmp;
+    const artistComparison = a.artist.artistName.localeCompare(b.artist.artistName);
+    if (artistComparison !== 0) {
+      return artistComparison;
     }
     return a.album.title.localeCompare(b.album.title);
   });
@@ -56,18 +56,18 @@ export const getRelatedArtistSet = (
   focusedArtistId: string | null
 ): Set<string> => {
   const related = new Set<string>();
-  if (!focusedArtistId) {
+  if (focusedArtistId === null || focusedArtistId.length === 0) {
     return related;
   }
 
   const focused = artistsById.get(focusedArtistId);
-  if (focused?.relatedArtistIds) {
+  if (focused?.relatedArtistIds !== undefined) {
     for (const relatedId of focused.relatedArtistIds) {
       related.add(relatedId);
     }
   }
   for (const artist of artistsById.values()) {
-    if (artist.relatedArtistIds?.includes(focusedArtistId)) {
+    if (artist.relatedArtistIds?.includes(focusedArtistId) === true) {
       related.add(artist.id);
     }
   }

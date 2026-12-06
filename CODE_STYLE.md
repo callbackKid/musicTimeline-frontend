@@ -34,9 +34,11 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
 - `as` only where a check on the same line or the line above proves it.
 - Types are imported as types: `import type { Artist }` or `import { type Artist, MIN_YEAR }` 🤖.
+- Use `type` aliases instead of `interface` (`@typescript-eslint/consistent-type-definitions`) 🤖.
 - Unions of string literals instead of enums (`type Theme = 'light' | 'dark'`) 🤖. When the values are also needed at runtime, derive or pair them with a typed `as const` array.
 - Exhaustive `switch` statements over union types (`@typescript-eslint/switch-exhaustiveness-check`) 🤖.
-- `===` and `!==`; `== null` is allowed for "null or undefined" 🤖.
+- `===` and `!==` everywhere 🤖.
+- **Explicit conditions only**: avoid truthy/falsy checks on non-boolean values (`@typescript-eslint/strict-boolean-expressions`) 🤖. Check nullable, string, and numeric values explicitly (`artist !== null`, `artist === null`, `value !== undefined`, `text.length > 0`, `count > 0`) instead of `if (artist)` or `if (!text)`.
 - Always use `{ … }` braces on `if`, `else`, `for`, and `while` blocks (`curly: ['error', 'all']`) 🤖.
 - No `else` immediately after `return` (`no-else-return`) 🤖.
 - No nested ternary expressions (`no-nested-ternary`) 🤖 — use `if`/`else`, a lookup map, or a small helper.
@@ -55,7 +57,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 - Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file; split large UI files into focused subcomponents and extract page/feature state into `model/` hooks.
 - Exception: React error boundaries (`src/app/ErrorBoundary.tsx`) use a class component as required by React.
-- Props are typed inline next to the destructuring (or via a local `Props` type); shared shapes are exported interfaces.
+- Props are typed inline next to the destructuring (or via a local `Props` type); shared shapes are exported types.
 - List the props a component accepts explicitly; avoid catch-all `...props` spreads.
 - Explicit `type="button"` (or `type="submit"`) on every `<button>` (`react/button-has-type`) 🤖.
 - The rules of hooks and complete dependency lists 🤖. Don't silence `react-hooks/exhaustive-deps`.

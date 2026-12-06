@@ -2,24 +2,25 @@ import { useEffect, useState } from 'react';
 
 import styles from './TooltipLayer.module.css';
 
-interface ActiveTooltip {
+type ActiveTooltip = {
   text: string;
   left: number;
   top: number;
   placement: 'top' | 'bottom';
-}
+};
 
 const TOOLTIP_OFFSET = 8;
 const VIEWPORT_PADDING = 12;
 const TOP_FLIP_THRESHOLD = 44;
+const ESTIMATED_TOOLTIP_HALF_WIDTH = 80;
 
 const computeTooltipPosition = (target: HTMLElement, text: string): ActiveTooltip => {
   const rect = target.getBoundingClientRect();
   const placement: 'top' | 'bottom' = rect.top < TOP_FLIP_THRESHOLD ? 'bottom' : 'top';
   const rawCenter = rect.left + rect.width / 2;
   const clampedLeft = Math.min(
-    Math.max(rawCenter, VIEWPORT_PADDING + 80),
-    window.innerWidth - VIEWPORT_PADDING - 80
+    Math.max(rawCenter, VIEWPORT_PADDING + ESTIMATED_TOOLTIP_HALF_WIDTH),
+    window.innerWidth - VIEWPORT_PADDING - ESTIMATED_TOOLTIP_HALF_WIDTH
   );
   const top = placement === 'top' ? rect.top - TOOLTIP_OFFSET : rect.bottom + TOOLTIP_OFFSET;
 
@@ -40,7 +41,7 @@ const TooltipLayer = () => {
     const showForElement = (element: HTMLElement | null) => {
       const host = element?.closest<HTMLElement>('[data-tooltip]') ?? null;
       const text = host?.dataset.tooltip?.trim() ?? '';
-      if (!host || !text) {
+      if (host === null || text.length === 0) {
         activeTarget = null;
         setTooltip(null);
         return;
@@ -65,11 +66,11 @@ const TooltipLayer = () => {
     };
 
     const handlePointerOut = (event: PointerEvent) => {
-      if (!activeTarget) {
+      if (activeTarget === null) {
         return;
       }
       const nextTarget = event.relatedTarget instanceof HTMLElement ? event.relatedTarget : null;
-      if (nextTarget && activeTarget.contains(nextTarget)) {
+      if (nextTarget !== null && activeTarget.contains(nextTarget)) {
         return;
       }
       clearTooltip();
@@ -106,7 +107,7 @@ const TooltipLayer = () => {
     };
   }, []);
 
-  if (!tooltip) {
+  if (tooltip === null) {
     return null;
   }
 

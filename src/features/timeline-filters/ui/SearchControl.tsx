@@ -2,10 +2,10 @@ import { Flex, Input } from 'antd';
 
 import styles from './CriteriaBar.module.css';
 
-interface SearchControlProps {
+type SearchControlProps = {
   value: string;
   onChange: (value: string) => void;
-}
+};
 
 const SearchControl = ({ value, onChange }: SearchControlProps) => (
   <Flex vertical gap={5} className={styles.controlSearch}>

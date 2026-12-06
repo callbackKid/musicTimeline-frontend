@@ -6,12 +6,12 @@ import type { FilterTab } from './FilterValuePills';
 
 import styles from './CriteriaBar.module.css';
 
-interface FilterByRowProps {
+type FilterByRowProps = {
   activeTab: FilterTab;
   onActiveTabChange: (tab: FilterTab) => void;
   filters: FilterState;
   onEraSelect: (yearStart: number, yearEnd: number) => void;
-}
+};
 
 const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: FilterByRowProps) => {
   const filterTabs: { id: FilterTab; label: string; selectedCount: number }[] = [

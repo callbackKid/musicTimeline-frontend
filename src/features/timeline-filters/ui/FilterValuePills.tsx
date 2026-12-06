@@ -16,15 +16,15 @@ import styles from './CriteriaBar.module.css';
 
 export type FilterTab = 'genre' | 'instrument' | 'label' | 'artist' | 'movement';
 
-export interface FilterCounts {
+export type FilterCounts = {
   genres: Map<Genre, number>;
   instruments: Map<Instrument, number>;
   labels: Map<string, number>;
   artists: Map<string, number>;
   movements: Map<string, number>;
-}
+};
 
-interface FilterValuePillsProps {
+type FilterValuePillsProps = {
   activeTab: FilterTab;
   filters: FilterState;
   counts: FilterCounts;
@@ -32,7 +32,7 @@ interface FilterValuePillsProps {
   sortedArtists: Artist[];
   allMovements: string[];
   onFiltersChange: (updater: (previous: FilterState) => FilterState) => void;
-}
+};
 
 const toggleValue = <Value extends string>(list: Value[], value: Value): Value[] =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];

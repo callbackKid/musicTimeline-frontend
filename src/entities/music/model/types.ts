@@ -24,14 +24,14 @@ export type Instrument =
   | 'shakuhachi'
   | 'flute';
 
-export interface Album {
+export type Album = {
   title: string;
   creditedAs?: string;
   year: number;
   genres: Genre[];
   label: string;
-}
-export interface Artist {
+};
+export type Artist = {
   id: string;
   artistName: string;
   born: number;
@@ -43,20 +43,20 @@ export interface Artist {
   genres: Genre[];
   majorLabel: string;
   relatedArtistIds?: string[];
-}
-export interface TimelineAlbumEntry {
+};
+export type TimelineAlbumEntry = {
   key: string;
   album: Album;
   artist: Artist;
-}
-export interface CardVisibleFields {
+};
+export type CardVisibleFields = {
   artist: boolean;
   label: boolean;
   genres: boolean;
   instruments: boolean;
   creditedAs: boolean;
-}
-export interface SelectionState {
+};
+export type SelectionState = {
   artistId: string;
   albumKey?: string;
-}
+};

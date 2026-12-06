@@ -7,7 +7,7 @@ import App from './app/App';
 
 const rootElement = document.getElementById('root');
 
-if (rootElement) {
+if (rootElement !== null) {
   createRoot(rootElement).render(
     <StrictMode>
       <App />

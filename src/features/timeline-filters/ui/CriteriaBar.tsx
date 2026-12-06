@@ -23,7 +23,7 @@ import YearRangeControl from './YearRangeControl';
 
 import styles from './CriteriaBar.module.css';
 
-interface CriteriaBarProps {
+type CriteriaBarProps = {
   groupBy: GroupByCriterion;
   onGroupByChange: (value: GroupByCriterion) => void;
   filters: FilterState;
@@ -35,7 +35,7 @@ interface CriteriaBarProps {
   allLabels: string[];
   allMovements: string[];
   allEntries: TimelineAlbumEntry[];
-}
+};
 
 const CriteriaBar = ({
   groupBy,

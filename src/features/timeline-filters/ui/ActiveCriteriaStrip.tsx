@@ -6,12 +6,12 @@ import type { FilterState } from '../model/types';
 
 import styles from './CriteriaBar.module.css';
 
-interface ActiveCriteriaStripProps {
+type ActiveCriteriaStripProps = {
   filters: FilterState;
   artistNameMap: Map<string, string>;
   onFiltersChange: (updater: (previous: FilterState) => FilterState) => void;
   onResetFilters: () => void;
-}
+};
 
 const ActiveCriteriaStrip = ({
   filters,
@@ -137,7 +137,7 @@ const ActiveCriteriaStrip = ({
         </Tag>
       )}
 
-      {filters.search.trim() && (
+      {filters.search.trim().length > 0 && (
         <Tag
           closable
           className={styles.activeChip}

@@ -14,7 +14,7 @@ import {
 
 import styles from './DetailDrawer.module.css';
 
-interface DetailDrawerProps {
+type DetailDrawerProps = {
   selection: SelectionState | null;
   artistsById: Map<string, Artist>;
   allEntries: TimelineAlbumEntry[];
@@ -25,7 +25,10 @@ interface DetailDrawerProps {
   onFilterByInstrument: (instrument: Instrument) => void;
   onFilterByLabel: (label: string) => void;
   onFilterByMovement: (movement: string) => void;
-}
+};
+
+const FACT_LABEL_WIDTH = 112;
+const FACT_LABEL_FONT_SIZE = 11.5;
 
 const DetailDrawer = ({
   selection,
@@ -39,13 +42,14 @@ const DetailDrawer = ({
   onFilterByLabel,
   onFilterByMovement,
 }: DetailDrawerProps) => {
-  const artist = selection ? (artistsById.get(selection.artistId) ?? null) : null;
+  const artist = selection !== null ? (artistsById.get(selection.artistId) ?? null) : null;
 
-  const artistEntries = artist
-    ? allEntries
-        .filter((entry) => entry.artist.id === artist.id)
-        .sort((a, b) => a.album.year - b.album.year)
-    : [];
+  const artistEntries =
+    artist !== null
+      ? allEntries
+          .filter((entry) => entry.artist.id === artist.id)
+          .sort((a, b) => a.album.year - b.album.year)
+      : [];
 
   const selectedEntry =
     artistEntries.find((entry) => entry.key === selection?.albumKey) ?? artistEntries[0] ?? null;
@@ -59,25 +63,25 @@ const DetailDrawer = ({
     .filter((item): item is Artist => Boolean(item));
 
   let lifespan = '';
-  if (artist) {
-    lifespan = artist.died ? `${artist.born} – ${artist.died}` : `Born ${artist.born}`;
+  if (artist !== null) {
+    lifespan = artist.died !== null ? `${artist.born} – ${artist.died}` : `Born ${artist.born}`;
   }
   const obiStyle = { '--obi-accent': accent.color } as CSSProperties;
 
   return (
     <Drawer
-      open={Boolean(artist)}
+      open={artist !== null}
       onClose={onClose}
       placement="right"
       closable={false}
-      aria-label={artist ? `${artist.artistName} liner notes` : 'Liner notes'}
+      aria-label={artist !== null ? `${artist.artistName} liner notes` : 'Liner notes'}
       styles={{
         wrapper: { width: 'min(460px, 100vw)' },
         header: { display: 'none' },
         body: { padding: 0 },
       }}
     >
-      {artist && (
+      {artist !== null && (
         <>
           <Flex align="center" justify="space-between" className={styles.topBar}>
             <Typography.Text className={styles.kicker}>LINER NOTES</Typography.Text>
@@ -90,7 +94,7 @@ const DetailDrawer = ({
               Close ✕
             </Button>
           </Flex>
-          {selectedEntry && (
+          {selectedEntry !== null && (
             <Flex className={styles.obiHero} style={obiStyle}>
               <Flex
                 vertical
@@ -160,8 +164,8 @@ const DetailDrawer = ({
                 className={styles.facts}
                 styles={{
                   label: {
-                    width: 112,
-                    fontSize: 11.5,
+                    width: FACT_LABEL_WIDTH,
+                    fontSize: FACT_LABEL_FONT_SIZE,
                     fontWeight: 600,
                     color: 'var(--ink-muted)',
                   },
@@ -272,7 +276,9 @@ const DetailDrawer = ({
                         </Typography.Text>
                         <Typography.Text className={styles.discoMeta}>
                           {entry.album.label}
-                          {entry.album.creditedAs ? ` · ${entry.album.creditedAs}` : ''}
+                          {entry.album.creditedAs !== undefined && entry.album.creditedAs.length > 0
+                            ? ` · ${entry.album.creditedAs}`
+                            : ''}
                         </Typography.Text>
                       </Flex>
                     </button>

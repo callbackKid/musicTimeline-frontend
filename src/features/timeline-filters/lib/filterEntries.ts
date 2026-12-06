@@ -11,14 +11,19 @@ import {
 
 import type { FilterState, GroupByCriterion, SwimlaneRow } from '../model/types';
 
+// Places lanes without a firstYear at the end when sorting chronologically.
+const FALLBACK_SORT_YEAR = 9999;
+
 export const filterAlbumEntries = (
   entries: TimelineAlbumEntry[],
   filters: FilterState
 ): TimelineAlbumEntry[] => {
   const normalizedSearch = filters.search.trim().toLowerCase();
+  const yearStart = Math.min(filters.yearStart, filters.yearEnd);
+  const yearEnd = Math.max(filters.yearStart, filters.yearEnd);
 
   return entries.filter(({ album, artist }) => {
-    if (album.year < filters.yearStart || album.year > filters.yearEnd) {
+    if (album.year < yearStart || album.year > yearEnd) {
       return false;
     }
 
@@ -48,7 +53,7 @@ export const filterAlbumEntries = (
       return false;
     }
 
-    if (normalizedSearch) {
+    if (normalizedSearch.length > 0) {
       const haystack = [
         album.title,
         album.creditedAs ?? '',
@@ -84,7 +89,7 @@ export const groupEntriesByYear = (
   const map = new Map<number, TimelineAlbumEntry[]>();
   for (const entry of entries) {
     const existing = map.get(entry.album.year);
-    if (existing) {
+    if (existing !== undefined) {
       existing.push(entry);
     } else {
       map.set(entry.album.year, [entry]);
@@ -99,7 +104,7 @@ export const countActiveFilters = (
   maxYear: number
 ): number => {
   let count = 0;
-  if (filters.search.trim()) {
+  if (filters.search.trim().length > 0) {
     count += 1;
   }
   count += filters.genres.length;
@@ -171,14 +176,14 @@ export const buildSwimlanes = (
           });
         })
         .filter((row) => row.totalEntries > 0)
-        .sort((a, b) => (a.firstYear ?? 9999) - (b.firstYear ?? 9999));
+        .sort((a, b) => (a.firstYear ?? FALLBACK_SORT_YEAR) - (b.firstYear ?? FALLBACK_SORT_YEAR));
     }
 
     case 'label': {
       const byLabel = new Map<string, TimelineAlbumEntry[]>();
       for (const entry of entries) {
         const list = byLabel.get(entry.album.label);
-        if (list) {
+        if (list !== undefined) {
           list.push(entry);
         } else {
           byLabel.set(entry.album.label, [entry]);
@@ -196,7 +201,7 @@ export const buildSwimlanes = (
           if (b.totalEntries !== a.totalEntries) {
             return b.totalEntries - a.totalEntries;
           }
-          return (a.firstYear ?? 9999) - (b.firstYear ?? 9999);
+          return (a.firstYear ?? FALLBACK_SORT_YEAR) - (b.firstYear ?? FALLBACK_SORT_YEAR);
         });
     }
 
@@ -204,7 +209,7 @@ export const buildSwimlanes = (
       const byArtist = new Map<string, { artist: Artist; list: TimelineAlbumEntry[] }>();
       for (const entry of entries) {
         const existing = byArtist.get(entry.artist.id);
-        if (existing) {
+        if (existing !== undefined) {
           existing.list.push(entry);
         } else {
           byArtist.set(entry.artist.id, { artist: entry.artist, list: [entry] });
@@ -213,19 +218,21 @@ export const buildSwimlanes = (
 
       return Array.from(byArtist.values())
         .map(({ artist, list }) => {
-          const lifespan = artist.died ? `${artist.born}–${artist.died}` : `b. ${artist.born}`;
+          const lifespan =
+            artist.died !== null ? `${artist.born}–${artist.died}` : `b. ${artist.born}`;
           const instrumentsText = artist.instruments
             .map((instrument) => INSTRUMENT_LABELS[instrument])
             .join(', ');
           const primaryGenre = artist.genres[0];
           return finalizeSwimlane(artist.id, artist.artistName, list, {
             artist,
-            accentColor: primaryGenre ? GENRE_META[primaryGenre].color : undefined,
+            accentColor: primaryGenre !== undefined ? GENRE_META[primaryGenre].color : undefined,
             subtitle: `${instrumentsText} · ${lifespan}`,
           });
         })
         .sort((a, b) => {
-          const yearDiff = (a.firstYear ?? 9999) - (b.firstYear ?? 9999);
+          const yearDiff =
+            (a.firstYear ?? FALLBACK_SORT_YEAR) - (b.firstYear ?? FALLBACK_SORT_YEAR);
           if (yearDiff !== 0) {
             return yearDiff;
           }

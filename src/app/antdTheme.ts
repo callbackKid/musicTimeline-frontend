@@ -9,7 +9,7 @@ const RADIUS_SM = 6;
 const RADIUS_MD = 10;
 const CONTROL_HEIGHT = 34;
 
-interface ThemePalette {
+type ThemePalette = {
   accentObi: string;
   accentObiHover: string;
   accentObiSoft: string;
@@ -25,7 +25,7 @@ interface ThemePalette {
   borderStrong: string;
   segmentedTrackBg: string;
   segmentedSelectedBg: string;
-}
+};
 
 // Single source of truth for shared light/dark tokens consumed by both Ant Design and CSS Modules.
 const THEME_PALETTES: Record<Theme, ThemePalette> = {
@@ -155,7 +155,6 @@ export const applyThemeCssVars = (mode: Theme): void => {
 
   rootStyle.setProperty('--bg-paper', palette.bgPaper);
   rootStyle.setProperty('--bg-surface', palette.bgSurface);
-  rootStyle.setProperty('--bg-elevated', palette.bgElevated);
   rootStyle.setProperty('--bg-subtle', palette.bgSubtle);
   rootStyle.setProperty('--bg-hover', palette.bgHover);
   rootStyle.setProperty('--ink-primary', palette.inkPrimary);
@@ -164,7 +163,6 @@ export const applyThemeCssVars = (mode: Theme): void => {
   rootStyle.setProperty('--border-hairline', palette.borderHairline);
   rootStyle.setProperty('--border-strong', palette.borderStrong);
   rootStyle.setProperty('--accent-obi', palette.accentObi);
-  rootStyle.setProperty('--accent-obi-hover', palette.accentObiHover);
   rootStyle.setProperty('--accent-obi-soft', palette.accentObiSoft);
   rootStyle.setProperty('--font-sans', FONT_SANS);
   rootStyle.setProperty('--font-mono', FONT_MONO);

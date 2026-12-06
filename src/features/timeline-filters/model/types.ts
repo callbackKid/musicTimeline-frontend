@@ -4,7 +4,7 @@ export type GroupByCriterion = 'chronological' | 'genre' | 'instrument' | 'label
 
 export type LayoutOrientation = 'horizontal' | 'vertical';
 
-export interface FilterState {
+export type FilterState = {
   search: string;
   genres: Genre[];
   instruments: Instrument[];
@@ -13,9 +13,9 @@ export interface FilterState {
   movements: string[];
   yearStart: number;
   yearEnd: number;
-}
+};
 
-export interface SwimlaneRow {
+export type SwimlaneRow = {
   id: string;
   label: string;
   subtitle?: string;
@@ -25,4 +25,4 @@ export interface SwimlaneRow {
   totalEntries: number;
   firstYear: number | null;
   lastYear: number | null;
-}
+};

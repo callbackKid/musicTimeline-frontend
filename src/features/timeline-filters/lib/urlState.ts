@@ -10,17 +10,17 @@ import {
 import { DEFAULT_FILTERS } from '../model/constants';
 import type { FilterState, GroupByCriterion, LayoutOrientation } from '../model/types';
 
-export interface TimelineUrlState {
+export type TimelineUrlState = {
   groupBy: GroupByCriterion;
   orientation: LayoutOrientation;
   filters: FilterState;
-}
+};
 
-export interface TimelineUrlValidationOptions {
+export type TimelineUrlValidationOptions = {
   validLabels: readonly string[];
   validArtistIds: readonly string[];
   validMovements: readonly string[];
-}
+};
 
 const VALID_GROUP_BY: readonly GroupByCriterion[] = [
   'chronological',
@@ -44,7 +44,7 @@ const isGenre = (value: string): value is Genre => VALID_GENRE_SET.has(value);
 const isInstrument = (value: string): value is Instrument => VALID_INSTRUMENT_SET.has(value);
 
 const parseYear = (raw: string | null, fallback: number): number => {
-  if (!raw || !/^\d{4}$/.test(raw)) {
+  if (raw === null || !/^\d{4}$/.test(raw)) {
     return fallback;
   }
   const parsed = Number(raw);
@@ -68,11 +68,11 @@ export const parseTimelineUrlState = (
 
   const rawGroupBy = params.get('group');
   const groupBy: GroupByCriterion =
-    rawGroupBy && isGroupBy(rawGroupBy) ? rawGroupBy : 'chronological';
+    rawGroupBy !== null && isGroupBy(rawGroupBy) ? rawGroupBy : 'chronological';
 
   const rawOrientation = params.get('layout');
   const orientation: LayoutOrientation =
-    rawOrientation && isOrientation(rawOrientation) ? rawOrientation : 'horizontal';
+    rawOrientation !== null && isOrientation(rawOrientation) ? rawOrientation : 'horizontal';
 
   const rawSearch = params.get('q') ?? '';
   const genres = uniqueValues(params.getAll('genre').filter(isGenre));
@@ -115,7 +115,7 @@ export const serializeTimelineUrlState = (state: TimelineUrlState): string => {
   if (state.orientation !== 'horizontal') {
     params.set('layout', state.orientation);
   }
-  if (state.filters.search.trim()) {
+  if (state.filters.search.trim().length > 0) {
     params.set('q', state.filters.search.trim());
   }
   for (const genre of state.filters.genres) {
@@ -141,5 +141,5 @@ export const serializeTimelineUrlState = (state: TimelineUrlState): string => {
   }
 
   const query = params.toString();
-  return query ? `?${query}` : '';
+  return query.length > 0 ? `?${query}` : '';
 };

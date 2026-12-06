@@ -11,7 +11,7 @@ import type { LayoutOrientation } from '@/features/timeline-filters';
 
 import styles from './ChronologicalTimeline.module.css';
 
-interface ChronologicalTimelineProps {
+type ChronologicalTimelineProps = {
   years: number[];
   entriesByYear: Map<number, TimelineAlbumEntry[]>;
   orientation: LayoutOrientation;
@@ -26,7 +26,7 @@ interface ChronologicalTimelineProps {
   onFilterGenre: (genre: Genre) => void;
   onFilterLabel: (label: string) => void;
   onFilterInstrument: (instrument: Instrument) => void;
-}
+};
 
 const MIN_SCROLL_STEP_PX = 420;
 const SCROLL_VIEWPORT_RATIO = 0.65;
@@ -51,7 +51,7 @@ const ChronologicalTimeline = ({
 
   const scrollTrack = (direction: -1 | 1) => {
     const scroller = scrollerRef.current;
-    if (!scroller) {
+    if (scroller === null) {
       return;
     }
     scroller.scrollBy({
@@ -61,7 +61,7 @@ const ChronologicalTimeline = ({
   };
 
   const registerYearNode = (year: number, node: HTMLElement | null) => {
-    if (node) {
+    if (node !== null) {
       yearRefs.current.set(year, node);
     } else {
       yearRefs.current.delete(year);
