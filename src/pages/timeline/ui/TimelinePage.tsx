@@ -7,7 +7,6 @@ import { DetailDrawer } from '@/widgets/detail-drawer';
 import { ChronologicalTimeline, SwimlaneTimeline } from '@/widgets/timeline-board';
 
 import { useTimelineState } from '../model/useTimelineState';
-import Header from './Header';
 
 import styles from './TimelinePage.module.css';
 
@@ -112,7 +111,6 @@ const TimelinePage = () => {
 
   return (
     <Layout className={styles.shell}>
-      <Header />
       <CriteriaBar
         groupBy={groupBy}
         onGroupByChange={setGroupBy}

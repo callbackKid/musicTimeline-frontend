@@ -1,0 +1,196 @@
+.topBar {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.obiHero {
+  display: flex;
+  background: var(--obi-canvas);
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.obiStrip {
+  width: 66px;
+  background: var(--obi-accent, var(--accent-obi));
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.obiSpan {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-on-accent);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.obiEra {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-on-accent);
+  opacity: 0.92;
+}
+
+.obiMain {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.obiPeriod {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-on-dark-muted);
+}
+
+.obiTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--ink-on-dark);
+}
+
+.body {
+  padding: 20px 22px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.characteristics {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  padding: 14px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.workList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workItem {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.workYear {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-obi);
+  flex-shrink: 0;
+}
+
+.workInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workTitle {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink-primary);
+}
+
+.composerLink {
+  padding: 0;
+  height: auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-indigo);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.composerLink:hover {
+  color: var(--accent-obi);
+}
+
+.workNote {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.relatedGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.relatedGrid .relatedCard {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  white-space: normal;
+}
+
+.relatedCard:hover {
+  border-color: var(--accent-indigo);
+}
+
+.relatedName {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.relatedPeriod {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}

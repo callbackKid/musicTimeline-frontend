@@ -1,50 +1,7 @@
 .shell {
-  min-height: 100vh;
+  flex: 1;
   display: flex;
   flex-direction: column;
-}
-
-.masthead {
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.mastheadInner {
-  max-width: 1520px;
-  margin: 0 auto;
-  padding: 22px 28px 18px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.masthead .title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-  color: var(--ink-primary);
-}
-
-.mastheadMeta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.themeBtn {
-  width: 36px;
-  height: 36px;
-}
-
-.themeIcon {
-  width: 18px;
-  height: 18px;
 }
 
 .stage {
@@ -85,10 +42,6 @@
 }
 
 @media (max-width: 760px) {
-  .mastheadInner {
-    padding: 16px 16px 14px;
-  }
-
   .emptyState {
     margin: 36px 16px;
   }
