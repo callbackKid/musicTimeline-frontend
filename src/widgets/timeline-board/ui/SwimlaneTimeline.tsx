@@ -13,7 +13,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { GroupByCriterion, SwimlaneRow } from '@/features/timeline-filters';
-import { AppButton } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
 
 import styles from './SwimlaneTimeline.module.css';
 
@@ -107,10 +107,10 @@ const SwimlaneTimeline = ({
   return (
     <div className={styles.shell}>
       <div className={styles.scrollControls}>
-        <span className={styles.hint}>
+        <Text variant="muted" className={styles.hint}>
           Showing {lanes.length} {lanes.length === 1 ? criterion : `${criterion}s`} across{' '}
           {firstVisibleYear}–{lastVisibleYear} · Click any lane heading to focus
-        </span>
+        </Text>
         <div className={styles.scrollNavBtns}>
           <AppButton
             size="small"
@@ -140,10 +140,10 @@ const SwimlaneTimeline = ({
         >
           <div className={styles.headerRow} style={{ gridTemplateColumns }}>
             <div className={styles.corner}>
-              <span>{criterion.toUpperCase()}</span>
-              <span className={styles.cornerArrow} aria-hidden="true">
+              <Text variant="inherit">{criterion.toUpperCase()}</Text>
+              <Text variant="inherit" className={styles.cornerArrow} aria-hidden>
                 YEAR →
-              </span>
+              </Text>
             </div>
             {years.map((year) => {
               const isDecade = year % 10 === 0 || year === MIN_YEAR;
@@ -167,7 +167,7 @@ const SwimlaneTimeline = ({
                   }}
                   className={headClasses}
                 >
-                  <span>{year}</span>
+                  <Text variant="inherit">{year}</Text>
                 </div>
               );
             })}
@@ -254,16 +254,20 @@ const SwimlaneTimeline = ({
                     aria-hidden="true"
                   />
                   <div className={styles.labelContent}>
-                    <span className={styles.laneTitle}>{lane.label}</span>
+                    <Text variant="title" level={2} className={styles.laneTitle}>
+                      {lane.label}
+                    </Text>
                     {lane.subtitle !== undefined && lane.subtitle.length > 0 && (
-                      <span className={styles.laneSubtitle}>{lane.subtitle}</span>
+                      <Text variant="muted" className={styles.laneSubtitle}>
+                        {lane.subtitle}
+                      </Text>
                     )}
                     {lane.firstYear !== null && lane.lastYear !== null && (
-                      <span className={styles.spanYears}>
+                      <Text variant="mono" className={styles.spanYears}>
                         {lane.firstYear === lane.lastYear
                           ? lane.firstYear
                           : `${lane.firstYear}–${lane.lastYear}`}
-                      </span>
+                      </Text>
                     )}
                   </div>
                 </AppButton>

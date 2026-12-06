@@ -178,7 +178,7 @@
   min-width: 0;
 }
 
-.laneTitle {
+.labelContent .laneTitle {
   font-weight: 600;
   font-size: 13.5px;
   color: var(--ink-primary);

@@ -8,7 +8,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { LayoutOrientation } from '@/features/timeline-filters';
-import { AppButton } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
 
 import styles from './ChronologicalTimeline.module.css';
 
@@ -92,12 +92,18 @@ const ChronologicalTimeline = ({
               }
             >
               <div className={styles.verticalYearMarker}>
-                {decadeChanged && <span className={styles.decadeTag}>{decadeLabel}</span>}
+                {decadeChanged && (
+                  <Text variant="kicker" className={styles.decadeTag}>
+                    {decadeLabel}
+                  </Text>
+                )}
                 <div className={styles.verticalYearBadge}>
-                  <span className={styles.yearNumber}>{year}</span>
-                  <span className={styles.yearCount}>
+                  <Text variant="mono" level={2} className={styles.yearNumber}>
+                    {year}
+                  </Text>
+                  <Text variant="muted" className={styles.yearCount}>
                     {items.length} {items.length === 1 ? 'album' : 'albums'}
-                  </span>
+                  </Text>
                 </div>
               </div>
 
@@ -128,9 +134,9 @@ const ChronologicalTimeline = ({
   return (
     <div className={styles.horizontalShell}>
       <div className={styles.scrollControls}>
-        <span className={styles.hint}>
+        <Text variant="muted" className={styles.hint}>
           Scroll horizontally across years · Click any album for liner notes · Click tags to filter
-        </span>
+        </Text>
         <div className={styles.scrollNavBtns}>
           <AppButton
             size="small"
@@ -181,12 +187,22 @@ const ChronologicalTimeline = ({
               >
                 <header className={styles.yearColumnHeader}>
                   <div className={styles.yearDecadeSlot}>
-                    {isDecadeStart && <span className={styles.decadeTag}>{decadeLabel}</span>}
+                    {isDecadeStart && (
+                      <Text variant="kicker" className={styles.decadeTag}>
+                        {decadeLabel}
+                      </Text>
+                    )}
                   </div>
                   <div className={styles.yearRailRow}>
                     <span className={styles.yearNode} aria-hidden="true" />
-                    <h2 className={styles.yearHeading}>{year}</h2>
-                    {!isEmpty && <span className={styles.yearPillCount}>{items.length}</span>}
+                    <Text variant="mono" level={2} className={styles.yearHeading}>
+                      {year}
+                    </Text>
+                    {!isEmpty && (
+                      <Text variant="mono" className={styles.yearPillCount}>
+                        {items.length}
+                      </Text>
+                    )}
                   </div>
                 </header>
 

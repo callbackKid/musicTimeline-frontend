@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { AppButton } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
 
 import { GENRE_META, INSTRUMENT_LABELS } from '../model/constants';
 import type { CardVisibleFields, Genre, Instrument, TimelineAlbumEntry } from '../model/types';
@@ -65,21 +65,29 @@ const AlbumCard = ({
         aria-label={`${album.title} by ${artist.artistName} (${album.year})`}
       >
         <div className={styles.head}>
-          <h3 className={styles.title}>{album.title}</h3>
+          <Text variant="title" level={3} className={styles.title}>
+            {album.title}
+          </Text>
           {isRelated && (
-            <span className={styles.relatedPip} data-tooltip="Connected musician">
+            <Text variant="mono" className={styles.relatedPip} data-tooltip="Connected musician">
               Related
-            </span>
+            </Text>
           )}
         </div>
 
-        {cardFields.artist && <p className={styles.artist}>{artist.artistName}</p>}
+        {cardFields.artist && (
+          <Text variant="secondary" paragraph className={styles.artist}>
+            {artist.artistName}
+          </Text>
+        )}
 
         {cardFields.creditedAs &&
           album.creditedAs !== undefined &&
           album.creditedAs.length > 0 &&
           album.creditedAs !== artist.artistName && (
-            <p className={styles.credited}>as {album.creditedAs}</p>
+            <Text variant="muted" paragraph className={styles.credited}>
+              as {album.creditedAs}
+            </Text>
           )}
       </AppButton>
 

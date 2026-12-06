@@ -63,9 +63,12 @@ const YearScrubber = ({
                 <span className={styles.track}>
                   <span className={styles.bar} style={{ height: `${heightPercent}%` }} />
                 </span>
-                <span className={isLandmark ? `${styles.year} ${styles.landmark}` : styles.year}>
+                <Text
+                  variant="mono"
+                  className={isLandmark ? `${styles.year} ${styles.landmark}` : styles.year}
+                >
                   {isLandmark ? year : `'${String(year).slice(2)}`}
-                </span>
+                </Text>
               </AppButton>
             );
           })}
