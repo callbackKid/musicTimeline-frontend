@@ -112,10 +112,12 @@ const TimelinePage = () => {
 
   return (
     <Layout className={styles.shell}>
-      <Header groupBy={groupBy} orientation={orientation} onOrientationChange={setOrientation} />
+      <Header />
       <CriteriaBar
         groupBy={groupBy}
         onGroupByChange={setGroupBy}
+        orientation={orientation}
+        onOrientationChange={setOrientation}
         filters={filters}
         onFiltersChange={setFilters}
         onResetFilters={handleResetFilters}

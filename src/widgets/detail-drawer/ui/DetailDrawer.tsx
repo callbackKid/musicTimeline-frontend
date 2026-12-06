@@ -154,7 +154,6 @@ const DetailDrawer = ({
                   Show only this artist
                 </AppButton>
               </Flex>
-
               <Descriptions
                 column={1}
                 size="small"
@@ -246,7 +245,6 @@ const DetailDrawer = ({
                 ]}
               />
             </Flex>
-
             <Flex vertical gap={12}>
               <Text variant="label" level={4} className={styles.sectionTitle}>
                 Discography in Archive ({artistEntries.length})
@@ -284,7 +282,6 @@ const DetailDrawer = ({
                 })}
               </Flex>
             </Flex>
-
             {relatedArtists.length > 0 && (
               <Flex vertical gap={12}>
                 <Text variant="label" level={4} className={styles.sectionTitle}>

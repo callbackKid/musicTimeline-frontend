@@ -30,23 +30,25 @@
   align-items: end;
 }
 
-.col {
+.bars .col {
   border: none;
   background: transparent;
   padding: 2px 1px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
+  text-align: center;
   gap: 4px;
   border-radius: 4px;
   transition: background-color 120ms ease;
 }
 
-.col:hover:not(:disabled) {
+.bars .col:hover:not(:disabled) {
   background: var(--bg-subtle);
 }
 
-.col:disabled {
+.bars .col:disabled {
   cursor: default;
 }
 

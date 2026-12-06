@@ -1,4 +1,4 @@
-import { Flex } from 'antd';
+import { Flex, Segmented } from 'antd';
 import { useMemo, useState } from 'react';
 
 import {
@@ -10,9 +10,10 @@ import {
   MIN_YEAR,
   type TimelineAlbumEntry,
 } from '@/entities/music';
+import { Text } from '@/shared/ui';
 
 import { countActiveFilters } from '../lib/filterEntries';
-import type { FilterState, GroupByCriterion } from '../model/types';
+import type { FilterState, GroupByCriterion, LayoutOrientation } from '../model/types';
 import ActiveCriteriaStrip from './ActiveCriteriaStrip';
 import CardDetailsControl from './CardDetailsControl';
 import FilterByRow from './FilterByRow';
@@ -26,6 +27,8 @@ import styles from './CriteriaBar.module.css';
 type CriteriaBarProps = {
   groupBy: GroupByCriterion;
   onGroupByChange: (value: GroupByCriterion) => void;
+  orientation: LayoutOrientation;
+  onOrientationChange: (orientation: LayoutOrientation) => void;
   filters: FilterState;
   onFiltersChange: (updater: (previous: FilterState) => FilterState) => void;
   onResetFilters: () => void;
@@ -40,6 +43,8 @@ type CriteriaBarProps = {
 const CriteriaBar = ({
   groupBy,
   onGroupByChange,
+  orientation,
+  onOrientationChange,
   filters,
   onFiltersChange,
   onResetFilters,
@@ -98,14 +103,44 @@ const CriteriaBar = ({
     <section className={styles.panel} aria-label="Timeline criteria and filters">
       <Flex vertical gap={12} className={styles.inner}>
         <Flex align="flex-end" justify="space-between" gap={16} wrap="wrap">
-          <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
+          <Flex align="flex-end" gap={16} wrap="wrap">
+            <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
+            {groupBy === 'chronological' && (
+              <Flex vertical gap={5}>
+                <Text variant="label">Direction</Text>
+                <Segmented<LayoutOrientation>
+                  aria-label="Timeline layout orientation"
+                  value={orientation}
+                  onChange={onOrientationChange}
+                  options={[
+                    {
+                      value: 'horizontal',
+                      label: (
+                        <Text variant="inherit" data-tooltip="Horizontal year-by-year track">
+                          Horizontal
+                        </Text>
+                      ),
+                    },
+                    {
+                      value: 'vertical',
+                      label: (
+                        <Text variant="inherit" data-tooltip="Vertical editorial list">
+                          Vertical
+                        </Text>
+                      ),
+                    },
+                  ]}
+                />
+              </Flex>
+            )}
+            <YearRangeControl
+              yearStart={filters.yearStart}
+              yearEnd={filters.yearEnd}
+              onRangeChange={handleYearRangeChange}
+            />
+            <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
+          </Flex>
           <SearchControl value={filters.search} onChange={handleSearchChange} />
-          <YearRangeControl
-            yearStart={filters.yearStart}
-            yearEnd={filters.yearEnd}
-            onRangeChange={handleYearRangeChange}
-          />
-          <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
         </Flex>
 
         <FilterByRow

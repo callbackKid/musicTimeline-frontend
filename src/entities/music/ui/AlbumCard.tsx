@@ -49,12 +49,10 @@ const AlbumCard = ({
     .filter(Boolean)
     .join(' ');
 
-  const accentStyle = { '--card-accent': accentColor } as CSSProperties;
-
   return (
     <article
       className={cardClasses}
-      style={accentStyle}
+      style={{ '--card-accent': accentColor } as CSSProperties}
       onMouseEnter={() => onHoverArtist(artist.id)}
       onMouseLeave={() => onHoverArtist(null)}
     >
@@ -74,13 +72,11 @@ const AlbumCard = ({
             </Text>
           )}
         </div>
-
         {cardFields.artist && (
           <Text variant="secondary" paragraph className={styles.artist}>
             {artist.artistName}
           </Text>
         )}
-
         {cardFields.creditedAs &&
           album.creditedAs !== undefined &&
           album.creditedAs.length > 0 &&

@@ -1,11 +1,12 @@
 import { Button } from 'antd';
-import type { CSSProperties, MouseEventHandler, ReactNode } from 'react';
+import type { CSSProperties, MouseEventHandler, ReactNode, Ref } from 'react';
 
 import styles from './AppButton.module.css';
 
 type AppButtonVariant = 'primary' | 'default' | 'ghost' | 'link' | 'pill' | 'tab' | 'unstyled';
 
 type AppButtonProps = {
+  ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
   variant?: AppButtonVariant;
   size?: 'small' | 'middle' | 'large';
   shape?: 'default' | 'circle' | 'round';
@@ -33,6 +34,7 @@ const ANTD_TYPE_BY_VARIANT: Record<AppButtonVariant, 'primary' | 'default' | 'li
 };
 
 const AppButton = ({
+  ref,
   variant = 'default',
   size,
   shape,
@@ -56,6 +58,7 @@ const AppButton = ({
 
   return (
     <Button
+      ref={ref}
       type={ANTD_TYPE_BY_VARIANT[variant]}
       ghost={variant === 'ghost'}
       size={size}
