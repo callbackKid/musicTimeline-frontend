@@ -86,7 +86,6 @@ const AlbumCard = ({
             </Text>
           )}
       </AppButton>
-
       {(cardFields.label || cardFields.genres || cardFields.instruments) && (
         <div className={styles.meta}>
           {cardFields.label && (
@@ -102,7 +101,6 @@ const AlbumCard = ({
               {album.label}
             </AppButton>
           )}
-
           {cardFields.genres && album.genres.length > 0 && (
             <div className={styles.tags}>
               {album.genres.map((genre) => {
@@ -129,7 +127,6 @@ const AlbumCard = ({
               })}
             </div>
           )}
-
           {cardFields.instruments && artist.instruments.length > 0 && (
             <div className={styles.tags}>
               {artist.instruments.map((instrument) => (
