@@ -1,5 +1,7 @@
 import { Flex, Input } from 'antd';
 
+import { IconSearch } from '@/shared/ui/icons';
+
 import styles from './CriteriaBar.module.css';
 
 type SearchControlProps = {
@@ -18,17 +20,7 @@ const SearchControl = ({ value, onChange }: SearchControlProps) => (
       allowClear
       placeholder="Artist, album, label, instrument…"
       value={value}
-      prefix={
-        <svg className={styles.searchIcon} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.6" />
-          <path
-            d="M13.5 13.5L17 17"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      }
+      prefix={<IconSearch className={styles.searchIcon} />}
       onChange={(event) => onChange(event.target.value)}
     />
   </Flex>

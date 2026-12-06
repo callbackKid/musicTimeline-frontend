@@ -56,6 +56,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 ## React
 
 - Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file; split large UI files into focused subcomponents and extract page/feature state into `model/` hooks.
+- SVG icons live in separate named-export files under `src/shared/ui/icons/` (`IconLightTheme.tsx`, `IconDarkTheme.tsx`, `IconSearch.tsx`, …), never inline in feature or page components.
 - Exception: React error boundaries (`src/app/ErrorBoundary.tsx`) use a class component as required by React.
 - Props are typed inline next to the destructuring (or via a local `Props` type); shared shapes are exported types.
 - List the props a component accepts explicitly; avoid catch-all `...props` spreads.
