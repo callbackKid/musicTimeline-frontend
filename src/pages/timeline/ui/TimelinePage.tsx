@@ -1,7 +1,8 @@
-import { Button, Flex, Layout, Typography } from 'antd';
+import { Flex, Layout } from 'antd';
 
 import { japaneseJazzArtists } from '@/entities/music';
 import { CriteriaBar, YearScrubber } from '@/features/timeline-filters';
+import { AppButton, Text } from '@/shared/ui';
 import { DetailDrawer } from '@/widgets/detail-drawer';
 import { ChronologicalTimeline, SwimlaneTimeline } from '@/widgets/timeline-board';
 
@@ -50,19 +51,19 @@ const TimelinePage = () => {
     if (filteredEntries.length === 0) {
       return (
         <Flex vertical align="center" className={styles.emptyState} role="status">
-          <Typography.Paragraph className={styles.emptyKicker}>
+          <Text variant="kicker" paragraph className={styles.emptyKicker}>
             NO MATCHING RELEASES
-          </Typography.Paragraph>
-          <Typography.Title level={2} className={styles.emptyTitle}>
+          </Text>
+          <Text variant="title" level={2} className={styles.emptyTitle}>
             No albums match this combination of criteria
-          </Typography.Title>
-          <Typography.Paragraph className={styles.emptyCopy}>
+          </Text>
+          <Text variant="secondary" paragraph className={styles.emptyCopy}>
             Try widening the year range or removing one of the active genre, instrument, label, or
             artist filters.
-          </Typography.Paragraph>
-          <Button type="primary" onClick={handleResetFilters}>
+          </Text>
+          <AppButton variant="primary" onClick={handleResetFilters}>
             Reset all criteria
-          </Button>
+          </AppButton>
         </Flex>
       );
     }

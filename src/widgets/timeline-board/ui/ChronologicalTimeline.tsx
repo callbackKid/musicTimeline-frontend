@@ -8,6 +8,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { LayoutOrientation } from '@/features/timeline-filters';
+import { AppButton } from '@/shared/ui';
 
 import styles from './ChronologicalTimeline.module.css';
 
@@ -131,24 +132,24 @@ const ChronologicalTimeline = ({
           Scroll horizontally across years · Click any album for liner notes · Click tags to filter
         </span>
         <div className={styles.scrollNavBtns}>
-          <button
-            type="button"
+          <AppButton
+            size="small"
             className={styles.scrollArrowBtn}
             onClick={() => scrollTrack(-1)}
             aria-label="Scroll earlier in timeline"
             data-tooltip="Scroll to earlier years"
           >
             ← Earlier
-          </button>
-          <button
-            type="button"
+          </AppButton>
+          <AppButton
+            size="small"
             className={styles.scrollArrowBtn}
             onClick={() => scrollTrack(1)}
             aria-label="Scroll later in timeline"
             data-tooltip="Scroll to later years"
           >
             Later →
-          </button>
+          </AppButton>
         </div>
       </div>
 

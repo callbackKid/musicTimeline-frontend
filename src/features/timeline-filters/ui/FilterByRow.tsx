@@ -1,4 +1,6 @@
-import { Flex, Typography } from 'antd';
+import { Flex } from 'antd';
+
+import { AppButton, Text } from '@/shared/ui';
 
 import { ERA_PRESETS } from '../model/constants';
 import type { FilterState } from '../model/types';
@@ -25,7 +27,9 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
   return (
     <Flex align="center" justify="space-between" gap={16} wrap="wrap" className={styles.rowTabs}>
       <Flex align="center" gap={6} wrap="wrap">
-        <Typography.Text className={styles.criterionTabsCaption}>Filter by</Typography.Text>
+        <Text variant="label" className={styles.criterionTabsCaption}>
+          Filter by
+        </Text>
         <Flex
           align="center"
           gap={6}
@@ -36,9 +40,9 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
           {filterTabs.map((tab) => {
             const isSelected = activeTab === tab.id;
             return (
-              <button
+              <AppButton
                 key={tab.id}
-                type="button"
+                variant="tab"
                 role="tab"
                 aria-selected={isSelected}
                 className={
@@ -48,11 +52,13 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
                 }
                 onClick={() => onActiveTabChange(tab.id)}
               >
-                <Typography.Text className={styles.inheritText}>{tab.label}</Typography.Text>
+                <Text variant="inherit">{tab.label}</Text>
                 {tab.selectedCount > 0 && (
-                  <Typography.Text className={styles.tabCount}>{tab.selectedCount}</Typography.Text>
+                  <Text variant="mono" className={styles.tabCount}>
+                    {tab.selectedCount}
+                  </Text>
                 )}
-              </button>
+              </AppButton>
             );
           })}
         </Flex>
@@ -62,15 +68,15 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
         {ERA_PRESETS.map((preset) => {
           const isActive = filters.yearStart === preset.start && filters.yearEnd === preset.end;
           return (
-            <button
+            <AppButton
               key={preset.id}
-              type="button"
+              variant="pill"
               aria-pressed={isActive}
               className={isActive ? `${styles.eraChip} ${styles.eraChipActive}` : styles.eraChip}
               onClick={() => onEraSelect(preset.start, preset.end)}
             >
               {preset.label}
-            </button>
+            </AppButton>
           );
         })}
       </Flex>

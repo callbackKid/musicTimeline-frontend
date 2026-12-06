@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 
+import { AppButton } from '@/shared/ui';
+
 import { GENRE_META, INSTRUMENT_LABELS } from '../model/constants';
 import type { CardVisibleFields, Genre, Instrument, TimelineAlbumEntry } from '../model/types';
 
@@ -56,8 +58,8 @@ const AlbumCard = ({
       onMouseEnter={() => onHoverArtist(artist.id)}
       onMouseLeave={() => onHoverArtist(null)}
     >
-      <button
-        type="button"
+      <AppButton
+        variant="unstyled"
         className={styles.trigger}
         onClick={() => onSelect(entry)}
         aria-label={`${album.title} by ${artist.artistName} (${album.year})`}
@@ -79,13 +81,13 @@ const AlbumCard = ({
           album.creditedAs !== artist.artistName && (
             <p className={styles.credited}>as {album.creditedAs}</p>
           )}
-      </button>
+      </AppButton>
 
       {(cardFields.label || cardFields.genres || cardFields.instruments) && (
         <div className={styles.meta}>
           {cardFields.label && (
-            <button
-              type="button"
+            <AppButton
+              variant="unstyled"
               className={styles.labelBtn}
               data-tooltip={`Filter timeline by label: ${album.label}`}
               onClick={(event) => {
@@ -94,7 +96,7 @@ const AlbumCard = ({
               }}
             >
               {album.label}
-            </button>
+            </AppButton>
           )}
 
           {cardFields.genres && album.genres.length > 0 && (
@@ -102,9 +104,9 @@ const AlbumCard = ({
               {album.genres.map((genre) => {
                 const meta = GENRE_META[genre];
                 return (
-                  <button
+                  <AppButton
                     key={genre}
-                    type="button"
+                    variant="pill"
                     className={styles.genreTag}
                     style={{
                       color: meta.color,
@@ -118,7 +120,7 @@ const AlbumCard = ({
                     }}
                   >
                     {meta.label}
-                  </button>
+                  </AppButton>
                 );
               })}
             </div>
@@ -127,9 +129,9 @@ const AlbumCard = ({
           {cardFields.instruments && artist.instruments.length > 0 && (
             <div className={styles.tags}>
               {artist.instruments.map((instrument) => (
-                <button
+                <AppButton
                   key={instrument}
-                  type="button"
+                  variant="pill"
                   className={styles.instrumentTag}
                   data-tooltip={`Filter timeline by instrument: ${INSTRUMENT_LABELS[instrument]}`}
                   onClick={(event) => {
@@ -138,7 +140,7 @@ const AlbumCard = ({
                   }}
                 >
                   {INSTRUMENT_LABELS[instrument]}
-                </button>
+                </AppButton>
               ))}
             </div>
           )}

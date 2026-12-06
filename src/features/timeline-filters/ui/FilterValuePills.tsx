@@ -1,4 +1,4 @@
-import { Flex, Typography } from 'antd';
+import { Flex } from 'antd';
 
 import {
   ALL_GENRES,
@@ -9,6 +9,7 @@ import {
   type Instrument,
   INSTRUMENT_LABELS,
 } from '@/entities/music';
+import { AppButton, Text } from '@/shared/ui';
 
 import type { FilterState } from '../model/types';
 
@@ -60,9 +61,9 @@ const FilterValuePills = ({
         const isActive = filters.genres.includes(genre);
         const count = counts.genres.get(genre) ?? 0;
         return (
-          <button
+          <AppButton
             key={genre}
-            type="button"
+            variant="pill"
             className={
               isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
             }
@@ -90,9 +91,11 @@ const FilterValuePills = ({
               }}
               aria-hidden="true"
             />
-            <Typography.Text className={styles.inheritText}>{meta.label}</Typography.Text>
-            <Typography.Text className={styles.pillCount}>{count}</Typography.Text>
-          </button>
+            <Text variant="inherit">{meta.label}</Text>
+            <Text variant="inherit" className={styles.pillCount}>
+              {count}
+            </Text>
+          </AppButton>
         );
       })}
 
@@ -101,9 +104,9 @@ const FilterValuePills = ({
         const isActive = filters.instruments.includes(instrument);
         const count = counts.instruments.get(instrument) ?? 0;
         return (
-          <button
+          <AppButton
             key={instrument}
-            type="button"
+            variant="pill"
             className={
               isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
             }
@@ -115,11 +118,11 @@ const FilterValuePills = ({
             }
             aria-pressed={isActive}
           >
-            <Typography.Text className={styles.inheritText}>
-              {INSTRUMENT_LABELS[instrument]}
-            </Typography.Text>
-            <Typography.Text className={styles.pillCount}>{count}</Typography.Text>
-          </button>
+            <Text variant="inherit">{INSTRUMENT_LABELS[instrument]}</Text>
+            <Text variant="inherit" className={styles.pillCount}>
+              {count}
+            </Text>
+          </AppButton>
         );
       })}
 
@@ -128,9 +131,9 @@ const FilterValuePills = ({
         const isActive = filters.labels.includes(label);
         const count = counts.labels.get(label) ?? 0;
         return (
-          <button
+          <AppButton
             key={label}
-            type="button"
+            variant="pill"
             className={
               isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
             }
@@ -142,9 +145,11 @@ const FilterValuePills = ({
             }
             aria-pressed={isActive}
           >
-            <Typography.Text className={styles.inheritText}>{label}</Typography.Text>
-            <Typography.Text className={styles.pillCount}>{count}</Typography.Text>
-          </button>
+            <Text variant="inherit">{label}</Text>
+            <Text variant="inherit" className={styles.pillCount}>
+              {count}
+            </Text>
+          </AppButton>
         );
       })}
 
@@ -153,9 +158,9 @@ const FilterValuePills = ({
         const isActive = filters.artistIds.includes(artist.id);
         const count = counts.artists.get(artist.id) ?? 0;
         return (
-          <button
+          <AppButton
             key={artist.id}
-            type="button"
+            variant="pill"
             className={
               isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
             }
@@ -167,9 +172,11 @@ const FilterValuePills = ({
             }
             aria-pressed={isActive}
           >
-            <Typography.Text className={styles.inheritText}>{artist.artistName}</Typography.Text>
-            <Typography.Text className={styles.pillCount}>{count}</Typography.Text>
-          </button>
+            <Text variant="inherit">{artist.artistName}</Text>
+            <Text variant="inherit" className={styles.pillCount}>
+              {count}
+            </Text>
+          </AppButton>
         );
       })}
 
@@ -178,9 +185,9 @@ const FilterValuePills = ({
         const isActive = filters.movements.includes(movement);
         const count = counts.movements.get(movement) ?? 0;
         return (
-          <button
+          <AppButton
             key={movement}
-            type="button"
+            variant="pill"
             className={
               isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
             }
@@ -192,9 +199,11 @@ const FilterValuePills = ({
             }
             aria-pressed={isActive}
           >
-            <Typography.Text className={styles.inheritText}>{movement}</Typography.Text>
-            <Typography.Text className={styles.pillCount}>{count}</Typography.Text>
-          </button>
+            <Text variant="inherit">{movement}</Text>
+            <Text variant="inherit" className={styles.pillCount}>
+              {count}
+            </Text>
+          </AppButton>
         );
       })}
   </Flex>

@@ -1,0 +1,51 @@
+.text.label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.text.kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-obi);
+}
+
+.text.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.text.body {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.text.secondary {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.text.muted {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.text.mono {
+  margin: 0;
+  font-family: var(--font-mono);
+}
+
+.text.inherit {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}

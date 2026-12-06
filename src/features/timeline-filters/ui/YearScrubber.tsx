@@ -1,4 +1,5 @@
 import { ALL_YEARS, MAX_YEAR, MIN_YEAR } from '@/entities/music';
+import { AppButton, Text } from '@/shared/ui';
 
 import styles from './YearScrubber.module.css';
 
@@ -25,7 +26,9 @@ const YearScrubber = ({
   return (
     <nav className={styles.scrubber} aria-label="Jump to year on timeline">
       <div className={styles.inner}>
-        <span className={styles.caption}>Jump to year</span>
+        <Text variant="label" className={styles.caption}>
+          Jump to year
+        </Text>
         <div className={styles.bars}>
           {ALL_YEARS.map((year) => {
             const count = yearCounts.get(year) ?? 0;
@@ -48,9 +51,9 @@ const YearScrubber = ({
               .join(' ');
 
             return (
-              <button
+              <AppButton
                 key={year}
-                type="button"
+                variant="unstyled"
                 disabled={!inRange}
                 className={columnClasses}
                 onClick={() => onJumpToYear(year)}
@@ -63,7 +66,7 @@ const YearScrubber = ({
                 <span className={isLandmark ? `${styles.year} ${styles.landmark}` : styles.year}>
                   {isLandmark ? year : `'${String(year).slice(2)}`}
                 </span>
-              </button>
+              </AppButton>
             );
           })}
         </div>

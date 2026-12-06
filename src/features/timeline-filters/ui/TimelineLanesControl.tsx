@@ -1,9 +1,9 @@
-import { Flex, Segmented, Typography } from 'antd';
+import { Flex, Segmented } from 'antd';
+
+import { Text } from '@/shared/ui';
 
 import { GROUP_BY_OPTIONS } from '../model/constants';
 import type { GroupByCriterion } from '../model/types';
-
-import styles from './CriteriaBar.module.css';
 
 type TimelineLanesControlProps = {
   groupBy: GroupByCriterion;
@@ -12,14 +12,18 @@ type TimelineLanesControlProps = {
 
 const TimelineLanesControl = ({ groupBy, onGroupByChange }: TimelineLanesControlProps) => (
   <Flex vertical gap={5}>
-    <Typography.Text className={styles.controlLabel}>Timeline lanes</Typography.Text>
+    <Text variant="label">Timeline lanes</Text>
     <Segmented<GroupByCriterion>
       aria-label="Group timeline by criterion"
       value={groupBy}
       onChange={onGroupByChange}
       options={GROUP_BY_OPTIONS.map((option) => ({
         value: option.value,
-        label: <Typography.Text data-tooltip={option.description}>{option.label}</Typography.Text>,
+        label: (
+          <Text variant="inherit" data-tooltip={option.description}>
+            {option.label}
+          </Text>
+        ),
       }))}
     />
   </Flex>

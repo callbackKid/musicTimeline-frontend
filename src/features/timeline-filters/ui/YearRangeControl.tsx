@@ -1,6 +1,7 @@
-import { Flex, Select, Typography } from 'antd';
+import { Flex, Select } from 'antd';
 
 import { ALL_YEARS } from '@/entities/music';
+import { Text } from '@/shared/ui';
 
 import styles from './CriteriaBar.module.css';
 
@@ -23,7 +24,7 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
 
   return (
     <Flex vertical gap={5}>
-      <Typography.Text className={styles.controlLabel}>Year range</Typography.Text>
+      <Text variant="label">Year range</Text>
       <Flex align="center" gap={6}>
         <Select<number>
           aria-label="Start year"
@@ -33,9 +34,9 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
           popupMatchSelectWidth={false}
           onChange={handleYearStartChange}
         />
-        <Typography.Text className={styles.rangeDash} aria-hidden="true">
+        <Text variant="muted" aria-hidden>
           –
-        </Typography.Text>
+        </Text>
         <Select<number>
           aria-label="End year"
           className={styles.yearSelect}

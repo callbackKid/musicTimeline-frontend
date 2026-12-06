@@ -1,7 +1,8 @@
-import { Button, Flex, Layout, Segmented, Typography } from 'antd';
+import { Flex, Layout, Segmented } from 'antd';
 
 import type { GroupByCriterion, LayoutOrientation } from '@/features/timeline-filters';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
+import { AppButton, Text } from '@/shared/ui';
 import { IconDarkTheme, IconLightTheme } from '@/shared/ui/icons';
 
 import styles from './TimelinePage.module.css';
@@ -25,9 +26,9 @@ const Header = ({ groupBy, orientation, onOrientationChange }: HeaderProps) => {
         wrap="wrap"
         className={styles.mastheadInner}
       >
-        <Typography.Title level={1} className={styles.title}>
+        <Text variant="title" level={1} className={styles.title}>
           Japanese Jazz Timeline
-        </Typography.Title>
+        </Text>
         <Flex align="center" gap={12} wrap="wrap" className={styles.mastheadMeta}>
           {groupBy === 'chronological' && (
             <Segmented<LayoutOrientation>
@@ -38,23 +39,23 @@ const Header = ({ groupBy, orientation, onOrientationChange }: HeaderProps) => {
                 {
                   value: 'horizontal',
                   label: (
-                    <Typography.Text data-tooltip="Horizontal year-by-year track">
+                    <Text variant="inherit" data-tooltip="Horizontal year-by-year track">
                       Horizontal
-                    </Typography.Text>
+                    </Text>
                   ),
                 },
                 {
                   value: 'vertical',
                   label: (
-                    <Typography.Text data-tooltip="Vertical editorial list">
+                    <Text variant="inherit" data-tooltip="Vertical editorial list">
                       Vertical
-                    </Typography.Text>
+                    </Text>
                   ),
                 },
               ]}
             />
           )}
-          <Button
+          <AppButton
             className={styles.themeBtn}
             onClick={toggleTheme}
             aria-label={nextThemeLabel}

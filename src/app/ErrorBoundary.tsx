@@ -1,5 +1,7 @@
-import { Button, Flex, Layout, Typography } from 'antd';
+import { Flex, Layout } from 'antd';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+
+import { AppButton, Text } from '@/shared/ui';
 
 import styles from './ErrorBoundary.module.css';
 
@@ -31,16 +33,18 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       return (
         <Layout.Content className={styles.fallback} role="alert">
           <Flex vertical align="center" className={styles.card}>
-            <Typography.Paragraph className={styles.kicker}>ARCHIVE ERROR</Typography.Paragraph>
-            <Typography.Title level={1} className={styles.title}>
+            <Text variant="kicker" paragraph className={styles.kicker}>
+              ARCHIVE ERROR
+            </Text>
+            <Text variant="title" level={1} className={styles.title}>
               Something went wrong rendering the timeline
-            </Typography.Title>
-            <Typography.Paragraph className={styles.copy}>
+            </Text>
+            <Text variant="secondary" paragraph className={styles.copy}>
               An unexpected error interrupted this view. Reload the page to restore the archive.
-            </Typography.Paragraph>
-            <Button type="primary" onClick={this.handleReload}>
+            </Text>
+            <AppButton variant="primary" onClick={this.handleReload}>
               Reload timeline
-            </Button>
+            </AppButton>
           </Flex>
         </Layout.Content>
       );

@@ -13,6 +13,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { GroupByCriterion, SwimlaneRow } from '@/features/timeline-filters';
+import { AppButton } from '@/shared/ui';
 
 import styles from './SwimlaneTimeline.module.css';
 
@@ -111,22 +112,22 @@ const SwimlaneTimeline = ({
           {firstVisibleYear}–{lastVisibleYear} · Click any lane heading to focus
         </span>
         <div className={styles.scrollNavBtns}>
-          <button
-            type="button"
+          <AppButton
+            size="small"
             className={styles.scrollArrowBtn}
             onClick={() => scrollMatrix(-1)}
             data-tooltip="Scroll to earlier years"
           >
             ← Earlier
-          </button>
-          <button
-            type="button"
+          </AppButton>
+          <AppButton
+            size="small"
             className={styles.scrollArrowBtn}
             onClick={() => scrollMatrix(1)}
             data-tooltip="Scroll to later years"
           >
             Later →
-          </button>
+          </AppButton>
         </div>
       </div>
 
@@ -237,8 +238,8 @@ const SwimlaneTimeline = ({
                   />
                 )}
 
-                <button
-                  type="button"
+                <AppButton
+                  variant="unstyled"
                   className={styles.labelCell}
                   onClick={() => handleLaneHeaderClick(lane)}
                   data-tooltip={
@@ -265,7 +266,7 @@ const SwimlaneTimeline = ({
                       </span>
                     )}
                   </div>
-                </button>
+                </AppButton>
 
                 {years.map((year) => {
                   const items = lane.entriesByYear.get(year) ?? [];
