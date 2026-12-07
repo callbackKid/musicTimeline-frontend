@@ -21,7 +21,7 @@ const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
 const AppHeader = ({ activeTab, onTabChange }: AppHeaderProps) => {
   const theme = useTheme();
   const nextThemeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-  const heading = activeTab === 'jazz' ? 'Japanese Jazz Timeline' : 'Academic Music Timeline';
+  const heading = activeTab === 'jazz' ? 'Jazz Timeline' : 'Academic Music Timeline';
 
   return (
     <Layout.Header className={styles.masthead}>
