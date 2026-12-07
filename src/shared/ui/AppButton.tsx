@@ -18,6 +18,7 @@ type AppButtonProps = {
   style?: CSSProperties;
   role?: string;
   'aria-controls'?: string;
+  'aria-expanded'?: boolean;
   'aria-label'?: string;
   'aria-pressed'?: boolean;
   'aria-selected'?: boolean;
@@ -49,6 +50,7 @@ const AppButton = ({
   style,
   role,
   'aria-controls': ariaControls,
+  'aria-expanded': ariaExpanded,
   'aria-label': ariaLabel,
   'aria-pressed': ariaPressed,
   'aria-selected': ariaSelected,
@@ -77,6 +79,7 @@ const AppButton = ({
       style={style}
       role={role}
       aria-controls={ariaControls}
+      aria-expanded={ariaExpanded}
       aria-label={ariaLabel}
       aria-pressed={ariaPressed}
       aria-selected={ariaSelected}

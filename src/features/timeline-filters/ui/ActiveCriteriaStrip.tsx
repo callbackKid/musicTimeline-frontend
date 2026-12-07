@@ -20,11 +20,11 @@ const ActiveCriteriaStrip = ({
   onFiltersChange,
   onResetFilters,
 }: ActiveCriteriaStripProps) => (
-  <Flex align="center" gap={10} wrap="wrap" className={styles.activeStrip} aria-live="polite">
+  <Flex align="center" gap={10} className={styles.activeStrip} aria-live="polite">
     <Text variant="kicker" className={styles.activeStripLabel}>
       Active criteria
     </Text>
-    <Flex align="center" gap={6} wrap="wrap" flex={1}>
+    <Flex align="center" gap={6} flex={1} className={styles.activeChips}>
       {filters.genres.map((genre) => (
         <Tag
           key={`genre-${genre}`}
@@ -167,9 +167,11 @@ const ActiveCriteriaStrip = ({
       )}
     </Flex>
 
-    <AppButton variant="link" size="small" onClick={onResetFilters}>
-      Clear all
-    </AppButton>
+    <div className={styles.desktopReset}>
+      <AppButton variant="link" size="small" onClick={onResetFilters}>
+        Clear all
+      </AppButton>
+    </div>
   </Flex>
 );
 

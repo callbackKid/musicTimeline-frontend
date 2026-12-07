@@ -43,6 +43,7 @@
 
 @media (max-width: 760px) {
   .emptyState {
-    margin: 36px 16px;
+    margin: 16px;
+    padding: 24px 16px;
   }
 }

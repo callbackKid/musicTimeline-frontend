@@ -1,5 +1,5 @@
 import { Flex, Segmented } from 'antd';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 
 import {
   type Artist,
@@ -10,7 +10,7 @@ import {
   MIN_YEAR,
   type TimelineAlbumEntry,
 } from '@/entities/music';
-import { Text } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
 
 import { countActiveFilters } from '../lib/filterEntries';
 import type { FilterState, GroupByCriterion, LayoutOrientation } from '../model/types';
@@ -38,6 +38,7 @@ type CriteriaBarProps = {
   allLabels: string[];
   allMovements: string[];
   allEntries: TimelineAlbumEntry[];
+  releaseCount: number;
 };
 
 const CriteriaBar = ({
@@ -54,8 +55,12 @@ const CriteriaBar = ({
   allLabels,
   allMovements,
   allEntries,
+  releaseCount,
 }: CriteriaBarProps) => {
   const [activeTab, setActiveTab] = useState<FilterTab>('genre');
+  const [areOptionsExpanded, setAreOptionsExpanded] = useState(false);
+  const optionsId = useId();
+  const optionsButton = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
 
   const activeFilterCount = countActiveFilters(filters, MIN_YEAR, MAX_YEAR);
 
@@ -99,10 +104,36 @@ const CriteriaBar = ({
     onFiltersChange((previous) => ({ ...previous, yearStart, yearEnd }));
   };
 
+  const handleMobileReset = () => {
+    optionsButton.current?.focus();
+    onResetFilters();
+  };
+
   return (
     <section className={styles.panel} aria-label="Timeline criteria and filters">
-      <Flex vertical gap={12} className={styles.inner}>
-        <Flex align="flex-end" justify="space-between" gap={16} wrap="wrap">
+      <div className={styles.inner}>
+        <SearchControl value={filters.search} onChange={handleSearchChange} />
+
+        <div className={styles.mobileActions}>
+          <AppButton
+            ref={optionsButton}
+            aria-controls={optionsId}
+            aria-expanded={areOptionsExpanded}
+            onClick={() => setAreOptionsExpanded((previous) => !previous)}
+          >
+            {areOptionsExpanded ? 'Hide filters' : 'Show filters'}
+          </AppButton>
+          <span role="status" className={styles.resultCount}>
+            {releaseCount} {releaseCount === 1 ? 'release' : 'releases'}
+          </span>
+          {activeFilterCount > 0 && (
+            <AppButton variant="link" onClick={handleMobileReset}>
+              Clear all
+            </AppButton>
+          )}
+        </div>
+
+        <div id={optionsId} className={styles.options} data-expanded={areOptionsExpanded}>
           <Flex align="flex-end" gap={16} wrap="wrap">
             <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
             {groupBy === 'chronological' && (
@@ -140,25 +171,23 @@ const CriteriaBar = ({
             />
             <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
           </Flex>
-          <SearchControl value={filters.search} onChange={handleSearchChange} />
-        </Flex>
+          <FilterByRow
+            activeTab={activeTab}
+            onActiveTabChange={setActiveTab}
+            filters={filters}
+            onEraSelect={handleYearRangeChange}
+          />
 
-        <FilterByRow
-          activeTab={activeTab}
-          onActiveTabChange={setActiveTab}
-          filters={filters}
-          onEraSelect={handleYearRangeChange}
-        />
-
-        <FilterValuePills
-          activeTab={activeTab}
-          filters={filters}
-          counts={counts}
-          allLabels={allLabels}
-          sortedArtists={sortedArtists}
-          allMovements={allMovements}
-          onFiltersChange={onFiltersChange}
-        />
+          <FilterValuePills
+            activeTab={activeTab}
+            filters={filters}
+            counts={counts}
+            allLabels={allLabels}
+            sortedArtists={sortedArtists}
+            allMovements={allMovements}
+            onFiltersChange={onFiltersChange}
+          />
+        </div>
 
         {activeFilterCount > 0 && (
           <ActiveCriteriaStrip
@@ -168,7 +197,7 @@ const CriteriaBar = ({
             onResetFilters={onResetFilters}
           />
         )}
-      </Flex>
+      </div>
     </section>
   );
 };

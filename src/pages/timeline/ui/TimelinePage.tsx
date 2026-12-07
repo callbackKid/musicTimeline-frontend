@@ -57,8 +57,7 @@ const TimelinePage = () => {
             No albums match this combination of criteria
           </Text>
           <Text variant="secondary" paragraph className={styles.emptyCopy}>
-            Try widening the year range or removing one of the active genre, instrument, label, or
-            artist filters.
+            Try changing your search, widening the year range, or removing a filter.
           </Text>
           <AppButton variant="primary" onClick={handleResetFilters}>
             Reset all criteria
@@ -125,14 +124,17 @@ const TimelinePage = () => {
         allLabels={allLabels}
         allMovements={allMovements}
         allEntries={allEntries}
+        releaseCount={filteredEntries.length}
       />
-      <YearScrubber
-        yearCounts={yearCounts}
-        yearStart={filters.yearStart}
-        yearEnd={filters.yearEnd}
-        activeYear={activeYear}
-        onJumpToYear={handleJumpToYear}
-      />
+      {filteredEntries.length > 0 && (
+        <YearScrubber
+          yearCounts={yearCounts}
+          yearStart={filters.yearStart}
+          yearEnd={filters.yearEnd}
+          activeYear={activeYear}
+          onJumpToYear={handleJumpToYear}
+        />
+      )}
       <Layout.Content className={styles.stage}>{renderTimelineContent()}</Layout.Content>
       <DetailDrawer
         selection={selection}
