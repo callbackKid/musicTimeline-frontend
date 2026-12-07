@@ -25,6 +25,10 @@ export type Instrument =
   | 'flute';
 
 export type Album = {
+  // Release IDs stay fixed when an album is reordered or its metadata is edited.
+  readonly id: string;
+  // The original custom-link key from the catalog that shipped with link editing.
+  readonly legacyKey?: string;
   title: string;
   creditedAs?: string;
   year: number;

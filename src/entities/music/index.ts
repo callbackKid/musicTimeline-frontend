@@ -5,6 +5,7 @@ export {
   getArtistMap,
   getRelatedArtistSet,
 } from './lib/catalog';
+export { migrateJazzCustomLinks } from './lib/jazzCustomLinks';
 export {
   ALL_GENRES,
   ALL_INSTRUMENTS,

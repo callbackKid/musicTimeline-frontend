@@ -14,6 +14,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['tsuyoshi-yamamoto', 'takao-uematsu'],
     albums: [
       {
+        id: 'ryo-fukui-scenery',
+        legacyKey: 'ryo-fukui::1976::Scenery::0',
         title: 'Scenery',
         year: 1976,
         genres: ['hard bop', 'post-bop'],
@@ -22,6 +24,8 @@ export const japaneseJazzArtists: Artist[] = [
         spotifyUrl: 'https://open.spotify.com/album/5Uny0mkKiVGDat7H6SNDyS',
       },
       {
+        id: 'ryo-fukui-mellow-dream',
+        legacyKey: 'ryo-fukui::1977::Mellow Dream::1',
         title: 'Mellow Dream',
         year: 1977,
         genres: ['hard bop', 'cool'],
@@ -42,12 +46,16 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['masabumi-kikuchi', 'sadao-watanabe', 'masahiko-togashi', 'hideo-shiraki'],
     albums: [
       {
+        id: 'terumasa-hino-hi-nology',
+        legacyKey: 'terumasa-hino::1969::Hi-Nology::0',
         title: 'Hi-Nology',
         year: 1969,
         genres: ['modal', 'free jazz'],
         label: 'Takt Jazz',
       },
       {
+        id: 'terumasa-hino-into-eternity',
+        legacyKey: 'terumasa-hino::1974::Into Eternity::1',
         title: 'Into Eternity',
         year: 1974,
         genres: ['spiritual jazz', 'fusion'],
@@ -75,30 +83,40 @@ export const japaneseJazzArtists: Artist[] = [
     ],
     albums: [
       {
+        id: 'sadao-watanabe-sadao-watanabe',
+        legacyKey: 'sadao-watanabe::1961::Sadao Watanabe::0',
         title: 'Sadao Watanabe',
         year: 1961,
         genres: ['bebop', 'hard bop'],
         label: 'King Records',
       },
       {
+        id: 'sadao-watanabe-goin-home',
+        legacyKey: "sadao-watanabe::1966::Goin' Home::1",
         title: "Goin' Home",
         year: 1966,
         genres: ['hard bop', 'post-bop'],
         label: 'CBS',
       },
       {
+        id: 'sadao-watanabe-jazz-bossa',
+        legacyKey: 'sadao-watanabe::1967::Jazz & Bossa::2',
         title: 'Jazz & Bossa',
         year: 1967,
         genres: ['cool', 'hard bop'],
         label: 'Takt Jazz',
       },
       {
+        id: 'sadao-watanabe-sadao-meets-brazilian-friends',
+        legacyKey: 'sadao-watanabe::1968::Sadao Meets Brazilian Friends::3',
         title: 'Sadao Meets Brazilian Friends',
         year: 1968,
         genres: ['cool', 'hard bop'],
         label: 'Takt Jazz',
       },
       {
+        id: 'sadao-watanabe-california-shower',
+        legacyKey: 'sadao-watanabe::1978::California Shower::4',
         title: 'California Shower',
         year: 1978,
         genres: ['fusion'],
@@ -119,6 +137,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['isao-suzuki', 'takao-uematsu', 'ryo-fukui'],
     albums: [
       {
+        id: 'tsuyoshi-yamamoto-midnight-sugar',
+        legacyKey: 'tsuyoshi-yamamoto::1974::Midnight Sugar::0',
         title: 'Midnight Sugar',
         creditedAs: 'Tsuyoshi Yamamoto Trio',
         year: 1974,
@@ -127,6 +147,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=qocG8v1rToc',
       },
       {
+        id: 'tsuyoshi-yamamoto-misty',
+        legacyKey: 'tsuyoshi-yamamoto::1974::Misty::1',
         title: 'Misty',
         creditedAs: 'Tsuyoshi Yamamoto Trio',
         year: 1974,
@@ -149,6 +171,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['terumasa-hino', 'masahiko-togashi', 'kazumi-watanabe'],
     albums: [
       {
+        id: 'masabumi-kikuchi-poo-sun',
+        legacyKey: 'masabumi-kikuchi::1970::Poo-Sun::0',
         title: 'Poo-Sun',
         creditedAs: 'Masabumi Kikuchi Sextet',
         year: 1970,
@@ -156,6 +180,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'Philips',
       },
       {
+        id: 'masabumi-kikuchi-susto',
+        legacyKey: 'masabumi-kikuchi::1981::Susto::1',
         title: 'Susto',
         year: 1981,
         genres: ['fusion'],
@@ -176,6 +202,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['hiromasa-suzuki', 'takeshi-inomata', 'hiroshi-suzuki'],
     albums: [
       {
+        id: 'jiro-inagaki-funky-stuff',
+        legacyKey: 'jiro-inagaki::1975::Funky Stuff::0',
         title: 'Funky Stuff',
         creditedAs: 'Jiro Inagaki & Soul Media',
         year: 1975,
@@ -199,6 +227,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['jiro-inagaki', 'takeshi-inomata', 'hiroshi-suzuki'],
     albums: [
       {
+        id: 'hiromasa-suzuki-high-flying',
+        legacyKey: 'hiromasa-suzuki::1976::High-Flying::0',
         title: 'High-Flying',
         year: 1976,
         genres: ['jazz-funk', 'fusion'],
@@ -220,6 +250,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['jiro-inagaki', 'hiromasa-suzuki', 'takeshi-inomata'],
     albums: [
       {
+        id: 'hiroshi-suzuki-cat',
+        legacyKey: 'hiroshi-suzuki::1975::Cat::0',
         title: 'Cat',
         year: 1975,
         genres: ['modal', 'jazz-funk'],
@@ -242,6 +274,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['jiro-inagaki', 'hiromasa-suzuki', 'hiroshi-suzuki'],
     albums: [
       {
+        id: 'takeshi-inomata-sounds-of-sound-l-t-d',
+        legacyKey: 'takeshi-inomata::1970::Sounds of Sound L.T.D.::0',
         title: 'Sounds of Sound L.T.D.',
         creditedAs: 'Takeshi Inomata & Sound Limited',
         year: 1970,
@@ -264,6 +298,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['minoru-muraoka', 'masabumi-kikuchi', 'masahiko-togashi'],
     albums: [
       {
+        id: 'hozan-yamamoto-harlem-nocturne',
+        legacyKey: 'hozan-yamamoto::1969::Harlem Nocturne::0',
         title: 'Harlem Nocturne',
         year: 1969,
         genres: ['cool', 'modal'],
@@ -271,6 +307,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=aYkaH_95XEY',
       },
       {
+        id: 'hozan-yamamoto-silver-world',
+        legacyKey: 'hozan-yamamoto::1970::Silver World::1',
         title: 'Silver World',
         creditedAs: 'Hozan Yamamoto with Masabumi Kikuchi',
         year: 1970,
@@ -293,6 +331,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['hozan-yamamoto'],
     albums: [
       {
+        id: 'minoru-muraoka-bamboo',
+        legacyKey: 'minoru-muraoka::1970::Bamboo::0',
         title: 'Bamboo',
         year: 1970,
         genres: ['modal', 'jazz-funk'],
@@ -312,6 +352,8 @@ export const japaneseJazzArtists: Artist[] = [
     majorLabel: 'Nippon Columbia',
     albums: [
       {
+        id: 'shigeo-sekito-special-sound-series-vol-2',
+        legacyKey: 'shigeo-sekito::1975::Special Sound Series Vol. 2::0',
         title: 'Special Sound Series Vol. 2',
         year: 1975,
         genres: ['cool', 'fusion'],
@@ -334,6 +376,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['terumasa-hino', 'masabumi-kikuchi', 'hozan-yamamoto'],
     albums: [
       {
+        id: 'masahiko-togashi-spiritual-nature',
+        legacyKey: 'masahiko-togashi::1975::Spiritual Nature::0',
         title: 'Spiritual Nature',
         year: 1975,
         genres: ['spiritual jazz', 'free jazz'],
@@ -355,6 +399,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['tsuyoshi-yamamoto', 'isao-suzuki', 'ryo-fukui'],
     albums: [
       {
+        id: 'takao-uematsu-debut',
+        legacyKey: 'takao-uematsu::1971::Debut::0',
         title: 'Debut',
         year: 1971,
         genres: ['hard bop', 'free jazz'],
@@ -362,6 +408,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=due8iFNAifs',
       },
       {
+        id: 'takao-uematsu-straight-ahead',
+        legacyKey: 'takao-uematsu::1977::Straight Ahead::1',
         title: 'Straight Ahead',
         year: 1977,
         genres: ['hard bop', 'post-bop'],
@@ -387,6 +435,8 @@ export const japaneseJazzArtists: Artist[] = [
     ],
     albums: [
       {
+        id: 'isao-suzuki-blow-up',
+        legacyKey: 'isao-suzuki::1973::Blow Up::0',
         title: 'Blow Up',
         creditedAs: 'Isao Suzuki Trio / Quartet',
         year: 1973,
@@ -395,6 +445,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=AxQA22rEjzQ',
       },
       {
+        id: 'isao-suzuki-blue-city',
+        legacyKey: 'isao-suzuki::1974::Blue City::1',
         title: 'Blue City',
         creditedAs: 'Isao Suzuki Quartet + 1',
         year: 1974,
@@ -423,6 +475,8 @@ export const japaneseJazzArtists: Artist[] = [
     ],
     albums: [
       {
+        id: 'kazumi-watanabe-kylyn',
+        legacyKey: 'kazumi-watanabe::1979::Kylyn::0',
         title: 'Kylyn',
         year: 1979,
         genres: ['fusion', 'jazz-funk'],
@@ -430,6 +484,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=JTamC3d5iPs',
       },
       {
+        id: 'kazumi-watanabe-to-chi-ka',
+        legacyKey: 'kazumi-watanabe::1980::To Chi Ka::1',
         title: 'To Chi Ka',
         year: 1980,
         genres: ['fusion'],
@@ -452,12 +508,16 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['sadao-watanabe', 'akira-miyazawa', 'terumasa-hino', 'hiroshi-suzuki'],
     albums: [
       {
+        id: 'toshiko-akiyoshi-the-toshiko-trio',
+        legacyKey: 'toshiko-akiyoshi::1956::The Toshiko Trio::0',
         title: 'The Toshiko Trio',
         year: 1956,
         genres: ['bebop', 'hard bop'],
         label: 'Storyville',
       },
       {
+        id: 'toshiko-akiyoshi-east-west',
+        legacyKey: 'toshiko-akiyoshi::1963::East & West::1',
         title: 'East & West',
         creditedAs: 'Charlie Mariano and Toshiko Akiyoshi',
         year: 1963,
@@ -465,6 +525,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'RCA Victor',
       },
       {
+        id: 'toshiko-akiyoshi-jazz-in-japan-1964',
+        legacyKey: 'toshiko-akiyoshi::1964::Jazz in Japan 1964::2',
         title: 'Jazz in Japan 1964',
         creditedAs: 'Toshiko Akiyoshi and Japan Jazz All Stars',
         year: 1964,
@@ -472,6 +534,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'Nippon Columbia',
       },
       {
+        id: 'toshiko-akiyoshi-lullabies-for-you',
+        legacyKey: 'toshiko-akiyoshi::1965::Lullabies for You::3',
         title: 'Lullabies for You',
         creditedAs: 'Toshiko Mariano and Her Trio',
         year: 1965,
@@ -479,6 +543,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'Nippon Columbia',
       },
       {
+        id: 'toshiko-akiyoshi-long-yellow-road',
+        legacyKey: 'toshiko-akiyoshi::1975::Long Yellow Road::4',
         title: 'Long Yellow Road',
         creditedAs: 'Toshiko Akiyoshi – Lew Tabackin Big Band',
         year: 1975,
@@ -501,6 +567,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['kazumi-watanabe', 'terumasa-hino', 'isao-suzuki', 'hiroshi-fukumura'],
     albums: [
       {
+        id: 'hidefumi-toki-toki',
+        legacyKey: 'hidefumi-toki::1975::Toki::0',
         title: 'Toki',
         creditedAs: 'Hidefumi Toki Quartet',
         year: 1975,
@@ -509,6 +577,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=4Zzz1efEpz4',
       },
       {
+        id: 'hidefumi-toki-city',
+        legacyKey: 'hidefumi-toki::1978::City::1',
         title: 'City',
         creditedAs: 'Hidefumi Toki & The Super Jazz Trio',
         year: 1978,
@@ -530,6 +600,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['sadao-watanabe', 'hidefumi-toki', 'isao-suzuki'],
     albums: [
       {
+        id: 'hiroshi-fukumura-morning-flight',
+        legacyKey: 'hiroshi-fukumura::1973::Morning Flight::0',
         title: 'Morning Flight',
         creditedAs: 'Hiroshi Fukumura Quintet',
         year: 1973,
@@ -538,6 +610,8 @@ export const japaneseJazzArtists: Artist[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=Tbz2bZFBcNg',
       },
       {
+        id: 'hiroshi-fukumura-hunt-up-wind',
+        legacyKey: 'hiroshi-fukumura::1978::Hunt Up Wind::1',
         title: 'Hunt Up Wind',
         creditedAs: 'Hiroshi Fukumura with Sadao Watanabe',
         year: 1978,
@@ -560,6 +634,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['george-kawaguchi', 'hideo-shiraki', 'sadao-watanabe', 'toshiko-akiyoshi'],
     albums: [
       {
+        id: 'nobuo-hara-sings-pops',
+        legacyKey: 'nobuo-hara::1955::Sings Pops::0',
         title: 'Sings Pops',
         creditedAs: 'Chiemi Eri with Nobuo Hara and His Sharps & Flats',
         year: 1955,
@@ -567,6 +643,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'King Records',
       },
       {
+        id: 'nobuo-hara-the-sharps-and-flats-recital',
+        legacyKey: 'nobuo-hara::1959::The Sharps and Flats Recital::1',
         title: 'The Sharps and Flats Recital',
         creditedAs: 'Nobuo Hara and His Sharps & Flats',
         year: 1959,
@@ -594,6 +672,8 @@ export const japaneseJazzArtists: Artist[] = [
     ],
     albums: [
       {
+        id: 'george-kawaguchi-jazz-at-the-torys',
+        legacyKey: 'george-kawaguchi::1957::Jazz at the Torys::0',
         title: 'Jazz at the Torys',
         creditedAs: "George Kawaguchi's The Big Four",
         year: 1957,
@@ -601,6 +681,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'King Records',
       },
       {
+        id: 'george-kawaguchi-on-stage-big-4-plus-1',
+        legacyKey: 'george-kawaguchi::1958::On Stage! Big 4 Plus 1::1',
         title: 'On Stage! Big 4 Plus 1',
         creditedAs: 'George Kawaguchi Big 4 Plus 1',
         year: 1958,
@@ -608,6 +690,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'Victor',
       },
       {
+        id: 'george-kawaguchi-the-original-big-four',
+        legacyKey: 'george-kawaguchi::1959::The Original Big Four::2',
         title: 'The Original Big Four',
         creditedAs: "George Kawaguchi's The Big 4",
         year: 1959,
@@ -636,30 +720,40 @@ export const japaneseJazzArtists: Artist[] = [
     ],
     albums: [
       {
+        id: 'hideo-shiraki-hideo-shiraki',
+        legacyKey: 'hideo-shiraki::1958::Hideo Shiraki::0',
         title: 'Hideo Shiraki',
         year: 1958,
         genres: ['hard bop', 'bebop'],
         label: 'King Records',
       },
       {
+        id: 'hideo-shiraki-in-fiesta',
+        legacyKey: 'hideo-shiraki::1961::In Fiesta::1',
         title: 'In Fiesta',
         year: 1961,
         genres: ['hard bop'],
         label: 'Teichiku',
       },
       {
+        id: 'hideo-shiraki-plays-horace-silver',
+        legacyKey: 'hideo-shiraki::1962::Plays Horace Silver::2',
         title: 'Plays Horace Silver',
         year: 1962,
         genres: ['hard bop'],
         label: 'King Records',
       },
       {
+        id: 'hideo-shiraki-jazz-inter-session',
+        legacyKey: 'hideo-shiraki::1964::Jazz Inter-session::3',
         title: 'Jazz Inter-session',
         year: 1964,
         genres: ['hard bop', 'post-bop'],
         label: 'King Records',
       },
       {
+        id: 'hideo-shiraki-sakura-sakura',
+        legacyKey: 'hideo-shiraki::1965::Sakura Sakura::4',
         title: 'Sakura Sakura',
         creditedAs: 'Hideo Shiraki Quintet + 3 Koto Girls',
         year: 1965,
@@ -688,6 +782,8 @@ export const japaneseJazzArtists: Artist[] = [
     ],
     albums: [
       {
+        id: 'hidehiko-matsumoto-modern-jazz',
+        legacyKey: 'hidehiko-matsumoto::1960::Modern Jazz::0',
         title: 'Modern Jazz',
         creditedAs: 'Hidehiko Matsumoto and His Quintet',
         year: 1960,
@@ -695,6 +791,8 @@ export const japaneseJazzArtists: Artist[] = [
         label: 'Teichiku',
       },
       {
+        id: 'hidehiko-matsumoto-sleepy',
+        legacyKey: 'hidehiko-matsumoto::1976::Sleepy::1',
         title: 'Sleepy',
         creditedAs: 'Hidehiko Matsumoto Quartet',
         year: 1976,
@@ -716,6 +814,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['sadao-watanabe', 'george-kawaguchi', 'hideo-shiraki', 'hidehiko-matsumoto'],
     albums: [
       {
+        id: 'masao-yagi-masao-yagi-plays-thelonious-monk',
+        legacyKey: 'masao-yagi::1960::Masao Yagi Plays Thelonious Monk::0',
         title: 'Masao Yagi Plays Thelonious Monk',
         year: 1960,
         genres: ['bebop', 'hard bop'],
@@ -736,6 +836,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['toshiko-akiyoshi', 'sadao-watanabe', 'takeshi-inomata', 'terumasa-hino'],
     albums: [
       {
+        id: 'akira-miyazawa-yamame',
+        legacyKey: 'akira-miyazawa::1962::Yamame::0',
         title: 'Yamame',
         year: 1962,
         genres: ['hard bop', 'cool', 'post-bop'],
@@ -756,6 +858,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['sadao-watanabe', 'hiroshi-fukumura', 'hidefumi-toki', 'ryo-fukui'],
     albums: [
       {
+        id: 'takehiro-honda-this-is-honda',
+        legacyKey: 'takehiro-honda::1972::This Is Honda::0',
         title: 'This Is Honda',
         creditedAs: 'Takehiro Honda Trio',
         year: 1972,
@@ -778,6 +882,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['kazumi-watanabe', 'sadao-watanabe', 'hidefumi-toki'],
     albums: [
       {
+        id: 'issei-noro-casiopea',
+        legacyKey: 'issei-noro::1979::Casiopea::0',
         title: 'Casiopea',
         creditedAs: 'Casiopea',
         year: 1979,
@@ -801,6 +907,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['isao-suzuki', 'tsuyoshi-yamamoto', 'takao-uematsu', 'takehiro-honda'],
     albums: [
       {
+        id: 'takashi-mizuhashi-who-cares',
+        legacyKey: 'takashi-mizuhashi::1974::Who Cares::0',
         title: 'Who Cares',
         creditedAs: 'Takashi Mizuhashi Quartet',
         year: 1974,
@@ -823,6 +931,8 @@ export const japaneseJazzArtists: Artist[] = [
     relatedArtistIds: ['sadao-watanabe', 'masabumi-kikuchi', 'takehiro-honda'],
     albums: [
       {
+        id: 'yoshio-suzuki-friends',
+        legacyKey: 'yoshio-suzuki::1973::Friends::0',
         title: 'Friends',
         year: 1973,
         genres: ['post-bop', 'modal'],

@@ -11,6 +11,7 @@ import {
   type Instrument,
   japaneseJazzArtists,
   MAX_YEAR,
+  migrateJazzCustomLinks,
   MIN_YEAR,
   type SelectionState,
   type TimelineAlbumEntry,
@@ -36,6 +37,8 @@ const ARTISTS_BY_ID = getArtistMap(japaneseJazzArtists);
 const ALL_LABELS = getAllLabels(ALL_ENTRIES);
 const ALL_MOVEMENTS = getAllMovements(ALL_ENTRIES);
 const VALID_ARTIST_IDS = japaneseJazzArtists.map((artist) => artist.id);
+
+migrateJazzCustomLinks(japaneseJazzArtists);
 
 const readInitialUrlState = () =>
   parseTimelineUrlState(window.location.search, {

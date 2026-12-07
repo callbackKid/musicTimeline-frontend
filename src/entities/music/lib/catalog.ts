@@ -4,13 +4,9 @@ export const buildAlbumEntries = (artists: Artist[]): TimelineAlbumEntry[] => {
   const entries: TimelineAlbumEntry[] = [];
 
   for (const artist of artists) {
-    artist.albums.forEach((album, index) => {
-      entries.push({
-        key: `${artist.id}::${album.year}::${album.title}::${index}`,
-        album,
-        artist,
-      });
-    });
+    for (const album of artist.albums) {
+      entries.push({ key: album.id, album, artist });
+    }
   }
 
   return entries.sort((a, b) => {

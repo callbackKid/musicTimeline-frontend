@@ -122,15 +122,34 @@ const subscribe = (listener: () => void): (() => void) => {
 
 const getSnapshot = (): CustomLinksMap => currentLinks;
 
+const updateCustomLinks = (updated: CustomLinksMap): void => {
+  currentLinks = updated;
+  save(STORAGE_KEY, JSON.stringify(updated));
+  emitChange();
+};
+
+export const migrateCustomLinkKeys = (aliases: ReadonlyMap<string, string>): void => {
+  let updated: CustomLinksMap | null = null;
+  for (const [legacyKey, currentKey] of aliases) {
+    const legacyEntry = currentLinks[legacyKey];
+    if (legacyEntry === undefined) {
+      continue;
+    }
+    updated ??= { ...currentLinks };
+    updated[currentKey] = { ...legacyEntry, ...updated[currentKey] };
+    delete updated[legacyKey];
+  }
+  if (updated !== null) {
+    updateCustomLinks(updated);
+  }
+};
+
 export const useCustomLink = (itemKey: string): CustomLinkEntry | undefined => {
   const links = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   return links[itemKey];
 };
 
-export const saveCustomLinks = (
-  itemKey: string,
-  next: { youtubeUrl?: string; spotifyUrl?: string }
-): void => {
+export const saveCustomLinks = (itemKey: string, next: CustomLinkEntry): void => {
   const updated: CustomLinksMap = { ...currentLinks };
   const entry: CustomLinkEntry = {};
   if (next.youtubeUrl !== undefined && next.youtubeUrl.length > 0) {
@@ -144,7 +163,5 @@ export const saveCustomLinks = (
   } else {
     updated[itemKey] = entry;
   }
-  currentLinks = updated;
-  save(STORAGE_KEY, JSON.stringify(updated));
-  emitChange();
+  updateCustomLinks(updated);
 };
