@@ -1,0 +1,133 @@
+.cardsGrid {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 24px;
+}
+
+.composerCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--composer-accent, var(--accent-obi));
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.composerCard:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-same-artist);
+}
+
+.composerCard .cardTrigger {
+  width: 100%;
+  height: auto;
+  padding: 16px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  white-space: normal;
+}
+
+.cardTop {
+  width: 100%;
+}
+
+.cardLifespan {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-obi);
+  letter-spacing: 0.02em;
+}
+
+.traditionTag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.composerCard .cardTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.composerCard .cardSummary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.cardWorkList {
+  list-style: none;
+  margin: 0;
+  padding: 6px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardWorkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.cardWorkRow .cardWorkTrigger {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 7px;
+  text-align: left;
+  white-space: normal;
+}
+
+.cardWorkYear {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-obi);
+  flex-shrink: 0;
+}
+
+.cardWorkTitle {
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}

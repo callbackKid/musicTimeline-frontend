@@ -1,0 +1,99 @@
+.cardsGrid {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 24px;
+}
+
+.movementCard {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--composer-accent, var(--accent-obi));
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.movementCard:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-same-artist);
+}
+
+.movementHeader {
+  padding: 16px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardPeriod {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-obi);
+  letter-spacing: 0.02em;
+}
+
+.movementCard .cardTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.movementCard .cardSummary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.movementWorks {
+  padding: 0 16px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.workChip {
+  height: auto;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  background: var(--bg-paper);
+  border-color: var(--border-hairline);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: normal;
+  text-align: left;
+}
+
+.workChipYear {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-obi);
+}
+
+.workChipComposer {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.workChipTitle {
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 760px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
