@@ -14,7 +14,7 @@ const VIEWPORT_PADDING = 12;
 const TOP_FLIP_THRESHOLD = 44;
 const ESTIMATED_TOOLTIP_HALF_WIDTH = 80;
 
-const computeTooltipPosition = (target: HTMLElement, text: string): ActiveTooltip => {
+const computeTooltipPosition = (target: Element, text: string): ActiveTooltip => {
   const rect = target.getBoundingClientRect();
   const placement: 'top' | 'bottom' = rect.top < TOP_FLIP_THRESHOLD ? 'bottom' : 'top';
   const rawCenter = rect.left + rect.width / 2;
@@ -36,11 +36,11 @@ const TooltipLayer = () => {
   const [tooltip, setTooltip] = useState<ActiveTooltip | null>(null);
 
   useEffect(() => {
-    let activeTarget: HTMLElement | null = null;
+    let activeTarget: Element | null = null;
 
-    const showForElement = (element: HTMLElement | null) => {
-      const host = element?.closest<HTMLElement>('[data-tooltip]') ?? null;
-      const text = host?.dataset.tooltip?.trim() ?? '';
+    const showForTarget = (target: EventTarget | null) => {
+      const host = target instanceof Element ? target.closest('[data-tooltip]') : null;
+      const text = host?.getAttribute('data-tooltip')?.trim() ?? '';
       if (host === null || text.length === 0) {
         activeTarget = null;
         setTooltip(null);
@@ -60,26 +60,21 @@ const TooltipLayer = () => {
       if (event.pointerType === 'touch') {
         return;
       }
-      if (event.target instanceof HTMLElement) {
-        showForElement(event.target);
-      }
+      showForTarget(event.target);
     };
 
     const handlePointerOut = (event: PointerEvent) => {
       if (activeTarget === null) {
         return;
       }
-      const nextTarget = event.relatedTarget instanceof HTMLElement ? event.relatedTarget : null;
-      if (nextTarget !== null && activeTarget.contains(nextTarget)) {
+      if (event.relatedTarget instanceof Node && activeTarget.contains(event.relatedTarget)) {
         return;
       }
       clearTooltip();
     };
 
     const handleFocusIn = (event: FocusEvent) => {
-      if (event.target instanceof HTMLElement) {
-        showForElement(event.target);
-      }
+      showForTarget(event.target);
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
