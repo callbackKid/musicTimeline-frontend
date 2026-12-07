@@ -14,6 +14,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { GroupByCriterion, SwimlaneRow } from '@/features/timeline-filters';
+import { getScrollBehavior } from '@/shared/lib/scrollBehavior';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
@@ -77,7 +78,7 @@ const SwimlaneTimeline = ({
     }
     scroller.scrollBy({
       left: direction * Math.max(MIN_MATRIX_SCROLL_PX, scroller.clientWidth * MATRIX_SCROLL_RATIO),
-      behavior: 'smooth',
+      behavior: getScrollBehavior(),
     });
   };
 

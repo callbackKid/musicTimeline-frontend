@@ -9,6 +9,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { LayoutOrientation } from '@/features/timeline-filters';
+import { getScrollBehavior } from '@/shared/lib/scrollBehavior';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
@@ -68,7 +69,7 @@ const ChronologicalTimeline = ({
     }
     scroller.scrollBy({
       left: direction * Math.max(MIN_SCROLL_STEP_PX, scroller.clientWidth * SCROLL_VIEWPORT_RATIO),
-      behavior: 'smooth',
+      behavior: getScrollBehavior(),
     });
   };
 

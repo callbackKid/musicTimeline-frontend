@@ -29,6 +29,12 @@ import {
   parseTimelineUrlState,
   serializeTimelineUrlState,
 } from '@/features/timeline-filters';
+import { getScrollBehavior } from '@/shared/lib/scrollBehavior';
+
+type YearHighlight = {
+  year: number;
+  expiresAt: number;
+};
 
 const YEAR_HIGHLIGHT_DURATION_MS = 1800;
 
@@ -56,10 +62,9 @@ export const useTimelineState = () => {
   const [cardFields, setCardFields] = useState<CardVisibleFields>(DEFAULT_CARD_FIELDS);
   const [selection, setSelection] = useState<SelectionState | null>(null);
   const [hoveredArtistId, setHoveredArtistId] = useState<string | null>(null);
-  const [activeYear, setActiveYear] = useState<number | null>(null);
+  const [yearHighlight, setYearHighlight] = useState<YearHighlight | null>(null);
 
   const yearRefs = useRef<Map<number, HTMLElement>>(new Map());
-  const highlightTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     const nextSearch = serializeTimelineUrlState({ groupBy, orientation, filters });
@@ -70,14 +75,18 @@ export const useTimelineState = () => {
     }
   }, [groupBy, orientation, filters]);
 
-  useEffect(
-    () => () => {
-      if (highlightTimeoutRef.current !== null) {
-        window.clearTimeout(highlightTimeoutRef.current);
-      }
-    },
-    []
-  );
+  useEffect(() => {
+    if (yearHighlight === null) {
+      return;
+    }
+
+    const remaining = Math.max(0, yearHighlight.expiresAt - Date.now());
+    const timeout = window.setTimeout(() => {
+      setYearHighlight((current) => (current === yearHighlight ? null : current));
+    }, remaining);
+
+    return () => window.clearTimeout(timeout);
+  }, [yearHighlight]);
 
   const filteredEntries = useMemo(() => filterAlbumEntries(ALL_ENTRIES, filters), [filters]);
 
@@ -117,18 +126,12 @@ export const useTimelineState = () => {
     const target = yearRefs.current.get(year);
     if (target !== undefined) {
       target.scrollIntoView({
-        behavior: 'smooth',
+        behavior: getScrollBehavior(),
         inline: 'center',
         block: 'nearest',
       });
     }
-    setActiveYear(year);
-    if (highlightTimeoutRef.current !== null) {
-      window.clearTimeout(highlightTimeoutRef.current);
-    }
-    highlightTimeoutRef.current = window.setTimeout(() => {
-      setActiveYear(null);
-    }, YEAR_HIGHLIGHT_DURATION_MS);
+    setYearHighlight({ year, expiresAt: Date.now() + YEAR_HIGHLIGHT_DURATION_MS });
   }, []);
 
   const handleSelectEntry = useCallback((entry: TimelineAlbumEntry) => {
@@ -190,7 +193,7 @@ export const useTimelineState = () => {
     selection,
     setSelection,
     setHoveredArtistId,
-    activeYear,
+    activeYear: yearHighlight?.year ?? null,
     yearRefs,
     filteredEntries,
     visibleYears,
