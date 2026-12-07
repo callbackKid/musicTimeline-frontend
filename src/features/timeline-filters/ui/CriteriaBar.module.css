@@ -6,7 +6,7 @@
 .inner {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 14px 28px 16px;
+  padding: 20px 36px 22px;
 }
 
 .controlLabel {
@@ -45,9 +45,9 @@
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: 999px;
-  background: var(--ink-primary);
-  color: var(--bg-surface);
+  border-radius: 0;
+  background: var(--accent-obi);
+  color: var(--ink-on-accent);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -118,7 +118,7 @@
   min-width: 17px;
   height: 17px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--accent-obi);
   color: var(--ink-on-accent);
   font-family: var(--font-mono);
@@ -128,12 +128,15 @@
 
 .eraChip {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--border-hairline);
   background: var(--bg-paper);
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ink-secondary);
-  transition: all 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
 .eraChip:hover {
@@ -159,13 +162,12 @@
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--border-hairline);
   background: var(--bg-paper);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-primary);
   transition:
-    transform 100ms ease,
     border-color 140ms ease,
     background-color 140ms ease;
 }
@@ -184,7 +186,7 @@
 .genreDot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: 0;
   flex-shrink: 0;
 }
 
@@ -215,7 +217,7 @@
   align-items: center;
   gap: 5px;
   margin-inline-end: 0;
-  border-radius: 999px;
+  border-radius: 0;
   border-color: var(--border-obi-soft);
 }
 

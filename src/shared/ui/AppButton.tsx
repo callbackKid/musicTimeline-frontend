@@ -62,7 +62,7 @@ const AppButton = ({
       type={ANTD_TYPE_BY_VARIANT[variant]}
       ghost={variant === 'ghost'}
       size={size}
-      shape={shape ?? (variant === 'pill' || variant === 'ghost' ? 'round' : undefined)}
+      shape={shape}
       icon={icon}
       disabled={disabled}
       className={combinedClassName}

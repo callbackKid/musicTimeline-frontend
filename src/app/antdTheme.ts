@@ -2,11 +2,12 @@ import { theme as antdTheme, type ThemeConfig } from 'antd';
 
 import type { Theme } from '@/shared/lib/theme';
 
-const FONT_SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const FONT_SANS =
+  "'Plus Jakarta Sans', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif";
 const FONT_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
-const RADIUS_SM = 6;
-const RADIUS_MD = 10;
+const RADIUS_SM = 0;
+const RADIUS_MD = 0;
 const CONTROL_HEIGHT = 34;
 
 type ThemePalette = {
@@ -30,38 +31,38 @@ type ThemePalette = {
 // Single source of truth for shared light/dark tokens consumed by both Ant Design and CSS Modules.
 const THEME_PALETTES: Record<Theme, ThemePalette> = {
   light: {
-    accentObi: '#c23b2b',
-    accentObiHover: '#96291c',
-    accentObiSoft: '#faeae7',
-    bgPaper: '#f6f1e7',
-    bgSurface: '#fcf9f2',
+    accentObi: '#1e3a54',
+    accentObiHover: '#152b40',
+    accentObiSoft: '#e2eaf2',
+    bgPaper: '#eef1f4',
+    bgSurface: '#ffffff',
     bgElevated: '#ffffff',
-    bgSubtle: '#efe8da',
-    bgHover: '#f3ecdf',
-    inkPrimary: '#1a1714',
-    inkSecondary: '#5c5449',
-    inkMuted: '#7c7264',
-    borderHairline: '#e0d6c5',
-    borderStrong: '#c9bca7',
-    segmentedTrackBg: '#efe8da',
+    bgSubtle: '#e2e6eb',
+    bgHover: '#e8ecf0',
+    inkPrimary: '#090b0d',
+    inkSecondary: '#272d34',
+    inkMuted: '#47505a',
+    borderHairline: '#bec6cf',
+    borderStrong: '#7a8490',
+    segmentedTrackBg: '#dfe4ea',
     segmentedSelectedBg: '#ffffff',
   },
   dark: {
-    accentObi: '#e05a47',
-    accentObiHover: '#f07665',
-    accentObiSoft: '#361d19',
-    bgPaper: '#141210',
-    bgSurface: '#1d1a16',
-    bgElevated: '#25211c',
-    bgSubtle: '#28231d',
-    bgHover: '#302a23',
-    inkPrimary: '#f2ebe0',
-    inkSecondary: '#c5baa9',
-    inkMuted: '#988d7e',
-    borderHairline: '#312b24',
-    borderStrong: '#4a4237',
-    segmentedTrackBg: '#141210',
-    segmentedSelectedBg: '#302a23',
+    accentObi: '#7fb0dc',
+    accentObiHover: '#9ec4e6',
+    accentObiSoft: '#182634',
+    bgPaper: '#090b0d',
+    bgSurface: '#121519',
+    bgElevated: '#1a1f25',
+    bgSubtle: '#1d2229',
+    bgHover: '#252c35',
+    inkPrimary: '#f7f9fb',
+    inkSecondary: '#cfd6de',
+    inkMuted: '#9ea8b4',
+    borderHairline: '#2f3741',
+    borderStrong: '#566270',
+    segmentedTrackBg: '#090b0d',
+    segmentedSelectedBg: '#222931',
   },
 };
 
@@ -92,15 +93,24 @@ const buildAntdTheme = (mode: Theme): ThemeConfig => {
       borderRadiusLG: RADIUS_MD,
       borderRadiusSM: RADIUS_SM,
       controlHeight: CONTROL_HEIGHT,
+      boxShadow: 'none',
+      boxShadowSecondary: 'none',
     },
     components: {
       Button: {
+        primaryColor: mode === 'dark' ? palette.bgPaper : '#ffffff',
         defaultBg: palette.bgElevated,
         defaultColor: palette.inkPrimary,
         defaultBorderColor: palette.borderHairline,
         defaultHoverBorderColor: palette.borderStrong,
         defaultHoverColor: palette.inkPrimary,
         defaultHoverBg: palette.bgHover,
+        primaryShadow: 'none',
+        defaultShadow: 'none',
+      },
+      Card: {
+        colorBgContainer: palette.bgSurface,
+        colorBorderSecondary: palette.borderHairline,
       },
       Drawer: {
         colorBgElevated: palette.bgSurface,
@@ -109,6 +119,7 @@ const buildAntdTheme = (mode: Theme): ThemeConfig => {
         colorBgContainer: palette.bgElevated,
         hoverBorderColor: palette.borderStrong,
         activeBorderColor: palette.accentObi,
+        activeShadow: 'none',
       },
       Layout: {
         bodyBg: palette.bgPaper,
@@ -121,7 +132,7 @@ const buildAntdTheme = (mode: Theme): ThemeConfig => {
       },
       Segmented: {
         trackBg: palette.segmentedTrackBg,
-        trackPadding: 3,
+        trackPadding: 2,
         itemSelectedBg: palette.segmentedSelectedBg,
         itemColor: palette.inkSecondary,
         itemHoverColor: palette.inkPrimary,
@@ -133,6 +144,15 @@ const buildAntdTheme = (mode: Theme): ThemeConfig => {
         optionSelectedBg: palette.accentObiSoft,
         optionSelectedColor: palette.accentObi,
         hoverBorderColor: palette.borderStrong,
+      },
+      Slider: {
+        trackBg: palette.accentObi,
+        trackHoverBg: palette.accentObiHover,
+        railBg: palette.borderHairline,
+        railHoverBg: palette.borderStrong,
+        handleColor: palette.accentObi,
+        handleActiveColor: palette.accentObiHover,
+        dotBorderColor: palette.borderStrong,
       },
       Tag: {
         defaultBg: palette.bgElevated,

@@ -138,8 +138,8 @@
   position: absolute;
   top: 50%;
   height: 3px;
-  border-radius: 999px;
-  opacity: 0.25;
+  border-radius: 0;
+  opacity: 0.28;
   transform: translateY(-50%);
   pointer-events: none;
   z-index: 1;
@@ -165,8 +165,8 @@
 }
 
 .accentBar {
-  width: 4px;
-  border-radius: 0 3px 3px 0;
+  width: 3px;
+  border-radius: 0;
   flex-shrink: 0;
 }
 

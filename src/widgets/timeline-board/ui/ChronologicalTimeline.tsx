@@ -217,13 +217,13 @@ const ChronologicalTimeline = ({
                 aria-label={`${year} releases`}
               >
                 <header className={styles.yearColumnHeader}>
-                  <Flex align="flex-end" className={styles.yearDecadeSlot}>
+                  <div className={styles.yearDecadeSlot}>
                     {isDecadeStart && (
                       <Text variant="kicker" className={styles.decadeTag}>
                         {decadeLabel}
                       </Text>
                     )}
-                  </Flex>
+                  </div>
                   <Flex align="center" gap={6} className={styles.yearRailRow}>
                     <span className={styles.yearNode} aria-hidden="true" />
                     <Text variant="mono" level={2} className={styles.yearHeading}>

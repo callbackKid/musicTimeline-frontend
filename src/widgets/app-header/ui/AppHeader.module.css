@@ -1,21 +1,23 @@
 .masthead {
-  background: var(--bg-surface);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .mastheadInner {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 18px 28px;
+  padding: 24px 36px;
 }
 
 .masthead .title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(24px, 2.6vw, 34px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
   color: var(--ink-primary);
 }
 
@@ -32,6 +34,7 @@
 .tabBtn {
   height: auto;
   padding: 6px 12px;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: baseline;
@@ -48,7 +51,7 @@
 .tabActive {
   background: var(--bg-surface);
   color: var(--ink-primary);
-  box-shadow: var(--shadow-segmented);
+  border: 1px solid var(--border-strong);
 }
 
 .tabPeriod {
