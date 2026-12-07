@@ -7,11 +7,8 @@ import {
   formatLifespan,
   getMovementById,
   getRelatedComposersByMovement,
-  getWorkSpotifyUrl,
-  getWorkYoutubeUrl,
 } from '@/entities/academic-movements';
-import { AppButton, Text } from '@/shared/ui';
-import { IconSpotify, IconYoutube } from '@/shared/ui/icons';
+import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
 
 import styles from './AcademicDetailDrawer.module.css';
 
@@ -69,97 +66,97 @@ const AcademicDetailDrawer = ({
             </AppButton>
           </Flex>
 
-          <div className={styles.obiHero} style={obiStyle}>
-            <div className={styles.obiStrip}>
-              <span className={styles.obiSpan}>{formatLifespan(composer.born, composer.died)}</span>
-              <span className={styles.obiEra}>{ACADEMIC_TRADITION_LABELS[composer.tradition]}</span>
-            </div>
-            <div className={styles.obiMain}>
-              <p className={styles.obiPeriod}>
+          <Flex className={styles.obiHero} style={obiStyle}>
+            <Flex
+              vertical
+              align="center"
+              justify="space-between"
+              gap={12}
+              className={styles.obiStrip}
+            >
+              <Text variant="mono" className={styles.obiSpan}>
+                {formatLifespan(composer.born, composer.died)}
+              </Text>
+              <Text variant="mono" className={styles.obiEra}>
+                {ACADEMIC_TRADITION_LABELS[composer.tradition]}
+              </Text>
+            </Flex>
+            <Flex vertical gap={8} className={styles.obiMain}>
+              <Text variant="mono" paragraph className={styles.obiPeriod}>
                 {composer.nationality} · {primaryMovement.name}
-              </p>
-              <h2 className={styles.obiTitle}>{composer.name}</h2>
-            </div>
-          </div>
+              </Text>
+              <Text variant="title" level={2} className={styles.obiTitle}>
+                {composer.name}
+              </Text>
+            </Flex>
+          </Flex>
 
-          <div className={styles.body}>
-            <section className={styles.section}>
+          <Flex vertical gap={24} className={styles.body}>
+            <Flex vertical gap={10}>
               <Text variant="kicker" className={styles.sectionTitle}>
                 Profile
               </Text>
               <Text variant="body" paragraph className={styles.summary}>
                 {composer.summary}
               </Text>
-            </section>
+            </Flex>
 
-            <section className={styles.section}>
+            <Flex vertical gap={10}>
               <Text variant="kicker" className={styles.sectionTitle}>
                 Works ({composer.works.length})
               </Text>
-              <ul className={styles.workList}>
+              <Flex vertical gap={8}>
                 {composer.works.map((work) => {
                   const workMovement = getMovementById(work.movementId);
                   const isHighlighted = highlightedWorkId === work.id;
-                  const hasDirectYoutube =
-                    work.youtubeUrl !== undefined && work.youtubeUrl.length > 0;
                   return (
-                    <li
+                    <Flex
                       key={work.id}
+                      align="flex-start"
+                      gap={12}
                       className={
                         isHighlighted
                           ? `${styles.workItem} ${styles.workItemHighlighted}`
                           : styles.workItem
                       }
                     >
-                      <span className={styles.workYear}>{work.year}</span>
-                      <div className={styles.workInfo}>
-                        <span className={styles.workTitle}>{work.title}</span>
+                      <Text variant="mono" className={styles.workYear}>
+                        {work.year}
+                      </Text>
+                      <Flex vertical gap={4} className={styles.workInfo}>
+                        <Text variant="title" className={styles.workTitle}>
+                          {work.title}
+                        </Text>
                         <Flex align="center" gap={6} wrap="wrap">
-                          <span className={styles.workMovement}>{workMovement.name}</span>
+                          <Text variant="secondary" className={styles.workMovement}>
+                            {workMovement.name}
+                          </Text>
                           {work.note !== undefined && work.note.length > 0 && (
-                            <span className={styles.workNote}>· {work.note}</span>
+                            <Text variant="muted" className={styles.workNote}>
+                              · {work.note}
+                            </Text>
                           )}
                         </Flex>
-                        <Flex align="center" gap={8} className={styles.listenRow}>
-                          <a
-                            href={getWorkYoutubeUrl(composer.name, work)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.listenLink}
-                            data-tooltip={
-                              hasDirectYoutube
-                                ? 'Open curated recording on YouTube'
-                                : 'Search recording on YouTube'
-                            }
-                          >
-                            <IconYoutube className={styles.listenIcon} />
-                            <span>YouTube</span>
-                          </a>
-                          <a
-                            href={getWorkSpotifyUrl(composer.name, work)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.listenLink}
-                            data-tooltip="Search recording on Spotify"
-                          >
-                            <IconSpotify className={styles.listenIcon} />
-                            <span>Spotify</span>
-                          </a>
-                        </Flex>
-                      </div>
-                    </li>
+                        <DirectLinkControls
+                          itemKey={`academic:${work.id}`}
+                          itemLabel={`${composer.name} — ${work.title}`}
+                          catalogYoutubeUrl={work.youtubeUrl}
+                          catalogSpotifyUrl={work.spotifyUrl}
+                        />
+                      </Flex>
+                    </Flex>
                   );
                 })}
-              </ul>
-            </section>
+              </Flex>
+            </Flex>
 
-            <section className={styles.section}>
+            <Flex vertical gap={10}>
               <Text variant="kicker" className={styles.sectionTitle}>
                 Movements & Traditions ({composerMovements.length})
               </Text>
-              <div className={styles.movementList}>
+              <Flex vertical gap={8}>
                 {composerMovements.map((movement) => (
-                  <div key={movement.id} className={styles.movementBox}>
+                  <Flex vertical gap={6} key={movement.id} className={styles.movementBox}>
                     <Flex align="baseline" justify="space-between" gap={8} wrap="wrap">
                       <AppButton
                         variant="unstyled"
@@ -169,18 +166,22 @@ const AcademicDetailDrawer = ({
                       >
                         {movement.name}
                       </AppButton>
-                      <span className={styles.movementPeriod}>{movement.period}</span>
+                      <Text variant="mono" className={styles.movementPeriod}>
+                        {movement.period}
+                      </Text>
                     </Flex>
                     {movement.characteristics.length > 0 && (
-                      <p className={styles.movementDesc}>{movement.characteristics}</p>
+                      <Text variant="secondary" paragraph className={styles.movementDesc}>
+                        {movement.characteristics}
+                      </Text>
                     )}
-                  </div>
+                  </Flex>
                 ))}
-              </div>
-            </section>
+              </Flex>
+            </Flex>
 
             {relatedComposers.length > 0 && (
-              <section className={styles.section}>
+              <Flex vertical gap={10}>
                 <Text variant="kicker" className={styles.sectionTitle}>
                   Related Composers ({relatedComposers.length})
                 </Text>
@@ -192,17 +193,19 @@ const AcademicDetailDrawer = ({
                       className={styles.relatedCard}
                       onClick={() => onSelectComposer(related)}
                     >
-                      <span className={styles.relatedName}>{related.name}</span>
-                      <span className={styles.relatedPeriod}>
+                      <Text variant="title" className={styles.relatedName}>
+                        {related.name}
+                      </Text>
+                      <Text variant="muted" className={styles.relatedPeriod}>
                         {formatLifespan(related.born, related.died)} · {related.works.length}{' '}
                         {related.works.length === 1 ? 'work' : 'works'}
-                      </span>
+                      </Text>
                     </AppButton>
                   ))}
                 </div>
-              </section>
+              </Flex>
             )}
-          </div>
+          </Flex>
         </>
       )}
     </Drawer>

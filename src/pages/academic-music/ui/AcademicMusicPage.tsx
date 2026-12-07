@@ -1,5 +1,5 @@
-import { Flex, Input, Layout, Segmented, Select } from 'antd';
-import { type CSSProperties, useMemo, useState } from 'react';
+import { Card, Flex, Input, Layout, Segmented, Select } from 'antd';
+import { type CSSProperties, useMemo, useRef, useState } from 'react';
 
 import {
   ACADEMIC_ERA_LABELS,
@@ -17,11 +17,10 @@ import {
   getComposerWorkSpan,
   getMovementById,
   getWorksForMovement,
-  getWorkSpotifyUrl,
-  getWorkYoutubeUrl,
 } from '@/entities/academic-movements';
-import { AppButton, Text } from '@/shared/ui';
-import { IconSearch, IconSpotify, IconYoutube } from '@/shared/ui/icons';
+import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
+import { AppButton, DirectLinkControls, Text, TimelineZoomControls } from '@/shared/ui';
+import { IconSearch } from '@/shared/ui/icons';
 
 import AcademicDetailDrawer from './AcademicDetailDrawer';
 
@@ -41,6 +40,20 @@ const PIN_COLLISION_YEARS = 11;
 const TWO_LANE_TOPS = [28, 72] as const;
 const THREE_LANE_TOPS = [20, 50, 80] as const;
 const FOUR_LANE_TOPS = [16, 39, 62, 85] as const;
+const STICKY_LABEL_WIDTH = 280;
+const BASE_TRACK_WIDTH = 1040;
+const HALF_DECADE_ZOOM_THRESHOLD = 1.75;
+const HALF_DECADE_MARKS = [
+  1895, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975, 1985, 1995, 2005, 2015,
+] as const;
+
+const CARD_BODY_STYLE: CSSProperties = {
+  padding: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+  height: '100%',
+};
 
 // Compresses 1800–1890 into the left 8% so 20th/21st-century works have full spacing.
 const getAcademicYearPercent = (year: number): number => {
@@ -73,13 +86,17 @@ const shortenWorkLabel = (title: string): string => {
 
 // Assigns vertical lane percentages so works composed in adjacent years never overlap.
 const computeWorkPinLayout = (
-  years: number[]
+  years: number[],
+  zoom: number
 ): { tops: number[]; rowSize: 'normal' | 'tall' | 'extraTall' } => {
+  const effectiveCollisionYears = PIN_COLLISION_YEARS / zoom;
   const laneLastYear: number[] = [];
   const assignedLanes: number[] = [];
 
   for (const year of years) {
-    let chosenLane = laneLastYear.findIndex((lastYear) => year - lastYear >= PIN_COLLISION_YEARS);
+    let chosenLane = laneLastYear.findIndex(
+      (lastYear) => year - lastYear >= effectiveCollisionYears
+    );
     if (chosenLane === -1) {
       chosenLane = laneLastYear.length;
       laneLastYear.push(year);
@@ -124,6 +141,23 @@ const AcademicMusicPage = () => {
   const [selectedMovementId, setSelectedMovementId] = useState<string | null>(null);
   const [selectedComposer, setSelectedComposer] = useState<AcademicComposer | null>(null);
   const [highlightedWorkId, setHighlightedWorkId] = useState<string | null>(null);
+  const timelineScrollerRef = useRef<HTMLDivElement>(null);
+  const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
+    scrollerRef: timelineScrollerRef,
+    minZoom: 1,
+    maxZoom: 4,
+    step: 0.25,
+    stickyLeftWidth: STICKY_LABEL_WIDTH,
+  });
+
+  const timelineMarks = useMemo(
+    () =>
+      zoom >= HALF_DECADE_ZOOM_THRESHOLD
+        ? [...ACADEMIC_TIMELINE_MARKS, ...HALF_DECADE_MARKS].sort((a, b) => a - b)
+        : [...ACADEMIC_TIMELINE_MARKS],
+    [zoom]
+  );
+  const zoomedBoardWidth = STICKY_LABEL_WIDTH + Math.round(BASE_TRACK_WIDTH * zoom);
 
   const eraCounts = useMemo(() => {
     const counts = new Map<AcademicEra, number>();
@@ -217,7 +251,10 @@ const AcademicMusicPage = () => {
     const leftPct = getAcademicYearPercent(span.startYear);
     const rightPct = getAcademicYearPercent(span.endYear);
     const widthPct = Math.max(1.5, rightPct - leftPct);
-    const { tops, rowSize } = computeWorkPinLayout(composer.works.map((work) => work.year));
+    const { tops, rowSize } = computeWorkPinLayout(
+      composer.works.map((work) => work.year),
+      zoom
+    );
 
     let rowClass = styles.timelineRow;
     if (rowSize === 'tall') {
@@ -239,19 +276,23 @@ const AcademicMusicPage = () => {
             style={{ backgroundColor: primaryMovement.accentColor }}
             aria-hidden="true"
           />
-          <div className={styles.rowLabelBody}>
-            <div className={styles.rowHeaderLine}>
-              <span className={styles.rowTitle}>{composer.name}</span>
-              <span className={styles.rowWorkBadge}>{composer.works.length}</span>
-            </div>
-            <span className={styles.rowMeta}>
+          <Flex vertical justify="center" gap={2} className={styles.rowLabelBody}>
+            <Flex align="baseline" justify="space-between" gap={8}>
+              <Text variant="title" className={styles.rowTitle}>
+                {composer.name}
+              </Text>
+              <Text variant="mono" className={styles.rowWorkBadge}>
+                {composer.works.length}
+              </Text>
+            </Flex>
+            <Text variant="muted" className={styles.rowMeta}>
               {formatLifespan(composer.born, composer.died)} · {primaryMovement.name}
-            </span>
-          </div>
+            </Text>
+          </Flex>
         </AppButton>
 
         <div className={styles.rowTrackCell}>
-          {ACADEMIC_TIMELINE_MARKS.map((mark) => (
+          {timelineMarks.map((mark) => (
             <span
               key={mark}
               className={styles.gridLine}
@@ -278,9 +319,9 @@ const AcademicMusicPage = () => {
             const workLeftPct = getAcademicYearPercent(work.year);
             const pinTopPct = tops[workIndex] ?? 50;
             return (
-              <button
+              <AppButton
                 key={work.id}
-                type="button"
+                variant="unstyled"
                 className={styles.workPin}
                 style={{
                   left: `${workLeftPct}%`,
@@ -296,9 +337,13 @@ const AcademicMusicPage = () => {
                   style={{ backgroundColor: workMovement.accentColor }}
                   aria-hidden="true"
                 />
-                <span className={styles.workPinYear}>{work.year}</span>
-                <span className={styles.workPinText}>{shortenWorkLabel(work.title)}</span>
-              </button>
+                <Text variant="mono" className={styles.workPinYear}>
+                  {work.year}
+                </Text>
+                <Text variant="inherit" className={styles.workPinText}>
+                  {shortenWorkLabel(work.title)}
+                </Text>
+              </AppButton>
             );
           })}
         </div>
@@ -332,10 +377,11 @@ const AcademicMusicPage = () => {
           {filteredComposers.map((composer) => {
             const primaryMovement = getMovementById(composer.primaryMovementId);
             return (
-              <article
+              <Card
                 key={composer.id}
                 className={styles.composerCard}
                 style={{ '--composer-accent': primaryMovement.accentColor } as CSSProperties}
+                styles={{ body: CARD_BODY_STYLE }}
               >
                 <AppButton
                   variant="unstyled"
@@ -344,54 +390,53 @@ const AcademicMusicPage = () => {
                   aria-label={`Inspect ${composer.name}`}
                 >
                   <Flex align="center" justify="space-between" gap={8} className={styles.cardTop}>
-                    <span className={styles.cardLifespan}>
+                    <Text variant="mono" className={styles.cardLifespan}>
                       {formatLifespan(composer.born, composer.died)} · {composer.nationality}
-                    </span>
-                    <span className={styles.traditionTag}>
+                    </Text>
+                    <Text variant="mono" className={styles.traditionTag}>
                       {ACADEMIC_TRADITION_LABELS[composer.tradition]}
-                    </span>
+                    </Text>
                   </Flex>
-                  <h2 className={styles.cardTitle}>{composer.name}</h2>
-                  <p className={styles.cardSummary}>{composer.summary}</p>
+                  <Text variant="title" level={2} className={styles.cardTitle}>
+                    {composer.name}
+                  </Text>
+                  <Text variant="secondary" paragraph className={styles.cardSummary}>
+                    {composer.summary}
+                  </Text>
                 </AppButton>
 
-                <ul className={styles.cardWorkList}>
+                <Flex vertical gap={6} className={styles.cardWorkList}>
                   {composer.works.map((work) => (
-                    <li key={work.id} className={styles.cardWorkRow}>
+                    <Flex
+                      key={work.id}
+                      align="center"
+                      justify="space-between"
+                      gap={8}
+                      className={styles.cardWorkRow}
+                    >
                       <AppButton
                         variant="unstyled"
                         className={styles.cardWorkTrigger}
                         onClick={() => handleOpenComposer(composer, work.id)}
                       >
-                        <span className={styles.cardWorkYear}>{work.year}</span>
-                        <span className={styles.cardWorkTitle}>{work.title}</span>
+                        <Text variant="mono" className={styles.cardWorkYear}>
+                          {work.year}
+                        </Text>
+                        <Text variant="inherit" className={styles.cardWorkTitle}>
+                          {work.title}
+                        </Text>
                       </AppButton>
-                      <div className={styles.streamLinks}>
-                        <a
-                          href={getWorkYoutubeUrl(composer.name, work)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.streamLink}
-                          aria-label={`Listen to ${work.title} by ${composer.name} on YouTube`}
-                          data-tooltip="Listen on YouTube"
-                        >
-                          <IconYoutube className={styles.streamIcon} />
-                        </a>
-                        <a
-                          href={getWorkSpotifyUrl(composer.name, work)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.streamLink}
-                          aria-label={`Search ${work.title} by ${composer.name} on Spotify`}
-                          data-tooltip="Open on Spotify"
-                        >
-                          <IconSpotify className={styles.streamIcon} />
-                        </a>
-                      </div>
-                    </li>
+                      <DirectLinkControls
+                        itemKey={`academic:${work.id}`}
+                        itemLabel={`${composer.name} — ${work.title}`}
+                        catalogYoutubeUrl={work.youtubeUrl}
+                        catalogSpotifyUrl={work.spotifyUrl}
+                        compact
+                      />
+                    </Flex>
                   ))}
-                </ul>
-              </article>
+                </Flex>
+              </Card>
             );
           })}
         </div>
@@ -404,18 +449,25 @@ const AcademicMusicPage = () => {
           {filteredMovements.map((movement) => {
             const movementWorks = getWorksForMovement(filteredComposers, movement.id);
             return (
-              <article
+              <Card
                 key={movement.id}
                 className={styles.composerCard}
                 style={{ '--composer-accent': movement.accentColor } as CSSProperties}
+                styles={{ body: CARD_BODY_STYLE }}
               >
-                <div className={styles.movementHeader}>
-                  <span className={styles.cardLifespan}>{movement.period}</span>
-                  <h2 className={styles.cardTitle}>{movement.name}</h2>
-                  <p className={styles.cardSummary}>{movement.characteristics}</p>
-                </div>
+                <Flex vertical gap={6} className={styles.movementHeader}>
+                  <Text variant="mono" className={styles.cardLifespan}>
+                    {movement.period}
+                  </Text>
+                  <Text variant="title" level={2} className={styles.cardTitle}>
+                    {movement.name}
+                  </Text>
+                  <Text variant="secondary" paragraph className={styles.cardSummary}>
+                    {movement.characteristics}
+                  </Text>
+                </Flex>
 
-                <div className={styles.movementWorks}>
+                <Flex wrap="wrap" gap={6} className={styles.movementWorks}>
                   {movementWorks.map(({ composer, work }) => (
                     <AppButton
                       key={work.id}
@@ -424,13 +476,19 @@ const AcademicMusicPage = () => {
                       data-tooltip={`${work.year} · ${composer.name} — ${work.title}`}
                       onClick={() => handleOpenComposer(composer, work.id)}
                     >
-                      <span className={styles.workChipYear}>{work.year}</span>
-                      <span className={styles.workChipComposer}>{composer.name}</span>
-                      <span className={styles.workChipTitle}>{work.title}</span>
+                      <Text variant="mono" className={styles.workChipYear}>
+                        {work.year}
+                      </Text>
+                      <Text variant="inherit" className={styles.workChipComposer}>
+                        {composer.name}
+                      </Text>
+                      <Text variant="inherit" className={styles.workChipTitle}>
+                        {work.title}
+                      </Text>
                     </AppButton>
                   ))}
-                </div>
-              </article>
+                </Flex>
+              </Card>
             );
           })}
         </div>
@@ -439,41 +497,74 @@ const AcademicMusicPage = () => {
 
     return (
       <div className={styles.timelineShell}>
-        <div className={styles.timelineScroller}>
-          <div className={styles.timelineBoard}>
+        <Flex
+          align="center"
+          justify="space-between"
+          gap={12}
+          wrap="wrap"
+          className={styles.timelineToolbar}
+        >
+          <Text variant="muted" className={styles.timelineHint}>
+            Pinch or Ctrl + scroll over the timeline to stretch years wider · Click any piece to
+            listen
+          </Text>
+          <TimelineZoomControls
+            zoom={zoom}
+            minZoom={minZoom}
+            maxZoom={maxZoom}
+            step={step}
+            onZoomChange={setZoom}
+            onZoomIn={zoomIn}
+            onZoomOut={zoomOut}
+            onResetZoom={resetZoom}
+          />
+        </Flex>
+        <div className={styles.timelineScroller} ref={timelineScrollerRef}>
+          <Flex
+            vertical
+            className={styles.timelineBoard}
+            style={{ width: `${zoomedBoardWidth}px` }}
+          >
             <div className={styles.rulerRow}>
-              <div className={styles.rulerCorner}>
-                <span>COMPOSER</span>
-                <span className={styles.rulerCount}>
+              <Flex align="center" justify="space-between" gap={8} className={styles.rulerCorner}>
+                <Text variant="inherit">COMPOSER</Text>
+                <Text variant="inherit" className={styles.rulerCount}>
                   {filteredComposers.length} authors · {filteredWorksCount} works
-                </span>
-              </div>
+                </Text>
+              </Flex>
               <div className={styles.rulerTrack}>
-                {ACADEMIC_TIMELINE_MARKS.map((mark) => (
-                  <div
+                {timelineMarks.map((mark) => (
+                  <Flex
                     key={mark}
+                    align="center"
                     className={styles.decadeMark}
                     style={{ left: `${getAcademicYearPercent(mark)}%` }}
                   >
-                    <span>{mark}</span>
-                  </div>
+                    <Text variant="inherit">{mark}</Text>
+                  </Flex>
                 ))}
               </div>
             </div>
 
             {groupedTimelineSections.map((section) => (
-              <div key={section.id} className={styles.sectionBlock}>
+              <Flex vertical key={section.id} className={styles.sectionBlock}>
                 <div className={styles.sectionDivider}>
-                  <div className={styles.sectionDividerLabel}>
-                    <span>{section.label}</span>
-                    <span className={styles.sectionDividerCount}>{section.composers.length}</span>
-                  </div>
+                  <Flex
+                    align="center"
+                    justify="space-between"
+                    className={styles.sectionDividerLabel}
+                  >
+                    <Text variant="inherit">{section.label}</Text>
+                    <Text variant="inherit" className={styles.sectionDividerCount}>
+                      {section.composers.length}
+                    </Text>
+                  </Flex>
                   <div className={styles.sectionDividerTrack} aria-hidden="true" />
                 </div>
                 {section.composers.map(renderComposerRow)}
-              </div>
+              </Flex>
             ))}
-          </div>
+          </Flex>
         </div>
       </div>
     );
@@ -482,9 +573,9 @@ const AcademicMusicPage = () => {
   return (
     <Layout className={styles.page}>
       <section className={styles.criteriaPanel} aria-label="Academic timeline criteria and filters">
-        <div className={styles.criteriaInner}>
+        <Flex vertical gap={12} className={styles.criteriaInner}>
           <Flex align="flex-end" justify="space-between" gap={16} wrap="wrap">
-            <div className={styles.controlGroup}>
+            <Flex vertical gap={5} className={styles.controlGroup}>
               <Text variant="label">View mode</Text>
               <Segmented<AcademicViewMode>
                 value={viewMode}
@@ -495,9 +586,9 @@ const AcademicMusicPage = () => {
                   { label: 'Movements', value: 'movements' },
                 ]}
               />
-            </div>
+            </Flex>
 
-            <div className={styles.controlGroup}>
+            <Flex vertical gap={5} className={styles.controlGroup}>
               <Text variant="label">Tradition</Text>
               <Segmented<TraditionFilter>
                 value={selectedTradition}
@@ -510,9 +601,9 @@ const AcademicMusicPage = () => {
                   })),
                 ]}
               />
-            </div>
+            </Flex>
 
-            <div className={`${styles.controlGroup} ${styles.searchGroup}`}>
+            <Flex vertical gap={5} className={`${styles.controlGroup} ${styles.searchGroup}`}>
               <label htmlFor="academic-search" className={styles.controlLabel}>
                 Search composers & works
               </label>
@@ -524,9 +615,9 @@ const AcademicMusicPage = () => {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
-            </div>
+            </Flex>
 
-            <div className={`${styles.controlGroup} ${styles.movementGroup}`}>
+            <Flex vertical gap={5} className={`${styles.controlGroup} ${styles.movementGroup}`}>
               <Text variant="label">Movement</Text>
               <Select
                 allowClear
@@ -540,7 +631,7 @@ const AcademicMusicPage = () => {
                 }))}
                 className={styles.movementSelect}
               />
-            </div>
+            </Flex>
           </Flex>
 
           <Flex
@@ -550,7 +641,14 @@ const AcademicMusicPage = () => {
             wrap="wrap"
             className={styles.eraRow}
           >
-            <div className={styles.eraPills} role="group" aria-label="Filter by era">
+            <Flex
+              align="center"
+              gap={6}
+              wrap="wrap"
+              className={styles.eraPills}
+              role="group"
+              aria-label="Filter by era"
+            >
               <Text variant="label" className={styles.eraCaption}>
                 Eras
               </Text>
@@ -567,18 +665,20 @@ const AcademicMusicPage = () => {
                     }
                     onClick={() => toggleEra(era)}
                   >
-                    <span>{ACADEMIC_ERA_LABELS[era]}</span>
-                    <span className={styles.pillCount}>{count}</span>
+                    <Text variant="inherit">{ACADEMIC_ERA_LABELS[era]}</Text>
+                    <Text variant="inherit" className={styles.pillCount}>
+                      {count}
+                    </Text>
                   </AppButton>
                 );
               })}
-            </div>
+            </Flex>
 
             <Flex align="center" gap={12}>
-              <span className={styles.catalogSummary}>
+              <Text variant="mono" className={styles.catalogSummary}>
                 {filteredComposers.length}/{academicComposers.length} composers ·{' '}
                 {filteredWorksCount}/{TOTAL_WORKS_COUNT} works
-              </span>
+              </Text>
               {hasActiveFilters && (
                 <AppButton variant="link" className={styles.clearBtn} onClick={handleResetFilters}>
                   Clear filters
@@ -586,7 +686,7 @@ const AcademicMusicPage = () => {
               )}
             </Flex>
           </Flex>
-        </div>
+        </Flex>
       </section>
 
       <Layout.Content className={styles.stage}>{renderContent()}</Layout.Content>

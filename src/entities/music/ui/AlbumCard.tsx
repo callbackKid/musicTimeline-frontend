@@ -1,3 +1,4 @@
+import { Flex } from 'antd';
 import type { CSSProperties } from 'react';
 
 import { AppButton, Text } from '@/shared/ui';
@@ -62,7 +63,7 @@ const AlbumCard = ({
         onClick={() => onSelect(entry)}
         aria-label={`${album.title} by ${artist.artistName} (${album.year})`}
       >
-        <div className={styles.head}>
+        <Flex align="flex-start" justify="space-between" gap={8} className={styles.head}>
           <Text variant="title" level={3} className={styles.title}>
             {album.title}
           </Text>
@@ -71,7 +72,7 @@ const AlbumCard = ({
               Related
             </Text>
           )}
-        </div>
+        </Flex>
         {cardFields.artist && (
           <Text variant="secondary" paragraph className={styles.artist}>
             {artist.artistName}
@@ -87,7 +88,7 @@ const AlbumCard = ({
           )}
       </AppButton>
       {(cardFields.label || cardFields.genres || cardFields.instruments) && (
-        <div className={styles.meta}>
+        <Flex vertical gap={6} className={styles.meta}>
           {cardFields.label && (
             <AppButton
               variant="unstyled"
@@ -102,7 +103,7 @@ const AlbumCard = ({
             </AppButton>
           )}
           {cardFields.genres && album.genres.length > 0 && (
-            <div className={styles.tags}>
+            <Flex wrap="wrap" gap={4} className={styles.tags}>
               {album.genres.map((genre) => {
                 const meta = GENRE_META[genre];
                 return (
@@ -125,10 +126,10 @@ const AlbumCard = ({
                   </AppButton>
                 );
               })}
-            </div>
+            </Flex>
           )}
           {cardFields.instruments && artist.instruments.length > 0 && (
-            <div className={styles.tags}>
+            <Flex wrap="wrap" gap={4} className={styles.tags}>
               {artist.instruments.map((instrument) => (
                 <AppButton
                   key={instrument}
@@ -143,9 +144,9 @@ const AlbumCard = ({
                   {INSTRUMENT_LABELS[instrument]}
                 </AppButton>
               ))}
-            </div>
+            </Flex>
           )}
-        </div>
+        </Flex>
       )}
     </article>
   );

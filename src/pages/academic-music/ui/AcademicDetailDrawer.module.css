@@ -53,7 +53,7 @@
   gap: 8px;
 }
 
-.obiPeriod {
+.obiMain .obiPeriod {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -61,7 +61,7 @@
   color: var(--ink-on-dark-muted);
 }
 
-.obiTitle {
+.obiMain .obiTitle {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 26px;
@@ -77,12 +77,6 @@
   gap: 24px;
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 .sectionTitle {
   margin: 0;
 }
@@ -96,15 +90,6 @@
   background: var(--bg-paper);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-}
-
-.workList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
 .workItem {
@@ -158,46 +143,6 @@
   color: var(--ink-muted);
 }
 
-.listenRow {
-  margin-top: 4px;
-}
-
-.listenLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    color 120ms ease,
-    border-color 120ms ease,
-    background-color 120ms ease;
-}
-
-.listenLink:hover {
-  color: var(--accent-obi);
-  border-color: var(--accent-obi);
-  background: var(--bg-hover);
-}
-
-.listenIcon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
-.movementList {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .movementBox {
   padding: 12px;
   background: var(--bg-paper);
@@ -229,7 +174,7 @@
   color: var(--ink-muted);
 }
 
-.movementDesc {
+.body .movementDesc {
   margin: 0;
   font-size: 13px;
   line-height: 1.55;

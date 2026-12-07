@@ -5,8 +5,6 @@ export {
   getMovementById,
   getRelatedComposersByMovement,
   getWorksForMovement,
-  getWorkSpotifyUrl,
-  getWorkYoutubeUrl,
 } from './lib/catalog';
 export { academicComposers } from './model/academicComposers';
 export { academicMovements } from './model/academicMovements';

@@ -106,36 +106,6 @@
   background: var(--obi-chip-bg-hover);
 }
 
-.obiListenRow {
-  margin-top: 8px;
-}
-
-.obiListenLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border-on-dark);
-  background: var(--obi-chip-bg);
-  color: var(--ink-on-dark);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 120ms ease;
-}
-
-.obiListenLink:hover {
-  background: var(--obi-chip-bg-hover);
-  color: var(--ink-on-dark);
-}
-
-.obiListenIcon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
 .body {
   padding: 20px 22px 36px;
 }

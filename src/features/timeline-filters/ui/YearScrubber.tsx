@@ -1,3 +1,5 @@
+import { Flex } from 'antd';
+
 import { ALL_YEARS, MAX_YEAR, MIN_YEAR } from '@/entities/music';
 import { AppButton, Text } from '@/shared/ui';
 
@@ -25,11 +27,11 @@ const YearScrubber = ({
 
   return (
     <nav className={styles.scrubber} aria-label="Jump to year on timeline">
-      <div className={styles.inner}>
+      <Flex align="center" gap={16} className={styles.inner}>
         <Text variant="label" className={styles.caption}>
           Jump to year
         </Text>
-        <div className={styles.bars}>
+        <Flex align="flex-end" className={styles.bars}>
           {ALL_YEARS.map((year) => {
             const count = yearCounts.get(year) ?? 0;
             const inRange = year >= yearStart && year <= yearEnd;
@@ -72,8 +74,8 @@ const YearScrubber = ({
               </AppButton>
             );
           })}
-        </div>
-      </div>
+        </Flex>
+      </Flex>
     </nav>
   );
 };

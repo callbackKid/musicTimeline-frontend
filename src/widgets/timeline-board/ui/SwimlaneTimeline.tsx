@@ -1,3 +1,4 @@
+import { Flex } from 'antd';
 import { type RefObject, useRef } from 'react';
 
 import {
@@ -13,7 +14,8 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { GroupByCriterion, SwimlaneRow } from '@/features/timeline-filters';
-import { AppButton, Text } from '@/shared/ui';
+import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
+import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
 import styles from './SwimlaneTimeline.module.css';
 
@@ -59,6 +61,14 @@ const SwimlaneTimeline = ({
   onFilterInstrument,
 }: SwimlaneTimelineProps) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
+    scrollerRef,
+    minZoom: 0.75,
+    maxZoom: 2.25,
+    step: 0.25,
+    stickyLeftWidth: LANE_LABEL_WIDTH,
+  });
+  const yearCellWidth = Math.round(YEAR_CELL_WIDTH * zoom);
 
   const scrollMatrix = (direction: -1 | 1) => {
     const scroller = scrollerRef.current;
@@ -100,51 +110,64 @@ const SwimlaneTimeline = ({
     }
   };
 
-  const gridTemplateColumns = `${LANE_LABEL_WIDTH}px repeat(${years.length}, ${YEAR_CELL_WIDTH}px)`;
+  const gridTemplateColumns = `${LANE_LABEL_WIDTH}px repeat(${years.length}, ${yearCellWidth}px)`;
   const firstVisibleYear = years[0] ?? MIN_YEAR;
   const lastVisibleYear = years[years.length - 1] ?? MAX_YEAR;
 
   return (
-    <div className={styles.shell}>
-      <div className={styles.scrollControls}>
+    <Flex vertical className={styles.shell}>
+      <Flex align="center" justify="space-between" gap={12} className={styles.scrollControls}>
         <Text variant="muted" className={styles.hint}>
           Showing {lanes.length} {lanes.length === 1 ? criterion : `${criterion}s`} across{' '}
-          {firstVisibleYear}–{lastVisibleYear} · Click any lane heading to focus
+          {firstVisibleYear}–{lastVisibleYear} · Pinch or Ctrl + scroll to zoom
         </Text>
-        <div className={styles.scrollNavBtns}>
-          <AppButton
-            size="small"
-            className={styles.scrollArrowBtn}
-            onClick={() => scrollMatrix(-1)}
-            data-tooltip="Scroll to earlier years"
-          >
-            ← Earlier
-          </AppButton>
-          <AppButton
-            size="small"
-            className={styles.scrollArrowBtn}
-            onClick={() => scrollMatrix(1)}
-            data-tooltip="Scroll to later years"
-          >
-            Later →
-          </AppButton>
-        </div>
-      </div>
+        <Flex align="center" gap={12} wrap="wrap">
+          <TimelineZoomControls
+            zoom={zoom}
+            minZoom={minZoom}
+            maxZoom={maxZoom}
+            step={step}
+            onZoomChange={setZoom}
+            onZoomIn={zoomIn}
+            onZoomOut={zoomOut}
+            onResetZoom={resetZoom}
+          />
+          <Flex gap={6} className={styles.scrollNavBtns}>
+            <AppButton
+              size="small"
+              className={styles.scrollArrowBtn}
+              onClick={() => scrollMatrix(-1)}
+              data-tooltip="Scroll to earlier years"
+            >
+              ← Earlier
+            </AppButton>
+            <AppButton
+              size="small"
+              className={styles.scrollArrowBtn}
+              onClick={() => scrollMatrix(1)}
+              data-tooltip="Scroll to later years"
+            >
+              Later →
+            </AppButton>
+          </Flex>
+        </Flex>
+      </Flex>
 
       <div className={styles.scroller} ref={scrollerRef}>
-        <div
+        <Flex
+          vertical
           className={styles.grid}
           style={{
-            minWidth: `${LANE_LABEL_WIDTH + years.length * YEAR_CELL_WIDTH}px`,
+            minWidth: `${LANE_LABEL_WIDTH + years.length * yearCellWidth}px`,
           }}
         >
           <div className={styles.headerRow} style={{ gridTemplateColumns }}>
-            <div className={styles.corner}>
+            <Flex align="center" justify="space-between" className={styles.corner}>
               <Text variant="inherit">{criterion.toUpperCase()}</Text>
               <Text variant="inherit" className={styles.cornerArrow} aria-hidden>
                 YEAR →
               </Text>
-            </div>
+            </Flex>
             {years.map((year) => {
               const isDecade = year % 10 === 0 || year === MIN_YEAR;
               const headClasses = [
@@ -178,11 +201,11 @@ const SwimlaneTimeline = ({
             const lastIndex = lane.lastYear !== null ? years.indexOf(lane.lastYear) : -1;
             const spanStartPx =
               firstIndex >= 0
-                ? LANE_LABEL_WIDTH + firstIndex * YEAR_CELL_WIDTH + YEAR_CELL_WIDTH / 2
+                ? LANE_LABEL_WIDTH + firstIndex * yearCellWidth + yearCellWidth / 2
                 : 0;
             const spanWidthPx =
               firstIndex >= 0 && lastIndex > firstIndex
-                ? (lastIndex - firstIndex) * YEAR_CELL_WIDTH
+                ? (lastIndex - firstIndex) * yearCellWidth
                 : 0;
 
             const isLaneRelated =
@@ -253,7 +276,7 @@ const SwimlaneTimeline = ({
                     style={{ backgroundColor: accentColor }}
                     aria-hidden="true"
                   />
-                  <div className={styles.labelContent}>
+                  <Flex vertical justify="center" className={styles.labelContent}>
                     <Text variant="title" level={2} className={styles.laneTitle}>
                       {lane.label}
                     </Text>
@@ -269,7 +292,7 @@ const SwimlaneTimeline = ({
                           : `${lane.firstYear}–${lane.lastYear}`}
                       </Text>
                     )}
-                  </div>
+                  </Flex>
                 </AppButton>
 
                 {years.map((year) => {
@@ -283,7 +306,7 @@ const SwimlaneTimeline = ({
                     .join(' ');
 
                   return (
-                    <div key={year} className={cellClasses}>
+                    <Flex vertical key={year} className={cellClasses}>
                       {items.map((entry) => (
                         <AlbumCard
                           key={entry.key}
@@ -304,15 +327,15 @@ const SwimlaneTimeline = ({
                           onFilterInstrument={onFilterInstrument}
                         />
                       ))}
-                    </div>
+                    </Flex>
                   );
                 })}
               </div>
             );
           })}
-        </div>
+        </Flex>
       </div>
-    </div>
+    </Flex>
   );
 };
 

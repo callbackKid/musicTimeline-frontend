@@ -1,4 +1,4 @@
-import type { Album, Artist, TimelineAlbumEntry } from '../model/types';
+import type { Artist, TimelineAlbumEntry } from '../model/types';
 
 export const buildAlbumEntries = (artists: Artist[]): TimelineAlbumEntry[] => {
   const entries: TimelineAlbumEntry[] = [];
@@ -73,20 +73,4 @@ export const getRelatedArtistSet = (
   }
   related.delete(focusedArtistId);
   return related;
-};
-
-export const getAlbumYoutubeUrl = (artistName: string, album: Album): string => {
-  if (album.youtubeUrl !== undefined && album.youtubeUrl.length > 0) {
-    return album.youtubeUrl;
-  }
-  const query = encodeURIComponent(`${artistName} ${album.title} ${album.year}`);
-  return `https://www.youtube.com/results?search_query=${query}`;
-};
-
-export const getAlbumSpotifyUrl = (artistName: string, album: Album): string => {
-  if (album.spotifyUrl !== undefined && album.spotifyUrl.length > 0) {
-    return album.spotifyUrl;
-  }
-  const query = encodeURIComponent(`${artistName} ${album.title}`);
-  return `https://open.spotify.com/search/${query}`;
 };

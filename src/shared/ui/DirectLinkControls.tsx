@@ -1,0 +1,223 @@
+import { Flex, Input, Popover, Typography } from 'antd';
+import { useState } from 'react';
+
+import { saveCustomLinks, useCustomLink, validateDirectLink } from '@/shared/lib/customLinks';
+
+import AppButton from './AppButton';
+import { IconSpotify, IconYoutube } from './icons';
+import Text from './Text';
+
+import styles from './DirectLinkControls.module.css';
+
+type DirectLinkControlsProps = {
+  itemKey: string;
+  itemLabel: string;
+  catalogYoutubeUrl?: string;
+  catalogSpotifyUrl?: string;
+  tone?: 'surface' | 'obi';
+  compact?: boolean;
+};
+
+const DirectLinkControls = ({
+  itemKey,
+  itemLabel,
+  catalogYoutubeUrl,
+  catalogSpotifyUrl,
+  tone = 'surface',
+  compact = false,
+}: DirectLinkControlsProps) => {
+  const custom = useCustomLink(itemKey);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [youtubeDraft, setYoutubeDraft] = useState('');
+  const [spotifyDraft, setSpotifyDraft] = useState('');
+  const [errorText, setErrorText] = useState<string | null>(null);
+
+  const effectiveYoutube = custom?.youtubeUrl ?? catalogYoutubeUrl;
+  const effectiveSpotify = custom?.spotifyUrl ?? catalogSpotifyUrl;
+  const hasYoutube = effectiveYoutube !== undefined && effectiveYoutube.length > 0;
+  const hasSpotify = effectiveSpotify !== undefined && effectiveSpotify.length > 0;
+  const hasCustomOverride = custom?.youtubeUrl !== undefined || custom?.spotifyUrl !== undefined;
+
+  const openEditor = () => {
+    setYoutubeDraft(custom?.youtubeUrl ?? catalogYoutubeUrl ?? '');
+    setSpotifyDraft(custom?.spotifyUrl ?? catalogSpotifyUrl ?? '');
+    setErrorText(null);
+    setEditorOpen(true);
+  };
+
+  const handleSave = () => {
+    const ytCheck = validateDirectLink(youtubeDraft, 'youtube');
+    if (!ytCheck.ok) {
+      setErrorText(ytCheck.error);
+      return;
+    }
+    const spCheck = validateDirectLink(spotifyDraft, 'spotify');
+    if (!spCheck.ok) {
+      setErrorText(spCheck.error);
+      return;
+    }
+
+    saveCustomLinks(itemKey, {
+      youtubeUrl: ytCheck.url !== (catalogYoutubeUrl ?? '') ? ytCheck.url : undefined,
+      spotifyUrl: spCheck.url !== (catalogSpotifyUrl ?? '') ? spCheck.url : undefined,
+    });
+    setErrorText(null);
+    setEditorOpen(false);
+  };
+
+  const handleReset = () => {
+    saveCustomLinks(itemKey, {});
+    setYoutubeDraft(catalogYoutubeUrl ?? '');
+    setSpotifyDraft(catalogSpotifyUrl ?? '');
+    setErrorText(null);
+    setEditorOpen(false);
+  };
+
+  const linkClass = tone === 'obi' ? styles.obiLink : styles.surfaceLink;
+  const addBtnClass = tone === 'obi' ? styles.obiAddBtn : styles.surfaceAddBtn;
+
+  const popoverContent = (
+    <Flex vertical gap={10} className={styles.popoverBody}>
+      <Text variant="label">Direct links for {itemLabel}</Text>
+      <Flex vertical gap={4}>
+        <label htmlFor={`yt-${itemKey}`} className={styles.fieldLabel}>
+          YouTube video URL
+        </label>
+        <Input
+          id={`yt-${itemKey}`}
+          size="small"
+          allowClear
+          placeholder="https://www.youtube.com/watch?v=…"
+          value={youtubeDraft}
+          onChange={(event) => {
+            setYoutubeDraft(event.target.value);
+            setErrorText(null);
+          }}
+        />
+      </Flex>
+      <Flex vertical gap={4}>
+        <label htmlFor={`sp-${itemKey}`} className={styles.fieldLabel}>
+          Spotify album or track URL
+        </label>
+        <Input
+          id={`sp-${itemKey}`}
+          size="small"
+          allowClear
+          placeholder="https://open.spotify.com/album/…"
+          value={spotifyDraft}
+          onChange={(event) => {
+            setSpotifyDraft(event.target.value);
+            setErrorText(null);
+          }}
+        />
+      </Flex>
+      {errorText !== null && (
+        <Flex role="alert">
+          <Text variant="secondary" className={styles.errorText}>
+            {errorText}
+          </Text>
+        </Flex>
+      )}
+      <Flex align="center" justify="space-between" gap={8}>
+        {hasCustomOverride ? (
+          <AppButton variant="link" size="small" onClick={handleReset}>
+            Reset to default
+          </AppButton>
+        ) : (
+          <span />
+        )}
+        <Flex gap={6}>
+          <AppButton size="small" onClick={() => setEditorOpen(false)}>
+            Cancel
+          </AppButton>
+          <AppButton variant="primary" size="small" onClick={handleSave}>
+            Save links
+          </AppButton>
+        </Flex>
+      </Flex>
+    </Flex>
+  );
+
+  if (compact) {
+    return (
+      <Flex align="center" gap={4} className={styles.compactRow}>
+        {hasYoutube && (
+          <Typography.Link
+            href={effectiveYoutube}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.compactLink}
+            aria-label={`Open ${itemLabel} on YouTube`}
+            data-tooltip="Open on YouTube"
+          >
+            <IconYoutube className={styles.compactIcon} />
+          </Typography.Link>
+        )}
+        {hasSpotify && (
+          <Typography.Link
+            href={effectiveSpotify}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.compactLink}
+            aria-label={`Open ${itemLabel} on Spotify`}
+            data-tooltip="Open on Spotify"
+          >
+            <IconSpotify className={styles.compactIcon} />
+          </Typography.Link>
+        )}
+      </Flex>
+    );
+  }
+
+  return (
+    <Flex align="center" gap={8} wrap="wrap" className={styles.row}>
+      {hasYoutube && (
+        <Typography.Link
+          href={effectiveYoutube}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+          data-tooltip="Open recording on YouTube"
+        >
+          <IconYoutube className={styles.icon} />
+          <Text variant="inherit">YouTube</Text>
+        </Typography.Link>
+      )}
+      {hasSpotify && (
+        <Typography.Link
+          href={effectiveSpotify}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+          data-tooltip="Open on Spotify"
+        >
+          <IconSpotify className={styles.icon} />
+          <Text variant="inherit">Spotify</Text>
+        </Typography.Link>
+      )}
+      <Popover
+        open={editorOpen}
+        onOpenChange={(nextOpen) => {
+          if (nextOpen) {
+            openEditor();
+          } else {
+            setEditorOpen(false);
+          }
+        }}
+        trigger="click"
+        placement="bottomLeft"
+        content={popoverContent}
+      >
+        <AppButton
+          variant="pill"
+          className={addBtnClass}
+          data-tooltip="Paste a direct YouTube or Spotify link"
+        >
+          {hasYoutube && hasSpotify ? 'Edit links' : '+ Paste link'}
+        </AppButton>
+      </Popover>
+    </Flex>
+  );
+};
+
+export default DirectLinkControls;

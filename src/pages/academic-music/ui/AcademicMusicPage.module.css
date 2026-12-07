@@ -121,6 +121,15 @@
   margin: 0 auto;
 }
 
+.timelineToolbar {
+  margin-bottom: 10px;
+}
+
+.timelineHint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
 .timelineScroller {
   overflow-x: auto;
   background: var(--bg-surface);
@@ -289,13 +298,6 @@
   flex: 1;
 }
 
-.rowHeaderLine {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
 .rowTitle {
   font-family: var(--font-serif);
   font-size: 15px;
@@ -357,11 +359,12 @@
   pointer-events: none;
 }
 
-.workPin {
+.rowTrackCell .workPin {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
   z-index: 3;
+  height: auto;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -379,7 +382,7 @@
     z-index 0s;
 }
 
-.workPin:hover {
+.rowTrackCell .workPin:hover {
   transform: translate(-50%, -50%) scale(1.07);
   z-index: 9;
 }
@@ -472,7 +475,7 @@
   flex-shrink: 0;
 }
 
-.cardTitle {
+.composerCard .cardTitle {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 20px;
@@ -481,7 +484,7 @@
   color: var(--ink-primary);
 }
 
-.cardSummary {
+.composerCard .cardSummary {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
@@ -534,40 +537,6 @@
   font-style: italic;
   color: var(--ink-primary);
   line-height: 1.35;
-}
-
-.streamLinks {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.streamLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
-  transition:
-    color 120ms ease,
-    border-color 120ms ease,
-    background-color 120ms ease;
-}
-
-.streamLink:hover {
-  color: var(--accent-obi);
-  border-color: var(--accent-obi);
-  background: var(--bg-hover);
-}
-
-.streamIcon {
-  width: 15px;
-  height: 15px;
 }
 
 .movementWorks {

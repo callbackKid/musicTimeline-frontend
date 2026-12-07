@@ -37,7 +37,13 @@ const AppHeader = ({ activeTab, onTabChange }: AppHeaderProps) => {
             {heading}
           </Text>
 
-          <div className={styles.tabList} role="tablist" aria-label="Music timeline sections">
+          <Flex
+            align="center"
+            gap={4}
+            className={styles.tabList}
+            role="tablist"
+            aria-label="Music timeline sections"
+          >
             {TAB_ITEMS.map((item) => {
               const isSelected = activeTab === item.id;
               return (
@@ -49,12 +55,14 @@ const AppHeader = ({ activeTab, onTabChange }: AppHeaderProps) => {
                   className={isSelected ? `${styles.tabBtn} ${styles.tabActive}` : styles.tabBtn}
                   onClick={() => onTabChange(item.id)}
                 >
-                  <span>{item.label}</span>
-                  <span className={styles.tabPeriod}>{item.period}</span>
+                  <Text variant="inherit">{item.label}</Text>
+                  <Text variant="mono" className={styles.tabPeriod}>
+                    {item.period}
+                  </Text>
                 </AppButton>
               );
             })}
-          </div>
+          </Flex>
         </Flex>
 
         <AppButton

@@ -1,0 +1,131 @@
+.row {
+  margin-top: 6px;
+}
+
+.surfaceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.surfaceLink:hover {
+  color: var(--accent-obi);
+  border-color: var(--accent-obi);
+  background: var(--bg-hover);
+}
+
+.obiLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-on-dark);
+  background: var(--obi-chip-bg);
+  color: var(--ink-on-dark);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.obiLink:hover {
+  background: var(--obi-chip-bg-hover);
+  color: var(--ink-on-dark);
+}
+
+.surfaceAddBtn {
+  height: auto;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.surfaceAddBtn:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-obi);
+}
+
+.obiAddBtn {
+  height: auto;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-on-dark-soft);
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--border-on-dark);
+}
+
+.obiAddBtn:hover {
+  color: var(--ink-on-dark);
+  background: var(--obi-chip-bg);
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.compactRow {
+  flex-shrink: 0;
+}
+
+.compactLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.compactLink:hover {
+  color: var(--accent-obi);
+  border-color: var(--accent-obi);
+  background: var(--bg-hover);
+}
+
+.compactIcon {
+  width: 15px;
+  height: 15px;
+}
+
+.popoverBody {
+  width: min(320px, 84vw);
+}
+
+.fieldLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.errorText {
+  font-size: 11.5px;
+  color: var(--accent-obi);
+}

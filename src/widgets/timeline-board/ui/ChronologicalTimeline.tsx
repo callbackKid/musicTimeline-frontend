@@ -1,3 +1,4 @@
+import { Flex } from 'antd';
 import { type RefObject, useRef } from 'react';
 
 import {
@@ -8,7 +9,8 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { LayoutOrientation } from '@/features/timeline-filters';
-import { AppButton, Text } from '@/shared/ui';
+import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
+import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
 import styles from './ChronologicalTimeline.module.css';
 
@@ -31,6 +33,9 @@ type ChronologicalTimelineProps = {
 
 const MIN_SCROLL_STEP_PX = 420;
 const SCROLL_VIEWPORT_RATIO = 0.65;
+const BASE_YEAR_COL_WIDTH = 244;
+const BASE_EMPTY_COL_WIDTH = 68;
+const BASE_EMPTY_DECADE_COL_WIDTH = 82;
 
 const ChronologicalTimeline = ({
   years,
@@ -49,6 +54,12 @@ const ChronologicalTimeline = ({
   onFilterInstrument,
 }: ChronologicalTimelineProps) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
+    scrollerRef,
+    minZoom: 0.75,
+    maxZoom: 2,
+    step: 0.25,
+  });
 
   const scrollTrack = (direction: -1 | 1) => {
     const scroller = scrollerRef.current;
@@ -73,7 +84,7 @@ const ChronologicalTimeline = ({
     const populatedYears = years.filter((year) => (entriesByYear.get(year)?.length ?? 0) > 0);
 
     return (
-      <div className={styles.verticalTimeline}>
+      <Flex vertical className={styles.verticalTimeline}>
         {populatedYears.map((year, index) => {
           const items = entriesByYear.get(year) ?? [];
           const previousYear = index > 0 ? populatedYears[index - 1] : undefined;
@@ -91,21 +102,21 @@ const ChronologicalTimeline = ({
                   : styles.verticalYearRow
               }
             >
-              <div className={styles.verticalYearMarker}>
+              <Flex vertical gap={6} className={styles.verticalYearMarker}>
                 {decadeChanged && (
                   <Text variant="kicker" className={styles.decadeTag}>
                     {decadeLabel}
                   </Text>
                 )}
-                <div className={styles.verticalYearBadge}>
+                <Flex vertical className={styles.verticalYearBadge}>
                   <Text variant="mono" level={2} className={styles.yearNumber}>
                     {year}
                   </Text>
                   <Text variant="muted" className={styles.yearCount}>
                     {items.length} {items.length === 1 ? 'album' : 'albums'}
                   </Text>
-                </div>
-              </div>
+                </Flex>
+              </Flex>
 
               <div className={styles.verticalYearGrid}>
                 {items.map((entry) => (
@@ -127,40 +138,53 @@ const ChronologicalTimeline = ({
             </section>
           );
         })}
-      </div>
+      </Flex>
     );
   }
 
   return (
-    <div className={styles.horizontalShell}>
-      <div className={styles.scrollControls}>
+    <Flex vertical className={styles.horizontalShell}>
+      <Flex align="center" justify="space-between" gap={12} className={styles.scrollControls}>
         <Text variant="muted" className={styles.hint}>
-          Scroll horizontally across years · Click any album for liner notes · Click tags to filter
+          Scroll horizontally across years · Pinch or Ctrl + scroll to zoom · Click any album for
+          liner notes
         </Text>
-        <div className={styles.scrollNavBtns}>
-          <AppButton
-            size="small"
-            className={styles.scrollArrowBtn}
-            onClick={() => scrollTrack(-1)}
-            aria-label="Scroll earlier in timeline"
-            data-tooltip="Scroll to earlier years"
-          >
-            ← Earlier
-          </AppButton>
-          <AppButton
-            size="small"
-            className={styles.scrollArrowBtn}
-            onClick={() => scrollTrack(1)}
-            aria-label="Scroll later in timeline"
-            data-tooltip="Scroll to later years"
-          >
-            Later →
-          </AppButton>
-        </div>
-      </div>
+        <Flex align="center" gap={12} wrap="wrap">
+          <TimelineZoomControls
+            zoom={zoom}
+            minZoom={minZoom}
+            maxZoom={maxZoom}
+            step={step}
+            onZoomChange={setZoom}
+            onZoomIn={zoomIn}
+            onZoomOut={zoomOut}
+            onResetZoom={resetZoom}
+          />
+          <Flex gap={6} className={styles.scrollNavBtns}>
+            <AppButton
+              size="small"
+              className={styles.scrollArrowBtn}
+              onClick={() => scrollTrack(-1)}
+              aria-label="Scroll earlier in timeline"
+              data-tooltip="Scroll to earlier years"
+            >
+              ← Earlier
+            </AppButton>
+            <AppButton
+              size="small"
+              className={styles.scrollArrowBtn}
+              onClick={() => scrollTrack(1)}
+              aria-label="Scroll later in timeline"
+              data-tooltip="Scroll to later years"
+            >
+              Later →
+            </AppButton>
+          </Flex>
+        </Flex>
+      </Flex>
 
       <div className={styles.horizontalScroller} ref={scrollerRef}>
-        <div className={styles.horizontalTrack}>
+        <Flex className={styles.horizontalTrack}>
           {years.map((year, index) => {
             const items = entriesByYear.get(year) ?? [];
             const isEmpty = items.length === 0;
@@ -178,22 +202,29 @@ const ChronologicalTimeline = ({
               .filter(Boolean)
               .join(' ');
 
+            let baseColumnWidth = BASE_YEAR_COL_WIDTH;
+            if (isEmpty) {
+              baseColumnWidth = isDecadeStart ? BASE_EMPTY_DECADE_COL_WIDTH : BASE_EMPTY_COL_WIDTH;
+            }
+            const columnWidth = Math.round(baseColumnWidth * zoom);
+
             return (
               <section
                 key={year}
                 ref={(node) => registerYearNode(year, node)}
                 className={columnClasses}
+                style={{ width: `${columnWidth}px` }}
                 aria-label={`${year} releases`}
               >
                 <header className={styles.yearColumnHeader}>
-                  <div className={styles.yearDecadeSlot}>
+                  <Flex align="flex-end" className={styles.yearDecadeSlot}>
                     {isDecadeStart && (
                       <Text variant="kicker" className={styles.decadeTag}>
                         {decadeLabel}
                       </Text>
                     )}
-                  </div>
-                  <div className={styles.yearRailRow}>
+                  </Flex>
+                  <Flex align="center" gap={6} className={styles.yearRailRow}>
                     <span className={styles.yearNode} aria-hidden="true" />
                     <Text variant="mono" level={2} className={styles.yearHeading}>
                       {year}
@@ -203,10 +234,10 @@ const ChronologicalTimeline = ({
                         {items.length}
                       </Text>
                     )}
-                  </div>
+                  </Flex>
                 </header>
 
-                <div className={styles.yearColumnCards}>
+                <Flex vertical className={styles.yearColumnCards}>
                   {isEmpty ? (
                     <div className={styles.emptyYearTick} aria-hidden="true">
                       <span className={styles.emptyYearLine} />
@@ -228,13 +259,13 @@ const ChronologicalTimeline = ({
                       />
                     ))
                   )}
-                </div>
+                </Flex>
               </section>
             );
           })}
-        </div>
+        </Flex>
       </div>
-    </div>
+    </Flex>
   );
 };
 

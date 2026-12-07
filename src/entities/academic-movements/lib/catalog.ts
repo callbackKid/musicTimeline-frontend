@@ -27,22 +27,6 @@ const fallbackMovement: AcademicMovement = {
 export const getMovementById = (movementId: string): AcademicMovement =>
   movementsById.get(movementId) ?? fallbackMovement;
 
-export const getWorkYoutubeUrl = (composerName: string, work: AcademicWork): string => {
-  if (work.youtubeUrl !== undefined && work.youtubeUrl.length > 0) {
-    return work.youtubeUrl;
-  }
-  const query = encodeURIComponent(`${composerName} ${work.title}`);
-  return `https://www.youtube.com/results?search_query=${query}`;
-};
-
-export const getWorkSpotifyUrl = (composerName: string, work: AcademicWork): string => {
-  if (work.spotifyUrl !== undefined && work.spotifyUrl.length > 0) {
-    return work.spotifyUrl;
-  }
-  const query = encodeURIComponent(`${composerName} ${work.title}`);
-  return `https://open.spotify.com/search/${query}`;
-};
-
 export const formatLifespan = (born: number, died?: number): string =>
   died !== undefined ? `${born}–${died}` : `b. ${born}`;
 

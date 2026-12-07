@@ -1,0 +1,33 @@
+.controls {
+  flex-shrink: 0;
+}
+
+.label {
+  margin-right: 2px;
+}
+
+.stepBtn {
+  min-width: 26px;
+  padding: 0 7px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.slider {
+  width: 96px;
+  margin: 0 4px;
+}
+
+.percentBtn {
+  height: auto;
+  min-width: 48px;
+  padding: 2px 8px;
+  background: var(--bg-paper);
+  border-color: var(--border-hairline);
+}
+
+.percentText {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
