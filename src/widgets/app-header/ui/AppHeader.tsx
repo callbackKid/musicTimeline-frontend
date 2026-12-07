@@ -15,7 +15,7 @@ type AppHeaderProps = {
 
 const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
   { id: 'jazz', label: 'Jazz Timeline', period: '1955–1981' },
-  { id: 'academic', label: 'Academic Timeline', period: '1860–2000s' },
+  { id: 'academic', label: 'Academic Timeline', period: '1800–2018' },
 ];
 
 const AppHeader = ({ activeTab, onTabChange }: AppHeaderProps) => {

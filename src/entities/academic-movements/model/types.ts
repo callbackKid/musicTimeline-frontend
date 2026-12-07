@@ -4,11 +4,30 @@ export type AcademicEra =
   | 'postwar-avant-garde'
   | 'late-20th-contemporary';
 
+export type AcademicTradition = 'russian-soviet' | 'international';
+
 export type AcademicWork = {
-  composer: string;
+  id: string;
   title: string;
   year: number;
+  movementId: string;
   note?: string;
+  youtubeUrl?: string;
+  spotifyUrl?: string;
+};
+
+export type AcademicComposer = {
+  id: string;
+  name: string;
+  born: number;
+  died?: number;
+  nationality: string;
+  tradition: AcademicTradition;
+  primaryMovementId: string;
+  movementIds: string[];
+  eras: AcademicEra[];
+  summary: string;
+  works: AcademicWork[];
 };
 
 export type AcademicMovement = {
@@ -22,5 +41,4 @@ export type AcademicMovement = {
   accentColor: string;
   accentSoftBg: string;
   accentBorder: string;
-  works: AcademicWork[];
 };

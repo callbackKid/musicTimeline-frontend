@@ -2,21 +2,30 @@ import type { AcademicMovement } from './types';
 
 export const academicMovements: AcademicMovement[] = [
   {
+    id: 'classical-foundation',
+    name: 'Classical & Early Romantic Foundation',
+    period: 'Late 18th century to the 1820s',
+    startYear: 1780,
+    endYear: 1830,
+    era: 'late-19th-early-20th',
+    characteristics:
+      'Sonata form, motivic development, and string quartet architecture that laid the structural groundwork for 19th- and 20th-century chamber and symphonic writing.',
+    accentColor: 'var(--genre-cool)',
+    accentSoftBg: 'var(--genre-cool-bg)',
+    accentBorder: 'var(--genre-cool-border)',
+  },
+  {
     id: 'late-romanticism',
     name: 'Late Romanticism',
     period: 'Second half of the 19th century to the early 20th century',
     startYear: 1860,
-    endYear: 1915,
+    endYear: 1920,
     era: 'late-19th-early-20th',
     characteristics:
-      'Expressive melodies, rich orchestration, and large-scale symphonic forms. Dvořák draws on folk songs and dances. Mahler uses dramatic shifts in mood and sonority.',
+      'Expressive melodies, rich orchestration, and large-scale symphonic forms. Dvořák draws on folk songs and dances. Mahler uses dramatic shifts in mood and sonority. Rachmaninoff extends lush lyrical pianism into the 20th century.',
     accentColor: 'var(--genre-bebop)',
     accentSoftBg: 'var(--genre-bebop-bg)',
     accentBorder: 'var(--genre-bebop-border)',
-    works: [
-      { composer: 'Antonín Dvořák', title: 'Cello Concerto', year: 1895 },
-      { composer: 'Gustav Mahler', title: 'Symphony No. 9', year: 1909 },
-    ],
   },
   {
     id: 'french-impressionism',
@@ -30,10 +39,6 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-cool)',
     accentSoftBg: 'var(--genre-cool-bg)',
     accentBorder: 'var(--genre-cool-border)',
-    works: [
-      { composer: 'Claude Debussy', title: 'La mer', year: 1905 },
-      { composer: 'Maurice Ravel', title: 'Daphnis et Chloé', year: 1912 },
-    ],
   },
   {
     id: 'early-modernism',
@@ -47,11 +52,6 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-hard-bop)',
     accentSoftBg: 'var(--genre-hard-bop-bg)',
     accentBorder: 'var(--genre-hard-bop-border)',
-    works: [
-      { composer: 'Alexander Scriabin', title: 'Prometheus: The Poem of Fire', year: 1910 },
-      { composer: 'Igor Stravinsky', title: 'The Rite of Spring', year: 1913 },
-      { composer: 'Jean Sibelius', title: 'Symphony No. 7', year: 1924 },
-    ],
   },
   {
     id: 'folk-influenced-modernism',
@@ -65,32 +65,19 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-post-bop)',
     accentSoftBg: 'var(--genre-post-bop-bg)',
     accentBorder: 'var(--genre-post-bop-border)',
-    works: [
-      { composer: 'Leoš Janáček', title: 'Sinfonietta', year: 1926 },
-      {
-        composer: 'Béla Bartók',
-        title: 'Music for Strings, Percussion and Celesta',
-        year: 1936,
-      },
-    ],
   },
   {
     id: 'second-viennese-school',
     name: 'Second Viennese School',
     period: 'Early 20th century to the 1940s',
-    startYear: 1908,
-    endYear: 1945,
+    startYear: 1905,
+    endYear: 1948,
     era: 'late-19th-early-20th',
     characteristics:
       'Expressionism, free atonality, and later twelve-tone composition. Berg emphasizes theatrical drama. Webern favors brevity, silence, and shifts in tone color.',
     accentColor: 'var(--genre-free)',
     accentSoftBg: 'var(--genre-free-bg)',
     accentBorder: 'var(--genre-free-border)',
-    works: [
-      { composer: 'Arnold Schoenberg', title: 'Pierrot lunaire', year: 1912 },
-      { composer: 'Alban Berg', title: 'Wozzeck', year: 1922 },
-      { composer: 'Anton Webern', title: 'Symphony, Op. 21', year: 1928 },
-    ],
   },
   {
     id: 'neoclassicism',
@@ -104,15 +91,6 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-big-band)',
     accentSoftBg: 'var(--genre-big-band-bg)',
     accentBorder: 'var(--genre-big-band-border)',
-    works: [
-      {
-        composer: 'Sergei Prokofiev',
-        title: 'Classical Symphony',
-        year: 1917,
-        note: 'An early example',
-      },
-      { composer: 'Igor Stravinsky', title: 'Pulcinella', year: 1920 },
-    ],
   },
   {
     id: 'early-soviet-avant-garde',
@@ -122,14 +100,10 @@ export const academicMovements: AcademicMovement[] = [
     endYear: 1935,
     era: 'interwar-mid-century',
     characteristics:
-      'Experiments with harmony, rhythm, and orchestration. Mosolov uses machine-like rhythms and metallic sounds. Roslavets develops his own harmonic system.',
+      'Experiments with harmony, rhythm, and orchestration. Mosolov uses machine-like rhythms and metallic sounds. Roslavets develops his own harmonic system. Popov and Shcherbachov push symphonic and chamber modernism.',
     accentColor: 'var(--genre-funk)',
     accentSoftBg: 'var(--genre-funk-bg)',
     accentBorder: 'var(--genre-funk-border)',
-    works: [
-      { composer: 'Nikolai Roslavets', title: 'Violin Sonata No. 1', year: 1913 },
-      { composer: 'Alexander Mosolov', title: 'The Iron Foundry', year: 1927 },
-    ],
   },
   {
     id: 'soviet-classical-music',
@@ -139,14 +113,10 @@ export const academicMovements: AcademicMovement[] = [
     endYear: 1991,
     era: 'interwar-mid-century',
     characteristics:
-      'A broad tradition. Prokofiev and Shostakovich are especially striking for their use of the grotesque, incisive rhythms, theatricality, and symphonic drama.',
+      'A broad tradition. Prokofiev and Shostakovich are especially striking for their use of the grotesque, incisive rhythms, theatricality, and symphonic drama, alongside Myaskovsky’s prolific symphonic and sonata catalog.',
     accentColor: 'var(--genre-bebop)',
     accentSoftBg: 'var(--genre-bebop-bg)',
     accentBorder: 'var(--genre-bebop-border)',
-    works: [
-      { composer: 'Sergei Prokofiev', title: 'Violin Concerto No. 2', year: 1935 },
-      { composer: 'Dmitri Shostakovich', title: 'Violin Concerto No. 1', year: 1948 },
-    ],
   },
   {
     id: 'jazz-in-classical-music',
@@ -160,10 +130,6 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-fusion)',
     accentSoftBg: 'var(--genre-fusion-bg)',
     accentBorder: 'var(--genre-fusion-border)',
-    works: [
-      { composer: 'Darius Milhaud', title: 'La création du monde', year: 1923 },
-      { composer: 'George Gershwin', title: 'Rhapsody in Blue', year: 1924 },
-    ],
   },
   {
     id: 'spiritual-music-and-tintinnabuli',
@@ -173,19 +139,10 @@ export const academicMovements: AcademicMovement[] = [
     endYear: 2005,
     era: 'postwar-avant-garde',
     characteristics:
-      'Messiaen uses religious imagery and unusual rhythms to evoke a sense of suspended time. Pärt uses simple melodic lines, triads, silence, and gradual development.',
+      'Messiaen uses religious imagery and unusual rhythms to evoke a sense of suspended time. Pärt and Górecki use simple melodic lines, triads, silence, and gradual development.',
     accentColor: 'var(--genre-spiritual)',
     accentSoftBg: 'var(--genre-spiritual-bg)',
     accentBorder: 'var(--genre-spiritual-border)',
-    works: [
-      {
-        composer: 'Olivier Messiaen',
-        title: 'Quartet for the End of Time',
-        year: 1941,
-        note: 'Especially movement V, “Praise to the Eternity of Jesus”',
-      },
-      { composer: 'Arvo Pärt', title: 'Spiegel im Spiegel', year: 1978 },
-    ],
   },
   {
     id: 'musique-concrete-and-early-electronic',
@@ -199,20 +156,6 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-modal)',
     accentSoftBg: 'var(--genre-modal-bg)',
     accentBorder: 'var(--genre-modal-border)',
-    works: [
-      {
-        composer: 'Pierre Schaeffer',
-        title: 'Étude aux chemins de fer',
-        year: 1948,
-        note: '“Railroad Study”',
-      },
-      {
-        composer: 'Karlheinz Stockhausen',
-        title: 'Gesang der Jünglinge',
-        year: 1956,
-        note: '“Song of the Youths”',
-      },
-    ],
   },
   {
     id: 'postwar-serialism',
@@ -226,16 +169,12 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-cool)',
     accentSoftBg: 'var(--genre-cool-bg)',
     accentBorder: 'var(--genre-cool-border)',
-    works: [
-      { composer: 'Karlheinz Stockhausen', title: 'Kreuzspiel', year: 1951 },
-      { composer: 'Pierre Boulez', title: 'Structures Ia', year: 1952 },
-    ],
   },
   {
     id: 'aleatoric-and-experimental',
     name: 'Aleatoric and Experimental Music',
     period: 'From the 1950s onward',
-    startYear: 1950,
+    startYear: 1948,
     endYear: 1990,
     era: 'postwar-avant-garde',
     characteristics:
@@ -243,10 +182,6 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-post-bop)',
     accentSoftBg: 'var(--genre-post-bop-bg)',
     accentBorder: 'var(--genre-post-bop-border)',
-    works: [
-      { composer: 'John Cage', title: 'Music of Changes', year: 1951 },
-      { composer: 'Witold Lutosławski', title: 'String Quartet', year: 1964 },
-    ],
   },
   {
     id: 'postwar-avant-garde-and-sonorism',
@@ -256,18 +191,10 @@ export const academicMovements: AcademicMovement[] = [
     endYear: 1979,
     era: 'postwar-avant-garde',
     characteristics:
-      'Tone color, register, and density shape the composition. Ligeti uses slowly changing masses of sound. Penderecki uses clusters and extended string techniques.',
+      'Tone color, register, and density shape the composition. Ligeti uses slowly changing masses of sound. Penderecki, Crumb, and Alexander explore clusters, amplification, and extended instrumental techniques.',
     accentColor: 'var(--genre-free)',
     accentSoftBg: 'var(--genre-free-bg)',
     accentBorder: 'var(--genre-free-border)',
-    works: [
-      {
-        composer: 'Krzysztof Penderecki',
-        title: 'Threnody to the Victims of Hiroshima',
-        year: 1960,
-      },
-      { composer: 'György Ligeti', title: 'Atmosphères', year: 1961 },
-    ],
   },
   {
     id: 'postwar-soviet-modernism',
@@ -277,16 +204,10 @@ export const academicMovements: AcademicMovement[] = [
     endYear: 1989,
     era: 'postwar-avant-garde',
     characteristics:
-      'Schnittke brings different styles and eras into collision. Ustvolskaya uses stark dynamic contrasts and unusual instrumentation. Gubaidulina explores spiritual symbolism and tone color.',
+      'Schnittke brings different styles and eras into collision. Ustvolskaya uses stark dynamic contrasts and unusual instrumentation. Gubaidulina explores spiritual symbolism and tone color. Denisov bridges serialism and lyrical timbre.',
     accentColor: 'var(--genre-hard-bop)',
     accentSoftBg: 'var(--genre-hard-bop-bg)',
     accentBorder: 'var(--genre-hard-bop-border)',
-    works: [
-      { composer: 'Edison Denisov', title: 'The Sun of the Incas', year: 1964 },
-      { composer: 'Galina Ustvolskaya', title: 'Dies irae', year: 1973 },
-      { composer: 'Alfred Schnittke', title: 'Concerto Grosso No. 1', year: 1977 },
-      { composer: 'Sofia Gubaidulina', title: 'Offertorium', year: 1980 },
-    ],
   },
   {
     id: 'minimalism-and-postminimalism',
@@ -296,18 +217,10 @@ export const academicMovements: AcademicMovement[] = [
     endYear: 2008,
     era: 'late-20th-contemporary',
     characteristics:
-      'Repetition, a steady pulse, and gradual changes to musical patterns. Reich builds rhythms from speech. Adams varies the density and feel of the pulse. Andriessen uses sharp, forceful attacks.',
+      'Repetition, a steady pulse, and gradual changes to musical patterns. Reich builds rhythms from speech. Adams varies the density and feel of the pulse. Andriessen and Eastman bring sharp, forceful drive and radical energy.',
     accentColor: 'var(--genre-fusion)',
     accentSoftBg: 'var(--genre-fusion-bg)',
     accentBorder: 'var(--genre-fusion-border)',
-    works: [
-      { composer: 'Terry Riley', title: 'In C', year: 1964 },
-      { composer: 'Louis Andriessen', title: 'Workers Union', year: 1975 },
-      { composer: 'John Adams', title: 'Shaker Loops', year: 1978 },
-      { composer: 'Philip Glass', title: 'Glassworks', year: 1982 },
-      { composer: 'Steve Reich', title: 'Different Trains', year: 1988 },
-      { composer: 'Max Richter', title: 'November', year: 2002 },
-    ],
   },
   {
     id: 'musical-collage-and-polystylism',
@@ -321,23 +234,18 @@ export const academicMovements: AcademicMovement[] = [
     accentColor: 'var(--genre-funk)',
     accentSoftBg: 'var(--genre-funk-bg)',
     accentBorder: 'var(--genre-funk-border)',
-    works: [
-      { composer: 'Luciano Berio', title: 'Sinfonia', year: 1968 },
-      { composer: 'Alfred Schnittke', title: 'Concerto Grosso No. 1', year: 1977 },
-    ],
   },
   {
     id: 'spectral-music',
     name: 'Spectral Music',
     period: 'From the 1970s onward',
     startYear: 1970,
-    endYear: 2005,
+    endYear: 2020,
     era: 'late-20th-contemporary',
     characteristics:
       'Harmony and orchestration draw on the acoustic properties of sound. An ensemble can reproduce the overtones of a single tone and gradually transform its color.',
     accentColor: 'var(--genre-spiritual)',
     accentSoftBg: 'var(--genre-spiritual-bg)',
     accentBorder: 'var(--genre-spiritual-border)',
-    works: [{ composer: 'Gérard Grisey', title: 'Partiels', year: 1975 }],
   },
 ];

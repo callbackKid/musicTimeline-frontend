@@ -1,14 +1,20 @@
 export {
-  filterAcademicMovements,
-  getAllComposers,
-  getRelatedMovementsByComposer,
+  filterAcademicComposers,
+  formatLifespan,
+  getComposerWorkSpan,
+  getMovementById,
+  getRelatedComposersByMovement,
+  getWorksForMovement,
+  getWorkSpotifyUrl,
+  getWorkYoutubeUrl,
 } from './lib/catalog';
+export { academicComposers } from './model/academicComposers';
 export { academicMovements } from './model/academicMovements';
 export {
-  ACADEMIC_DECADE_MARKS,
   ACADEMIC_ERA_LABELS,
-  ACADEMIC_MAX_YEAR,
-  ACADEMIC_MIN_YEAR,
+  ACADEMIC_TIMELINE_MARKS,
+  ACADEMIC_TRADITION_LABELS,
   ALL_ACADEMIC_ERAS,
+  ALL_ACADEMIC_TRADITIONS,
 } from './model/constants';
-export type { AcademicEra, AcademicMovement } from './model/types';
+export type { AcademicComposer, AcademicEra, AcademicTradition } from './model/types';

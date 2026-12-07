@@ -33,9 +33,9 @@
 }
 
 .searchGroup {
-  flex: 1 1 260px;
-  min-width: 220px;
-  max-width: 420px;
+  flex: 1 1 240px;
+  min-width: 200px;
+  max-width: 380px;
 }
 
 .searchIcon {
@@ -44,11 +44,11 @@
   color: var(--ink-muted);
 }
 
-.composerGroup {
-  min-width: 220px;
+.movementGroup {
+  min-width: 240px;
 }
 
-.composerSelect {
+.movementSelect {
   width: 100%;
 }
 
@@ -95,6 +95,12 @@
   margin-left: 5px;
 }
 
+.catalogSummary {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
 .clearBtn {
   padding: 0 4px;
   height: auto;
@@ -123,14 +129,14 @@
 }
 
 .timelineBoard {
-  min-width: 1060px;
+  min-width: 1320px;
   display: flex;
   flex-direction: column;
 }
 
 .rulerRow {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--border-strong);
   position: sticky;
@@ -148,6 +154,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -157,6 +164,8 @@
 
 .rulerCount {
   color: var(--ink-muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .rulerTrack {
@@ -173,20 +182,67 @@
   padding-left: 6px;
   border-left: 1px solid var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink-secondary);
 }
 
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionDivider {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border-strong);
+}
+
+.sectionBlock:first-of-type .sectionDivider {
+  border-top: none;
+}
+
+.sectionDividerLabel {
+  position: sticky;
+  left: 0;
+  z-index: 12;
+  background: var(--bg-paper);
+  border-right: 1px solid var(--border-strong);
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-obi);
+}
+
+.sectionDividerCount {
+  color: var(--ink-muted);
+}
+
+.sectionDividerTrack {
+  background: var(--bg-paper);
+}
+
 .timelineRow {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   border-bottom: 1px solid var(--border-hairline);
-  min-height: 78px;
+  min-height: 70px;
 }
 
 .timelineRowTall {
-  min-height: 102px;
+  min-height: 98px;
+}
+
+.timelineRowExtraTall {
+  min-height: 126px;
 }
 
 .timelineRow:last-child {
@@ -205,7 +261,7 @@
   background: var(--bg-surface);
   border-right: 1px solid var(--border-strong);
   border-radius: 0;
-  padding: 10px 12px 10px 0;
+  padding: 8px 12px 8px 0;
   display: flex;
   align-items: stretch;
   justify-content: flex-start;
@@ -230,6 +286,14 @@
   justify-content: center;
   gap: 2px;
   min-width: 0;
+  flex: 1;
+}
+
+.rowHeaderLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .rowTitle {
@@ -240,19 +304,38 @@
   color: var(--ink-primary);
 }
 
-.rowPeriod {
+.rowWorkBadge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+.rowMeta {
   font-size: 11px;
   line-height: 1.3;
   color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rowTrackCell {
   position: relative;
-  min-height: 78px;
+  min-height: 70px;
 }
 
 .timelineRowTall .rowTrackCell {
-  min-height: 102px;
+  min-height: 98px;
+}
+
+.timelineRowExtraTall .rowTrackCell {
+  min-height: 126px;
 }
 
 .gridLine {
@@ -264,31 +347,14 @@
   pointer-events: none;
 }
 
-.spanBar {
+.spanConnector {
   position: absolute;
   top: 50%;
-  height: 30px;
+  height: 16px;
   transform: translateY(-50%);
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
-  padding: 0;
-  overflow: hidden;
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease;
-}
-
-.spanBar:hover {
-  transform: translateY(-50%) scaleY(1.06);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.spanBarEdge {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 6px;
+  pointer-events: none;
 }
 
 .workPin {
@@ -305,7 +371,7 @@
   background: var(--bg-surface);
   color: var(--ink-primary);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: var(--shadow-card);
   white-space: nowrap;
   transition:
@@ -314,8 +380,8 @@
 }
 
 .workPin:hover {
-  transform: translate(-50%, -50%) scale(1.08);
-  z-index: 8;
+  transform: translate(-50%, -50%) scale(1.07);
+  z-index: 9;
 }
 
 .workPinDot {
@@ -323,6 +389,13 @@
   height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+.workPinYear {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-obi);
 }
 
 .workPinText {
@@ -334,14 +407,14 @@
   width: 100%;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 16px;
 }
 
-.movementCard {
+.composerCard {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-left: 4px solid var(--movement-accent, var(--accent-obi));
+  border-left: 4px solid var(--composer-accent, var(--accent-obi));
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   display: flex;
@@ -352,15 +425,15 @@
     box-shadow 140ms ease;
 }
 
-.movementCard:hover {
+.composerCard:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
 }
 
-.movementCard .cardTrigger {
+.composerCard .cardTrigger {
   width: 100%;
   height: auto;
-  padding: 16px 16px 12px;
+  padding: 16px 16px 10px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -369,11 +442,34 @@
   white-space: normal;
 }
 
-.cardPeriod {
+.movementHeader {
+  padding: 16px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTop {
+  width: 100%;
+}
+
+.cardLifespan {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent-obi);
   letter-spacing: 0.02em;
+}
+
+.traditionTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 1px 7px;
+  flex-shrink: 0;
 }
 
 .cardTitle {
@@ -385,14 +481,96 @@
   color: var(--ink-primary);
 }
 
-.cardCharacteristics {
+.cardSummary {
   margin: 0;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
-.cardWorks {
+.cardWorkList {
+  list-style: none;
+  margin: 0;
+  padding: 6px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardWorkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.cardWorkRow .cardWorkTrigger {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 7px;
+  text-align: left;
+  white-space: normal;
+}
+
+.cardWorkYear {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-obi);
+  flex-shrink: 0;
+}
+
+.cardWorkTitle {
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.streamLinks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.streamLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.streamLink:hover {
+  color: var(--accent-obi);
+  border-color: var(--accent-obi);
+  background: var(--bg-hover);
+}
+
+.streamIcon {
+  width: 15px;
+  height: 15px;
+}
+
+.movementWorks {
   padding: 0 16px 14px;
   display: flex;
   flex-wrap: wrap;
