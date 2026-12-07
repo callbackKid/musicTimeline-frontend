@@ -30,6 +30,20 @@ export default [
     ...jsxA11y.flatConfigs.recommended,
   },
   {
+    files: ['src/**/*.tsx'],
+    rules: {
+      // keep UI components focused on a single responsibility (CODE_STYLE.md)
+      'max-lines': ['error', { max: 330, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
+    files: ['src/pages/**/*Page.tsx'],
+    rules: {
+      // pages stay thin orchestrators: state in model/, pure logic in lib/, views in focused subcomponents
+      'max-lines': ['error', { max: 180, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
     files: ['src/**/*.{ts,tsx,js}'],
     languageOptions: {
       globals: {

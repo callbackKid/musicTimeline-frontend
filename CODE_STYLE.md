@@ -55,7 +55,10 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## React
 
-- Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file; split large UI files into focused subcomponents and extract page/feature state into `model/` hooks.
+- **Single Responsibility Principle (SRP)**: each component owns one focused job (for example, a button handles rendering and user interaction; a criteria bar handles filter controls; a board renders one view). Don't combine filter bars, multiple view modes, and page state in one file.
+- **Keep pages as thin orchestrators** (like `TimelinePage.tsx` and `AcademicMusicPage.tsx`): extract page/feature state into `model/` hooks, pure layout/domain logic into `lib/`, and distinct UI sections into their own component + `.module.css` files.
+- **Component size limits 🤖**: ESLint enforces `max-lines` (excluding blank lines and comments) at **180 lines** for `src/pages/**/*Page.tsx` and **330 lines** for all other `src/**/*.tsx` components; aim for ~200 lines or less when writing new components and avoid large inline `render*` helpers that belong in their own component file.
+- Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file.
 - SVG icons live in separate named-export files under `src/shared/ui/icons/` (`IconLightTheme.tsx`, `IconDarkTheme.tsx`, `IconSearch.tsx`, …), never inline in feature or page components.
 - Exception: React error boundaries (`src/app/ErrorBoundary.tsx`) use a class component as required by React.
 - Props are typed inline next to the destructuring (or via a local `Props` type); shared shapes are exported types.

@@ -7,7 +7,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code, stale comments, and unnecessary comments on obvious code.
 - [ ] Prefer explicit, self-documenting names for variables, components, functions, and types; add comments only for complex or non-evident logic that explains **why**.
 - [ ] Use explicit conditions on non-booleans (`artist !== null`, `artist === null`, `value !== undefined`, `text.length > 0`) instead of truthy/falsy checks (`if (artist)`, `if (!text)`).
-- [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`), keep pure logic in `lib/` or `model/`, and split oversized components into focused subcomponents and hooks.
+- [ ] Follow the Single Responsibility Principle (SRP) and FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`): keep pages as thin orchestrators (`≤ 180` non-blank lines), pure logic in `lib/` or `model/`, and split multi-view or oversized UI files into focused subcomponents and hooks.
 - [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/entities/*`.
 - [ ] Wrap fallible operations (`JSON.parse`, storage APIs, `fetch`) in `try/catch`; clean up timers, listeners, and subscriptions on unmount.
 - [ ] Check security: avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets.
