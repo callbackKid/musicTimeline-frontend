@@ -7,6 +7,7 @@ import styles from './ErrorBoundary.module.css';
 
 type ErrorBoundaryProps = {
   children: ReactNode;
+  sectionName?: string;
 };
 
 type ErrorBoundaryState = {
@@ -30,14 +31,24 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
   render(): ReactNode {
     if (this.state.hasError) {
+      const { sectionName } = this.props;
       return (
-        <Layout.Content className={styles.fallback} role="alert">
+        <Layout.Content
+          className={sectionName === undefined ? styles.fallback : styles.sectionFallback}
+          role="alert"
+        >
           <Flex vertical align="center" className={styles.card}>
             <Text variant="kicker" paragraph className={styles.kicker}>
               ARCHIVE ERROR
             </Text>
-            <Text variant="title" level={1} className={styles.title}>
-              Something went wrong rendering the timeline
+            <Text
+              variant="title"
+              level={sectionName === undefined ? 1 : 2}
+              className={styles.title}
+            >
+              {sectionName === undefined
+                ? 'Something went wrong rendering the timeline'
+                : `${sectionName} is unavailable`}
             </Text>
             <Text variant="secondary" paragraph className={styles.copy}>
               An unexpected error interrupted this view. Reload the page to restore the archive.

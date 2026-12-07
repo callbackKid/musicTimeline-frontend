@@ -7,6 +7,8 @@ type AppButtonVariant = 'primary' | 'default' | 'ghost' | 'link' | 'pill' | 'tab
 
 type AppButtonProps = {
   ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
+  id?: string;
+  tabIndex?: number;
   variant?: AppButtonVariant;
   size?: 'small' | 'middle' | 'large';
   shape?: 'default' | 'circle' | 'round';
@@ -15,6 +17,7 @@ type AppButtonProps = {
   className?: string;
   style?: CSSProperties;
   role?: string;
+  'aria-controls'?: string;
   'aria-label'?: string;
   'aria-pressed'?: boolean;
   'aria-selected'?: boolean;
@@ -35,6 +38,8 @@ const ANTD_TYPE_BY_VARIANT: Record<AppButtonVariant, 'primary' | 'default' | 'li
 
 const AppButton = ({
   ref,
+  id,
+  tabIndex,
   variant = 'default',
   size,
   shape,
@@ -43,6 +48,7 @@ const AppButton = ({
   className,
   style,
   role,
+  'aria-controls': ariaControls,
   'aria-label': ariaLabel,
   'aria-pressed': ariaPressed,
   'aria-selected': ariaSelected,
@@ -59,6 +65,8 @@ const AppButton = ({
   return (
     <Button
       ref={ref}
+      id={id}
+      tabIndex={tabIndex}
       type={ANTD_TYPE_BY_VARIANT[variant]}
       ghost={variant === 'ghost'}
       size={size}
@@ -68,6 +76,7 @@ const AppButton = ({
       className={combinedClassName}
       style={style}
       role={role}
+      aria-controls={ariaControls}
       aria-label={ariaLabel}
       aria-pressed={ariaPressed}
       aria-selected={ariaSelected}
