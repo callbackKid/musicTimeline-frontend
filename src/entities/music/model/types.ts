@@ -30,6 +30,8 @@ export type Album = {
   year: number;
   genres: Genre[];
   label: string;
+  youtubeUrl?: string;
+  spotifyUrl?: string;
 };
 export type Artist = {
   id: string;

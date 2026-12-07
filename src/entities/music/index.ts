@@ -1,5 +1,7 @@
 export {
   buildAlbumEntries,
+  getAlbumSpotifyUrl,
+  getAlbumYoutubeUrl,
   getAllLabels,
   getAllMovements,
   getArtistMap,

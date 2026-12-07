@@ -5,6 +5,8 @@ import {
   type Artist,
   type Genre,
   GENRE_META,
+  getAlbumSpotifyUrl,
+  getAlbumYoutubeUrl,
   getRelatedArtistSet,
   type Instrument,
   INSTRUMENT_LABELS,
@@ -12,6 +14,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import { AppButton, Text } from '@/shared/ui';
+import { IconSpotify, IconYoutube } from '@/shared/ui/icons';
 
 import styles from './DetailDrawer.module.css';
 
@@ -135,6 +138,33 @@ const DetailDrawer = ({
                       {GENRE_META[genre].label}
                     </AppButton>
                   ))}
+                </Flex>
+                <Flex wrap="wrap" gap={8} className={styles.obiListenRow}>
+                  <a
+                    href={getAlbumYoutubeUrl(artist.artistName, selectedEntry.album)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.obiListenLink}
+                    data-tooltip={
+                      selectedEntry.album.youtubeUrl !== undefined &&
+                      selectedEntry.album.youtubeUrl.length > 0
+                        ? 'Listen to curated recording on YouTube'
+                        : 'Search album on YouTube'
+                    }
+                  >
+                    <IconYoutube className={styles.obiListenIcon} />
+                    <span>YouTube</span>
+                  </a>
+                  <a
+                    href={getAlbumSpotifyUrl(artist.artistName, selectedEntry.album)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.obiListenLink}
+                    data-tooltip="Search album on Spotify"
+                  >
+                    <IconSpotify className={styles.obiListenIcon} />
+                    <span>Spotify</span>
+                  </a>
                 </Flex>
               </Flex>
             </Flex>
