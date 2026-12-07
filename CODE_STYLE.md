@@ -57,8 +57,10 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 - **Single Responsibility Principle (SRP)**: each component owns one focused job (for example, a button handles rendering and user interaction; a criteria bar handles filter controls; a board renders one view). Don't combine filter bars, multiple view modes, and page state in one file.
 - **Keep pages as thin orchestrators** (like `TimelinePage.tsx` and `AcademicMusicPage.tsx`): extract page/feature state into `model/` hooks, pure layout/domain logic into `lib/`, and distinct UI sections into their own component + `.module.css` files.
+- **Load secondary pages and heavy widgets on demand** with `lazy()` to reduce the startup bundle. Render a loading state through `Suspense` and use an error boundary to show an unavailable state if the chunk fails to load.
 - **Component size limits 🤖**: ESLint enforces `max-lines` (excluding blank lines and comments) at **180 lines** for `src/pages/**/*Page.tsx` and **330 lines** for all other `src/**/*.tsx` components; aim for ~200 lines or less when writing new components and avoid large inline `render*` helpers that belong in their own component file.
 - Function components, default-exported, one main component per file; a slice's `index.ts` re-exports it by name (`export { default as AlbumCard } from './ui/AlbumCard'`). Small helper components used only by it may live in the same file.
+- Use stable keys from the data (such as `entry.key` or `lane.id`) for lists that can be reordered, filtered, or edited.
 - SVG icons live in separate named-export files under `src/shared/ui/icons/` (`IconLightTheme.tsx`, `IconDarkTheme.tsx`, `IconSearch.tsx`, …), never inline in feature or page components.
 - Exception: React error boundaries (`src/app/ErrorBoundary.tsx`) use a class component as required by React.
 - Props are typed inline next to the destructuring (or via a local `Props` type); shared shapes are exported types.
@@ -70,6 +72,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Don't store what can be computed from props or other state.
 - A promise that is deliberately not awaited is marked: `void loadData()` (`@typescript-eslint/no-floating-promises`, `no-misused-promises`, `await-thenable`) 🤖.
 - External links: `target="_blank" rel="noopener noreferrer"` 🤖.
+- Validate user-supplied external URLs before rendering or opening them. Allow only HTTP and HTTPS, and check the hostname when the link is intended for a specific service, as in `src/shared/lib/customLinks.ts`.
 - No `dangerouslySetInnerHTML` and no components declared inside render (`react/no-danger`, `react/no-unstable-nested-components`) 🤖.
 
 ## State and storage
@@ -77,6 +80,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts` 🤖. Validate values read back before using them.
 - URL query parameters (`src/features/timeline-filters/lib/urlState.ts`) are untrusted external input: parse and validate every parameter against allowed values and bounds before applying it to state.
 - Shared browser stores (such as `src/shared/lib/theme.ts`) expose a hook built on `useSyncExternalStore` and plain getters for code outside React.
+- Keep `useSyncExternalStore` snapshots immutable. Reuse the same snapshot while the store is unchanged and replace it when the data changes.
 - Logic without UI lives in plain functions in `lib/` and `model/` segments so it can be tested without a browser.
 
 ## Comments
@@ -96,7 +100,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Hardcoded hex, named, `rgb()`/`rgba()`, and `hsl()`/`hsla()` colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. Import Ant Design components by name (`import { Button, Drawer } from 'antd'`) for tree-shaking.
 - Dark theme tokens live once under `:root[data-theme='dark']` in `src/app/styles.css`, applied before first paint by `public/theme-init.js` and managed by `src/shared/lib/theme.ts`.
 - Check every UI change in light and dark themes and at phone width (390 px).
-- Class names are lowercase with hyphens, named after what the element is (`album-card`, `year-scrubber`), not how it looks.
+- Use camelCase class names in CSS Modules (`.yearScrubber`, accessed as `styles.yearScrubber`) and lowercase names with hyphens for global classes (`.year-scrubber`). Name classes for the element's role.
 - Motion respects `prefers-reduced-motion`.
 - Delete unused CSS classes when the code using them is removed.
 

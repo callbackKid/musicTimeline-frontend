@@ -11,7 +11,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/entities/*`.
 - [ ] Wrap fallible operations (`JSON.parse`, storage APIs, `fetch`) in `try/catch`; clean up timers, listeners, and subscriptions on unmount.
 - [ ] Check security: avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets.
-- [ ] Keep exact versions in `package.json` (no `^` or `~`) and justify any new dependency over built-in platform APIs.
+- [ ] Keep exact versions in `package.json` (no `^` or `~`) and justify any new dependency over built-in platform APIs. Include `yarn.lock` when dependency resolution changes.
 
 ## Data integrity & storage
 
@@ -24,6 +24,8 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Check desktop (`1280 px`) and phone (`390 px`) widths in both **light** and **dark** themes (no clipped controls, good contrast on genre pills and tooltips).
 - [ ] Keep styles in component `.module.css` files using CSS variables from `src/app/styles.css`, never hardcoded colours (hex, named, `rgb`/`rgba`, `hsl`/`hsla`); keep Ant Design theme overrides centralized in `src/app/antdTheme.ts`; respect `prefers-reduced-motion`.
 - [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on interactive hints/icon buttons, `role="group"` / `aria-pressed` or `role="tablist"` / `aria-selected` on toggles, and keyboard navigation (`Tab`, `Enter`, `Escape` to close popovers/drawer/tooltips).
+- [ ] Check that keyboard focus stays visible and that modal drawers and dialogs keep focus inside while open, close on Escape, and restore focus to the trigger on close.
+- [ ] Check that heading levels follow the page structure. Use CSS to adjust heading size.
 
 ## Final verification
 
