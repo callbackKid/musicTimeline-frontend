@@ -12,10 +12,10 @@
 .criteriaInner {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 14px 28px 16px;
+  padding: 20px 36px 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .controlGroup {
@@ -112,7 +112,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 20px 28px 44px;
+  padding: 28px 36px 56px;
 }
 
 .timelineShell {
@@ -138,7 +138,7 @@
 }
 
 .timelineBoard {
-  min-width: 1320px;
+  min-width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -193,7 +193,12 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--ink-secondary);
+}
+
+.decadeMark:first-child {
+  border-left: none;
 }
 
 .sectionBlock {
@@ -246,14 +251,6 @@
   min-height: 70px;
 }
 
-.timelineRowTall {
-  min-height: 98px;
-}
-
-.timelineRowExtraTall {
-  min-height: 126px;
-}
-
 .timelineRow:last-child {
   border-bottom: none;
 }
@@ -284,8 +281,8 @@
 }
 
 .rowAccentBar {
-  width: 4px;
-  border-radius: 0 3px 3px 0;
+  width: 2px;
+  border-radius: 0;
   flex-shrink: 0;
 }
 
@@ -308,13 +305,13 @@
 
 .rowWorkBadge {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--ink-muted);
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
-  border-radius: 999px;
-  padding: 0 6px;
+  border-radius: 0;
+  padding: 0 5px;
   flex-shrink: 0;
 }
 
@@ -332,30 +329,12 @@
   min-height: 70px;
 }
 
-.timelineRowTall .rowTrackCell {
-  min-height: 98px;
-}
-
-.timelineRowExtraTall .rowTrackCell {
-  min-height: 126px;
-}
-
 .gridLine {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 1px;
   background: var(--border-cell);
-  pointer-events: none;
-}
-
-.spanConnector {
-  position: absolute;
-  top: 50%;
-  height: 16px;
-  transform: translateY(-50%);
-  border: 1px solid var(--border-hairline);
-  border-radius: 999px;
   pointer-events: none;
 }
 
@@ -367,30 +346,39 @@
   height: auto;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px 2px 5px;
-  border-radius: 999px;
-  border: 1.5px solid var(--border-strong);
+  gap: 5px;
+  padding: 2px 7px 2px 6px;
+  border-radius: 0;
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--ink-primary);
   font-size: 11px;
   font-weight: 500;
-  box-shadow: var(--shadow-card);
   white-space: nowrap;
   transition:
-    transform 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease,
     z-index 0s;
 }
 
 .rowTrackCell .workPin:hover {
-  transform: translate(-50%, -50%) scale(1.07);
+  background: var(--bg-same-artist);
+  border-color: var(--ink-primary);
   z-index: 9;
 }
 
+.rowTrackCell .workPinAlignLeft {
+  transform: translate(0, -50%);
+}
+
+.rowTrackCell .workPinAlignRight {
+  transform: translate(-100%, -50%);
+}
+
 .workPinDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
   flex-shrink: 0;
 }
 
@@ -411,26 +399,25 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 16px;
+  gap: 24px;
 }
 
 .composerCard {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-left: 4px solid var(--composer-accent, var(--accent-obi));
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  border-left: 2px solid var(--composer-accent, var(--accent-obi));
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition:
-    transform 140ms ease,
-    box-shadow 140ms ease;
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .composerCard:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+  background: var(--bg-same-artist);
 }
 
 .composerCard .cardTrigger {
@@ -465,13 +452,15 @@
 
 .traditionTag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-muted);
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
-  border-radius: 999px;
-  padding: 1px 7px;
+  border-radius: 0;
+  padding: 2px 6px;
   flex-shrink: 0;
 }
 

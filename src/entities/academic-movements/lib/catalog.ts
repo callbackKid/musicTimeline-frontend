@@ -30,16 +30,6 @@ export const getMovementById = (movementId: string): AcademicMovement =>
 export const formatLifespan = (born: number, died?: number): string =>
   died !== undefined ? `${born}–${died}` : `b. ${born}`;
 
-export const getComposerWorkSpan = (
-  composer: AcademicComposer
-): { startYear: number; endYear: number } => {
-  const years = composer.works.map((work) => work.year);
-  return {
-    startYear: Math.min(...years),
-    endYear: Math.max(...years),
-  };
-};
-
 export const filterAcademicComposers = (
   composers: AcademicComposer[],
   options: {

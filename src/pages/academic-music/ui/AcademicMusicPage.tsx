@@ -14,7 +14,6 @@ import {
   ALL_ACADEMIC_TRADITIONS,
   filterAcademicComposers,
   formatLifespan,
-  getComposerWorkSpan,
   getMovementById,
   getWorksForMovement,
 } from '@/entities/academic-movements';
@@ -29,17 +28,17 @@ import styles from './AcademicMusicPage.module.css';
 type AcademicViewMode = 'timeline' | 'composers' | 'movements';
 type TraditionFilter = AcademicTradition | 'all';
 
-const MODERN_START_YEAR = 1890;
-const MODERN_END_YEAR = 2020;
-const PRE_MODERN_START_YEAR = 1800;
-const PRE_MODERN_LEFT_PCT = 2;
-const MODERN_LEFT_PCT = 10;
-const MODERN_WIDTH_PCT = 88;
+const TIMELINE_START_YEAR = 1890;
+const TIMELINE_END_YEAR = 2026;
+const LEFT_EDGE_ALIGN_PCT = 8;
+const RIGHT_EDGE_ALIGN_PCT = 92;
 
-const PIN_COLLISION_YEARS = 11;
-const TWO_LANE_TOPS = [28, 72] as const;
-const THREE_LANE_TOPS = [20, 50, 80] as const;
-const FOUR_LANE_TOPS = [16, 39, 62, 85] as const;
+const PIN_BASE_WIDTH_PX = 62;
+const PIN_CHAR_WIDTH_PX = 6.6;
+const PIN_HORIZONTAL_GAP_PX = 10;
+const PIN_LANE_HEIGHT_PX = 30;
+const ROW_MIN_HEIGHT_PX = 70;
+const ROW_VERTICAL_PADDING_PX = 28;
 const STICKY_LABEL_WIDTH = 280;
 const BASE_TRACK_WIDTH = 1040;
 const HALF_DECADE_ZOOM_THRESHOLD = 1.75;
@@ -55,18 +54,20 @@ const CARD_BODY_STYLE: CSSProperties = {
   height: '100%',
 };
 
-// Compresses 1800–1890 into the left 8% so 20th/21st-century works have full spacing.
+// Maps 1890–2026 linearly across the full track width with room for the final decade label.
 const getAcademicYearPercent = (year: number): number => {
-  if (year <= PRE_MODERN_START_YEAR) {
-    return PRE_MODERN_LEFT_PCT;
+  const clamped = Math.min(Math.max(year, TIMELINE_START_YEAR), TIMELINE_END_YEAR);
+  return ((clamped - TIMELINE_START_YEAR) / (TIMELINE_END_YEAR - TIMELINE_START_YEAR)) * 100;
+};
+
+const getPinAnchor = (leftPct: number): 'left' | 'center' | 'right' => {
+  if (leftPct < LEFT_EDGE_ALIGN_PCT) {
+    return 'left';
   }
-  if (year < MODERN_START_YEAR) {
-    const ratio = (year - PRE_MODERN_START_YEAR) / (MODERN_START_YEAR - PRE_MODERN_START_YEAR);
-    return PRE_MODERN_LEFT_PCT + ratio * (MODERN_LEFT_PCT - PRE_MODERN_LEFT_PCT);
+  if (leftPct > RIGHT_EDGE_ALIGN_PCT) {
+    return 'right';
   }
-  const clamped = Math.min(year, MODERN_END_YEAR);
-  const ratio = (clamped - MODERN_START_YEAR) / (MODERN_END_YEAR - MODERN_START_YEAR);
-  return MODERN_LEFT_PCT + ratio * MODERN_WIDTH_PCT;
+  return 'center';
 };
 
 const shortenWorkLabel = (title: string): string => {
@@ -84,48 +85,59 @@ const shortenWorkLabel = (title: string): string => {
   return `${compact.slice(0, 19).trimEnd()}…`;
 };
 
-// Assigns vertical lane percentages so works composed in adjacent years never overlap.
+// Packs work pins into horizontal lanes using estimated pixel bounds so pins never overlap or clip.
 const computeWorkPinLayout = (
-  years: number[],
-  zoom: number
-): { tops: number[]; rowSize: 'normal' | 'tall' | 'extraTall' } => {
-  const effectiveCollisionYears = PIN_COLLISION_YEARS / zoom;
-  const laneLastYear: number[] = [];
-  const assignedLanes: number[] = [];
+  works: { year: number; label: string }[],
+  trackWidthPx: number
+): { topPositionsPx: number[]; rowHeightPx: number } => {
+  const placed = works
+    .map((work, index) => {
+      const leftPct = getAcademicYearPercent(work.year);
+      const anchorX = (leftPct / 100) * trackWidthPx;
+      const estimatedWidth = PIN_BASE_WIDTH_PX + work.label.length * PIN_CHAR_WIDTH_PX;
+      const anchor = getPinAnchor(leftPct);
+      let left = anchorX - estimatedWidth / 2;
+      if (anchor === 'left') {
+        left = anchorX;
+      } else if (anchor === 'right') {
+        left = anchorX - estimatedWidth;
+      }
+      return {
+        index,
+        left,
+        right: left + estimatedWidth,
+      };
+    })
+    .sort((a, b) => a.left - b.left);
 
-  for (const year of years) {
-    let chosenLane = laneLastYear.findIndex(
-      (lastYear) => year - lastYear >= effectiveCollisionYears
+  const laneRightEdges: number[] = [];
+  const laneByIndex = new Array<number>(works.length).fill(0);
+
+  for (const item of placed) {
+    let chosenLane = laneRightEdges.findIndex(
+      (rightEdge) => item.left >= rightEdge + PIN_HORIZONTAL_GAP_PX
     );
     if (chosenLane === -1) {
-      chosenLane = laneLastYear.length;
-      laneLastYear.push(year);
+      chosenLane = laneRightEdges.length;
+      laneRightEdges.push(item.right);
     } else {
-      laneLastYear[chosenLane] = year;
+      laneRightEdges[chosenLane] = item.right;
     }
-    assignedLanes.push(chosenLane);
+    laneByIndex[item.index] = chosenLane;
   }
 
-  const laneCount = laneLastYear.length;
-  if (laneCount <= 1) {
-    return { tops: assignedLanes.map(() => 50), rowSize: 'normal' };
-  }
-  if (laneCount === 2) {
-    return {
-      tops: assignedLanes.map((lane) => TWO_LANE_TOPS[lane % TWO_LANE_TOPS.length] ?? 50),
-      rowSize: 'normal',
-    };
-  }
-  if (laneCount === 3) {
-    return {
-      tops: assignedLanes.map((lane) => THREE_LANE_TOPS[lane % THREE_LANE_TOPS.length] ?? 50),
-      rowSize: 'tall',
-    };
-  }
-  return {
-    tops: assignedLanes.map((lane) => FOUR_LANE_TOPS[lane % FOUR_LANE_TOPS.length] ?? 50),
-    rowSize: 'extraTall',
-  };
+  const laneCount = Math.max(1, laneRightEdges.length);
+  const rowHeightPx = Math.max(
+    ROW_MIN_HEIGHT_PX,
+    ROW_VERTICAL_PADDING_PX + laneCount * PIN_LANE_HEIGHT_PX
+  );
+  const totalLanesHeight = laneCount * PIN_LANE_HEIGHT_PX;
+  const firstLaneCenter = (rowHeightPx - totalLanesHeight) / 2 + PIN_LANE_HEIGHT_PX / 2;
+  const topPositionsPx = laneByIndex.map((lane) =>
+    Math.round(firstLaneCenter + lane * PIN_LANE_HEIGHT_PX)
+  );
+
+  return { topPositionsPx, rowHeightPx };
 };
 
 const TOTAL_WORKS_COUNT = academicComposers.reduce(
@@ -157,7 +169,8 @@ const AcademicMusicPage = () => {
         : [...ACADEMIC_TIMELINE_MARKS],
     [zoom]
   );
-  const zoomedBoardWidth = STICKY_LABEL_WIDTH + Math.round(BASE_TRACK_WIDTH * zoom);
+  const trackWidthPx = Math.round(BASE_TRACK_WIDTH * zoom);
+  const zoomedBoardWidth = STICKY_LABEL_WIDTH + trackWidthPx;
 
   const eraCounts = useMemo(() => {
     const counts = new Map<AcademicEra, number>();
@@ -247,24 +260,17 @@ const AcademicMusicPage = () => {
 
   const renderComposerRow = (composer: AcademicComposer) => {
     const primaryMovement = getMovementById(composer.primaryMovementId);
-    const span = getComposerWorkSpan(composer);
-    const leftPct = getAcademicYearPercent(span.startYear);
-    const rightPct = getAcademicYearPercent(span.endYear);
-    const widthPct = Math.max(1.5, rightPct - leftPct);
-    const { tops, rowSize } = computeWorkPinLayout(
-      composer.works.map((work) => work.year),
-      zoom
+    const shortLabels = composer.works.map((work) => shortenWorkLabel(work.title));
+    const { topPositionsPx, rowHeightPx } = computeWorkPinLayout(
+      composer.works.map((work, index) => ({
+        year: work.year,
+        label: shortLabels[index] ?? work.title,
+      })),
+      trackWidthPx
     );
 
-    let rowClass = styles.timelineRow;
-    if (rowSize === 'tall') {
-      rowClass = `${styles.timelineRow} ${styles.timelineRowTall}`;
-    } else if (rowSize === 'extraTall') {
-      rowClass = `${styles.timelineRow} ${styles.timelineRowExtraTall}`;
-    }
-
     return (
-      <div key={composer.id} className={rowClass}>
+      <div key={composer.id} className={styles.timelineRow}>
         <AppButton
           variant="unstyled"
           className={styles.rowLabelCell}
@@ -291,7 +297,7 @@ const AcademicMusicPage = () => {
           </Flex>
         </AppButton>
 
-        <div className={styles.rowTrackCell}>
+        <div className={styles.rowTrackCell} style={{ minHeight: `${rowHeightPx}px` }}>
           {timelineMarks.map((mark) => (
             <span
               key={mark}
@@ -301,31 +307,27 @@ const AcademicMusicPage = () => {
             />
           ))}
 
-          {composer.works.length > 1 && (
-            <span
-              className={styles.spanConnector}
-              style={{
-                left: `${leftPct}%`,
-                width: `${widthPct}%`,
-                backgroundColor: primaryMovement.accentSoftBg,
-                borderColor: primaryMovement.accentBorder,
-              }}
-              aria-hidden="true"
-            />
-          )}
-
           {composer.works.map((work, workIndex) => {
             const workMovement = getMovementById(work.movementId);
             const workLeftPct = getAcademicYearPercent(work.year);
-            const pinTopPct = tops[workIndex] ?? 50;
+            const pinAnchor = getPinAnchor(workLeftPct);
+            const pinTopPx = topPositionsPx[workIndex] ?? Math.round(rowHeightPx / 2);
+            const shortLabel = shortLabels[workIndex] ?? shortenWorkLabel(work.title);
+            const pinClasses = [
+              styles.workPin,
+              pinAnchor === 'left' ? styles.workPinAlignLeft : '',
+              pinAnchor === 'right' ? styles.workPinAlignRight : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
             return (
               <AppButton
                 key={work.id}
                 variant="unstyled"
-                className={styles.workPin}
+                className={pinClasses}
                 style={{
                   left: `${workLeftPct}%`,
-                  top: `${pinTopPct}%`,
+                  top: `${pinTopPx}px`,
                   borderColor: workMovement.accentColor,
                 }}
                 onClick={() => handleOpenComposer(composer, work.id)}
@@ -341,7 +343,7 @@ const AcademicMusicPage = () => {
                   {work.year}
                 </Text>
                 <Text variant="inherit" className={styles.workPinText}>
-                  {shortenWorkLabel(work.title)}
+                  {shortLabel}
                 </Text>
               </AppButton>
             );
@@ -523,7 +525,7 @@ const AcademicMusicPage = () => {
           <Flex
             vertical
             className={styles.timelineBoard}
-            style={{ width: `${zoomedBoardWidth}px` }}
+            style={{ width: `max(100%, ${zoomedBoardWidth}px)` }}
           >
             <div className={styles.rulerRow}>
               <Flex align="center" justify="space-between" gap={8} className={styles.rulerCorner}>

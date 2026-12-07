@@ -1,7 +1,6 @@
 export {
   filterAcademicComposers,
   formatLifespan,
-  getComposerWorkSpan,
   getMovementById,
   getRelatedComposersByMovement,
   getWorksForMovement,
