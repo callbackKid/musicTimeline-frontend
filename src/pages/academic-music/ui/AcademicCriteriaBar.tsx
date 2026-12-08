@@ -12,7 +12,7 @@ import {
 import { AppButton, Text } from '@/shared/ui';
 import { IconSearch } from '@/shared/ui/icons';
 
-import type { AcademicViewMode, TraditionFilter } from '../model/types';
+import type { AcademicTimelineGrouping, AcademicViewMode, TraditionFilter } from '../model/types';
 import { TOTAL_ACADEMIC_WORKS_COUNT } from '../model/useAcademicMusicState';
 
 import styles from './AcademicCriteriaBar.module.css';
@@ -20,6 +20,8 @@ import styles from './AcademicCriteriaBar.module.css';
 type AcademicCriteriaBarProps = {
   viewMode: AcademicViewMode;
   onViewModeChange: (mode: AcademicViewMode) => void;
+  timelineGrouping: AcademicTimelineGrouping;
+  onTimelineGroupingChange: (grouping: AcademicTimelineGrouping) => void;
   selectedTradition: TraditionFilter;
   onTraditionChange: (tradition: TraditionFilter) => void;
   selectedMovementId: string | null;
@@ -38,6 +40,8 @@ type AcademicCriteriaBarProps = {
 const AcademicCriteriaBar = ({
   viewMode,
   onViewModeChange,
+  timelineGrouping,
+  onTimelineGroupingChange,
   selectedTradition,
   onTraditionChange,
   selectedMovementId,
@@ -68,6 +72,23 @@ const AcademicCriteriaBar = ({
               ]}
             />
           </Flex>
+
+          {viewMode === 'timeline' && (
+            <Flex vertical gap={5}>
+              <label htmlFor="academic-timeline-grouping" className={styles.controlLabel}>
+                Group by
+              </label>
+              <Select<AcademicTimelineGrouping>
+                id="academic-timeline-grouping"
+                value={timelineGrouping}
+                onChange={onTimelineGroupingChange}
+                options={[
+                  { label: 'Tradition', value: 'tradition' },
+                  { label: 'Movement', value: 'movement' },
+                ]}
+              />
+            </Flex>
+          )}
 
           <Flex vertical gap={5}>
             <Text variant="label">Tradition</Text>

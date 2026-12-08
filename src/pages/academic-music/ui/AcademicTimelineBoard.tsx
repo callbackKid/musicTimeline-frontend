@@ -4,6 +4,7 @@ import { useMemo, useRef } from 'react';
 import {
   ACADEMIC_TIMELINE_MARKS,
   type AcademicComposer,
+  type AcademicMovement,
   formatLifespan,
   getMovementById,
 } from '@/entities/academic-movements';
@@ -57,11 +58,15 @@ const AcademicTimelineBoard = ({
   const trackWidthPx = Math.round(BASE_TRACK_WIDTH * zoom);
   const zoomedBoardWidth = STICKY_LABEL_WIDTH + trackWidthPx;
 
-  const renderComposerRow = (composer: AcademicComposer) => {
-    const primaryMovement = getMovementById(composer.primaryMovementId);
-    const shortLabels = composer.works.map((work) => shortenWorkLabel(work.title));
+  const renderComposerRow = (composer: AcademicComposer, movement?: AcademicMovement) => {
+    const rowMovement = movement ?? getMovementById(composer.primaryMovementId);
+    const works =
+      movement === undefined
+        ? composer.works
+        : composer.works.filter((work) => work.movementId === movement.id);
+    const shortLabels = works.map((work) => shortenWorkLabel(work.title));
     const { topPositionsPx, rowHeightPx } = computeWorkPinLayout(
-      composer.works.map((work, index) => ({
+      works.map((work, index) => ({
         year: work.year,
         label: shortLabels[index] ?? work.title,
       })),
@@ -78,7 +83,7 @@ const AcademicTimelineBoard = ({
         >
           <span
             className={styles.rowAccentBar}
-            style={{ backgroundColor: primaryMovement.accentColor }}
+            style={{ backgroundColor: rowMovement.accentColor }}
             aria-hidden="true"
           />
           <Flex vertical justify="center" gap={2} className={styles.rowLabelBody}>
@@ -87,11 +92,11 @@ const AcademicTimelineBoard = ({
                 {composer.name}
               </Text>
               <Text variant="mono" className={styles.rowWorkBadge}>
-                {composer.works.length}
+                {works.length}
               </Text>
             </Flex>
             <Text variant="muted" className={styles.rowMeta}>
-              {formatLifespan(composer.born, composer.died)} · {primaryMovement.name}
+              {formatLifespan(composer.born, composer.died)} · {rowMovement.name}
             </Text>
           </Flex>
         </AppButton>
@@ -106,7 +111,7 @@ const AcademicTimelineBoard = ({
             />
           ))}
 
-          {composer.works.map((work, workIndex) => {
+          {works.map((work, workIndex) => {
             const workMovement = getMovementById(work.movementId);
             const workLeftPct = getAcademicYearPercent(work.year);
             const pinAnchor = getPinAnchor(workLeftPct);
@@ -204,7 +209,13 @@ const AcademicTimelineBoard = ({
           </div>
 
           {sections.map((section) => (
-            <Flex vertical key={section.id} className={styles.sectionBlock}>
+            <Flex
+              vertical
+              key={section.id}
+              className={styles.sectionBlock}
+              role="group"
+              aria-label={section.label}
+            >
               <div className={styles.sectionDivider}>
                 <Flex align="center" justify="space-between" className={styles.sectionDividerLabel}>
                   <Text variant="inherit">{section.label}</Text>
@@ -214,7 +225,7 @@ const AcademicTimelineBoard = ({
                 </Flex>
                 <div className={styles.sectionDividerTrack} aria-hidden="true" />
               </div>
-              {section.composers.map(renderComposerRow)}
+              {section.composers.map((composer) => renderComposerRow(composer, section.movement))}
             </Flex>
           ))}
         </Flex>

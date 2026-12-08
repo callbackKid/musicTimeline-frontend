@@ -16,6 +16,8 @@ const AcademicMusicPage = () => {
   const {
     viewMode,
     setViewMode,
+    timelineGrouping,
+    setTimelineGrouping,
     search,
     setSearch,
     selectedTradition,
@@ -92,6 +94,8 @@ const AcademicMusicPage = () => {
       <AcademicCriteriaBar
         viewMode={viewMode}
         onViewModeChange={setViewMode}
+        timelineGrouping={timelineGrouping}
+        onTimelineGroupingChange={setTimelineGrouping}
         selectedTradition={selectedTradition}
         onTraditionChange={setSelectedTradition}
         selectedMovementId={selectedMovementId}

@@ -9,7 +9,12 @@ import {
   filterAcademicComposers,
 } from '@/entities/academic-movements';
 
-import type { AcademicViewMode, GroupedComposerSection, TraditionFilter } from './types';
+import type {
+  AcademicTimelineGrouping,
+  AcademicViewMode,
+  GroupedComposerSection,
+  TraditionFilter,
+} from './types';
 
 export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
   (sum, composer) => sum + composer.works.length,
@@ -18,6 +23,7 @@ export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
 
 export const useAcademicMusicState = () => {
   const [viewMode, setViewMode] = useState<AcademicViewMode>('timeline');
+  const [timelineGrouping, setTimelineGrouping] = useState<AcademicTimelineGrouping>('tradition');
   const [search, setSearch] = useState('');
   const [selectedTradition, setSelectedTradition] = useState<TraditionFilter>('all');
   const [selectedEras, setSelectedEras] = useState<AcademicEra[]>([]);
@@ -46,12 +52,38 @@ export const useAcademicMusicState = () => {
     [search, selectedTradition, selectedEras, selectedMovementId]
   );
 
-  const filteredWorksCount = useMemo(
-    () => filteredComposers.reduce((sum, composer) => sum + composer.works.length, 0),
-    [filteredComposers]
-  );
+  const groupedMovementId =
+    viewMode === 'timeline' && timelineGrouping === 'movement' ? selectedMovementId : null;
+
+  const filteredWorksCount = useMemo(() => {
+    const works = filteredComposers.flatMap((composer) => composer.works);
+    return groupedMovementId === null
+      ? works.length
+      : works.filter((work) => work.movementId === groupedMovementId).length;
+  }, [filteredComposers, groupedMovementId]);
+
+  const filteredMovements = useMemo(() => {
+    const activeMovementIds = new Set(
+      filteredComposers.flatMap((composer) => composer.movementIds)
+    );
+    return academicMovements.filter((movement) => activeMovementIds.has(movement.id));
+  }, [filteredComposers]);
 
   const groupedTimelineSections = useMemo<GroupedComposerSection[]>(() => {
+    if (timelineGrouping === 'movement') {
+      return filteredMovements
+        .filter((movement) => groupedMovementId === null || movement.id === groupedMovementId)
+        .sort((a, b) => a.startYear - b.startYear)
+        .map((movement) => ({
+          id: movement.id,
+          label: movement.name,
+          movement,
+          composers: filteredComposers.filter((composer) =>
+            composer.movementIds.includes(movement.id)
+          ),
+        }));
+    }
+
     const russian = filteredComposers.filter((composer) => composer.tradition === 'russian-soviet');
     const international = filteredComposers.filter(
       (composer) => composer.tradition === 'international'
@@ -72,14 +104,7 @@ export const useAcademicMusicState = () => {
       });
     }
     return sections;
-  }, [filteredComposers]);
-
-  const filteredMovements = useMemo(() => {
-    const activeMovementIds = new Set(
-      filteredComposers.flatMap((composer) => composer.movementIds)
-    );
-    return academicMovements.filter((movement) => activeMovementIds.has(movement.id));
-  }, [filteredComposers]);
+  }, [filteredComposers, filteredMovements, groupedMovementId, timelineGrouping]);
 
   const hasActiveFilters =
     search.trim().length > 0 ||
@@ -119,6 +144,8 @@ export const useAcademicMusicState = () => {
   return {
     viewMode,
     setViewMode,
+    timelineGrouping,
+    setTimelineGrouping,
     search,
     setSearch,
     selectedTradition,
