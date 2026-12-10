@@ -1655,6 +1655,13 @@ export const academicComposers: AcademicComposer[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=8hsj4CKBxoI',
         spotifyUrl: 'https://open.spotify.com/album/7BFMFc5EXtUOD7YIbwz2nW',
       },
+      {
+        id: 'feldman-string-quartet-2',
+        title: 'String Quartet No. 2',
+        year: 1983,
+        movementId: 'aleatoric-and-experimental',
+        youtubeUrl: 'https://www.youtube.com/watch?v=yvdS8X_X2jw',
+      },
     ],
   },
   {
