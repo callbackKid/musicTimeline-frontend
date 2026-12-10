@@ -396,6 +396,13 @@ export const academicComposers: AcademicComposer[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=L85XTLr5eBE',
       },
       {
+        id: 'schoenberg-piano-concerto-op-42',
+        title: 'Piano Concerto, Op. 42',
+        year: 1942,
+        movementId: 'twelve-tone-composition',
+        youtubeUrl: 'https://www.youtube.com/watch?v=977xqcl8DnE',
+      },
+      {
         id: 'schoenberg-string-trio',
         title: 'String Trio, Op. 45',
         year: 1946,
@@ -1349,6 +1356,13 @@ export const academicComposers: AcademicComposer[] = [
         year: 1973,
         movementId: 'postwar-soviet-modernism',
         youtubeUrl: 'https://www.youtube.com/watch?v=pnZ0UBC07Ow',
+      },
+      {
+        id: 'ustvolskaya-symphony-2',
+        title: 'Symphony No. 2 ("True and Eternal Bliss!")',
+        year: 1979,
+        movementId: 'postwar-soviet-modernism',
+        youtubeUrl: 'https://www.youtube.com/watch?v=l9MbXTmAunY',
       },
       {
         id: 'ustvolskaya-piano-sonata-6',
@@ -2507,6 +2521,28 @@ export const academicComposers: AcademicComposer[] = [
         title: 'FAMA',
         year: 2005,
         movementId: 'spectral-music',
+      },
+    ],
+  },
+  {
+    id: 'joep-franssens',
+    name: 'Joep Franssens',
+    born: 1955,
+    nationality: 'Dutch',
+    tradition: 'international',
+    primaryMovementId: 'spiritual-music-and-tintinnabuli',
+    movementIds: ['spiritual-music-and-tintinnabuli'],
+    eras: ['late-20th-contemporary'],
+    summary:
+      'Dutch composer associated with New Spirituality whose choral and orchestral music draws on tonality and American minimalism.',
+    works: [
+      {
+        id: 'franssens-harmony-of-the-spheres',
+        title: 'Harmony of the Spheres',
+        year: 2001,
+        movementId: 'spiritual-music-and-tintinnabuli',
+        note: 'Five-movement choral cycle on Latin texts by Baruch Spinoza, composed from 1994 to 2001.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=wLkmMEEiNBk',
       },
     ],
   },
