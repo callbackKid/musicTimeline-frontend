@@ -1008,6 +1008,13 @@ export const academicComposers: AcademicComposer[] = [
       'Constructivist pioneer celebrated for machine-like rhythmic drive, metallic orchestration, and brooding early piano nocturnes.',
     works: [
       {
+        id: 'mosolov-piano-sonata-1-op3',
+        title: 'Piano Sonata No. 1, Op. 3',
+        year: 1924,
+        movementId: 'early-soviet-avant-garde',
+        youtubeUrl: 'https://www.youtube.com/watch?v=jY-1KuPIEzc',
+      },
+      {
         id: 'mosolov-2-nocturnes-op15',
         title: '2 Nocturnes, Op. 15',
         year: 1926,
