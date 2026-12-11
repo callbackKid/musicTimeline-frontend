@@ -227,7 +227,7 @@
 
 .verticalYearMarker {
   position: sticky;
-  top: 16px;
+  top: 72px;
   display: flex;
   flex-direction: column;
   gap: 6px;

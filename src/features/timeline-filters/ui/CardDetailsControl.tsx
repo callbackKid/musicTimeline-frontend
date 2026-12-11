@@ -44,8 +44,11 @@ const CardDetailsControl = ({ cardFields, onCardFieldsChange }: CardDetailsContr
     <Flex vertical gap={5}>
       <Text variant="label">Card details</Text>
       <Popover trigger="click" placement="bottomLeft" content={fieldsPopoverContent}>
-        <AppButton data-tooltip="Choose which fields appear on album cards">
-          <Text variant="inherit">Fields</Text>
+        <AppButton
+          className={styles.fieldsBtn}
+          data-tooltip="Choose which fields appear on album cards"
+        >
+          <Text variant="inherit">Visible fields</Text>
           <Text variant="mono" className={styles.btnBadge}>
             {Object.values(cardFields).filter(Boolean).length}
           </Text>

@@ -57,77 +57,15 @@ const AcademicCriteriaBar = ({
   onResetFilters,
 }: AcademicCriteriaBarProps) => (
   <section className={styles.panel} aria-label="Academic timeline criteria and filters">
-    <Flex vertical gap={12} className={styles.inner}>
-      <Flex align="flex-end" justify="space-between" gap={16} wrap="wrap">
-        <Flex align="flex-end" gap={16} wrap="wrap">
-          <Flex vertical gap={5}>
-            <Text variant="label">View mode</Text>
-            <Segmented<AcademicViewMode>
-              value={viewMode}
-              onChange={onViewModeChange}
-              options={[
-                { label: 'Timeline', value: 'timeline' },
-                { label: 'Composers', value: 'composers' },
-                { label: 'Movements', value: 'movements' },
-              ]}
-            />
-          </Flex>
-
-          {viewMode === 'timeline' && (
-            <Flex vertical gap={5}>
-              <label htmlFor="academic-timeline-grouping" className={styles.controlLabel}>
-                Group by
-              </label>
-              <Select<AcademicTimelineGrouping>
-                id="academic-timeline-grouping"
-                value={timelineGrouping}
-                onChange={onTimelineGroupingChange}
-                options={[
-                  { label: 'Tradition', value: 'tradition' },
-                  { label: 'Movement', value: 'movement' },
-                ]}
-              />
-            </Flex>
-          )}
-
-          <Flex vertical gap={5}>
-            <Text variant="label">Tradition</Text>
-            <Segmented<TraditionFilter>
-              value={selectedTradition}
-              onChange={onTraditionChange}
-              options={[
-                { label: 'All', value: 'all' },
-                ...ALL_ACADEMIC_TRADITIONS.map((tradition) => ({
-                  label: ACADEMIC_TRADITION_LABELS[tradition],
-                  value: tradition,
-                })),
-              ]}
-            />
-          </Flex>
-
-          <Flex vertical gap={5} className={styles.movementGroup}>
-            <Text variant="label">Movement</Text>
-            <Select
-              allowClear
-              showSearch
-              placeholder="All movements"
-              value={selectedMovementId}
-              onChange={(value) => onMovementChange(value ?? null)}
-              options={academicMovements.map((movement) => ({
-                label: movement.name,
-                value: movement.id,
-              }))}
-              className={styles.movementSelect}
-            />
-          </Flex>
-        </Flex>
-
-        <Flex vertical gap={5} className={styles.controlSearch}>
+    <Flex vertical gap={14} className={styles.inner}>
+      <Flex vertical gap={8}>
+        <Flex vertical gap={5}>
           <label htmlFor="academic-search" className={styles.controlLabel}>
             Search composers & works
           </label>
           <Input
             id="academic-search"
+            type="search"
             allowClear
             prefix={<IconSearch className={styles.searchIcon} />}
             placeholder="Shostakovich, quartet, spectral, 1977…"
@@ -135,9 +73,93 @@ const AcademicCriteriaBar = ({
             onChange={(event) => onSearchChange(event.target.value)}
           />
         </Flex>
+
+        <Flex align="center" justify="space-between" gap={8} className={styles.summaryRow}>
+          <Text variant="mono" role="status" className={styles.catalogSummary}>
+            {filteredComposersCount}/{academicComposers.length} composers · {filteredWorksCount}/
+            {TOTAL_ACADEMIC_WORKS_COUNT} works
+          </Text>
+          {hasActiveFilters && (
+            <AppButton variant="link" className={styles.clearBtn} onClick={onResetFilters}>
+              Clear filters
+            </AppButton>
+          )}
+        </Flex>
       </Flex>
 
-      <Flex align="center" justify="space-between" gap={12} wrap="wrap" className={styles.eraRow}>
+      <Flex vertical gap={12} className={styles.sectionBlock}>
+        <Flex vertical gap={5}>
+          <Text variant="label">View mode</Text>
+          <Segmented<AcademicViewMode>
+            aria-label="View mode"
+            block
+            size="small"
+            value={viewMode}
+            onChange={onViewModeChange}
+            options={[
+              { label: 'Timeline', value: 'timeline' },
+              { label: 'Composers', value: 'composers' },
+              { label: 'Movements', value: 'movements' },
+            ]}
+          />
+        </Flex>
+
+        {viewMode === 'timeline' && (
+          <Flex vertical gap={5}>
+            <label htmlFor="academic-timeline-grouping" className={styles.controlLabel}>
+              Group by
+            </label>
+            <Select<AcademicTimelineGrouping>
+              id="academic-timeline-grouping"
+              value={timelineGrouping}
+              onChange={onTimelineGroupingChange}
+              options={[
+                { label: 'Tradition', value: 'tradition' },
+                { label: 'Movement', value: 'movement' },
+              ]}
+            />
+          </Flex>
+        )}
+
+        <Flex vertical gap={5}>
+          <label htmlFor="academic-tradition" className={styles.controlLabel}>
+            Tradition
+          </label>
+          <Select<TraditionFilter>
+            id="academic-tradition"
+            value={selectedTradition}
+            onChange={onTraditionChange}
+            options={[
+              { label: 'All', value: 'all' },
+              ...ALL_ACADEMIC_TRADITIONS.map((tradition) => ({
+                label: ACADEMIC_TRADITION_LABELS[tradition],
+                value: tradition,
+              })),
+            ]}
+          />
+        </Flex>
+
+        <Flex vertical gap={5}>
+          <label htmlFor="academic-movement" className={styles.controlLabel}>
+            Movement
+          </label>
+          <Select
+            id="academic-movement"
+            allowClear
+            showSearch
+            placeholder="All movements"
+            value={selectedMovementId}
+            onChange={(value) => onMovementChange(value ?? null)}
+            options={academicMovements.map((movement) => ({
+              label: movement.name,
+              value: movement.id,
+            }))}
+          />
+        </Flex>
+      </Flex>
+
+      <Flex vertical gap={8} className={styles.sectionBlock}>
+        <Text variant="label">Eras</Text>
         <Flex
           align="center"
           gap={6}
@@ -146,9 +168,6 @@ const AcademicCriteriaBar = ({
           role="group"
           aria-label="Filter by era"
         >
-          <Text variant="label" className={styles.eraCaption}>
-            Eras
-          </Text>
           {ALL_ACADEMIC_ERAS.map((era) => {
             const isActive = selectedEras.includes(era);
             const count = eraCounts.get(era) ?? 0;
@@ -167,18 +186,6 @@ const AcademicCriteriaBar = ({
               </AppButton>
             );
           })}
-        </Flex>
-
-        <Flex align="center" gap={12}>
-          <Text variant="mono" className={styles.catalogSummary}>
-            {filteredComposersCount}/{academicComposers.length} composers · {filteredWorksCount}/
-            {TOTAL_ACADEMIC_WORKS_COUNT} works
-          </Text>
-          {hasActiveFilters && (
-            <AppButton variant="link" className={styles.clearBtn} onClick={onResetFilters}>
-              Clear filters
-            </AppButton>
-          )}
         </Flex>
       </Flex>
     </Flex>

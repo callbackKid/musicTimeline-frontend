@@ -3,6 +3,7 @@
   color-scheme: light;
 
   --bg-glass: rgb(255 255 255 / 0.9);
+  --bg-backdrop: rgb(9 11 13 / 0.34);
   --bg-row-stripe: rgb(232 236 240 / 0.52);
   --bg-fifth-year: rgb(222 227 233 / 0.5);
   --bg-same-artist: #ffffff;
@@ -86,6 +87,7 @@
   color-scheme: dark;
 
   --bg-glass: rgb(18 21 25 / 0.9);
+  --bg-backdrop: rgb(0 0 0 / 0.58);
   --bg-row-stripe: rgb(28 33 40 / 0.55);
   --bg-fifth-year: rgb(36 43 52 / 0.55);
   --bg-same-artist: #1c2229;

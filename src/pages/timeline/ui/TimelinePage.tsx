@@ -1,4 +1,5 @@
 import { Flex, Layout } from 'antd';
+import { createPortal } from 'react-dom';
 
 import { japaneseJazzArtists } from '@/entities/music';
 import { CriteriaBar, YearScrubber } from '@/features/timeline-filters';
@@ -10,7 +11,12 @@ import { useTimelineState } from '../model/useTimelineState';
 
 import styles from './TimelinePage.module.css';
 
-const TimelinePage = () => {
+type TimelinePageProps = {
+  filtersContainer: HTMLElement | null;
+  headerContainer: HTMLElement | null;
+};
+
+const TimelinePage = ({ filtersContainer, headerContainer }: TimelinePageProps) => {
   const {
     allEntries,
     artistsById,
@@ -110,31 +116,38 @@ const TimelinePage = () => {
 
   return (
     <Layout className={styles.shell}>
-      <CriteriaBar
-        groupBy={groupBy}
-        onGroupByChange={setGroupBy}
-        orientation={orientation}
-        onOrientationChange={setOrientation}
-        filters={filters}
-        onFiltersChange={setFilters}
-        onResetFilters={handleResetFilters}
-        cardFields={cardFields}
-        onCardFieldsChange={setCardFields}
-        allArtists={japaneseJazzArtists}
-        allLabels={allLabels}
-        allMovements={allMovements}
-        allEntries={allEntries}
-        releaseCount={filteredEntries.length}
-      />
-      {filteredEntries.length > 0 && (
-        <YearScrubber
-          yearCounts={yearCounts}
-          yearStart={filters.yearStart}
-          yearEnd={filters.yearEnd}
-          activeYear={activeYear}
-          onJumpToYear={handleJumpToYear}
-        />
-      )}
+      {filtersContainer !== null &&
+        createPortal(
+          <CriteriaBar
+            groupBy={groupBy}
+            onGroupByChange={setGroupBy}
+            orientation={orientation}
+            onOrientationChange={setOrientation}
+            filters={filters}
+            onFiltersChange={setFilters}
+            onResetFilters={handleResetFilters}
+            cardFields={cardFields}
+            onCardFieldsChange={setCardFields}
+            allArtists={japaneseJazzArtists}
+            allLabels={allLabels}
+            allMovements={allMovements}
+            allEntries={allEntries}
+            releaseCount={filteredEntries.length}
+          />,
+          filtersContainer
+        )}
+      {headerContainer !== null &&
+        filteredEntries.length > 0 &&
+        createPortal(
+          <YearScrubber
+            yearCounts={yearCounts}
+            yearStart={filters.yearStart}
+            yearEnd={filters.yearEnd}
+            activeYear={activeYear}
+            onJumpToYear={handleJumpToYear}
+          />,
+          headerContainer
+        )}
       <Layout.Content className={styles.stage}>{renderTimelineContent()}</Layout.Content>
       <DetailDrawer
         selection={selection}

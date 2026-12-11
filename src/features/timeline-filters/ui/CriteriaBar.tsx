@@ -1,5 +1,5 @@
 import { Flex, Segmented } from 'antd';
-import { useId, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import {
   type Artist,
@@ -58,10 +58,6 @@ const CriteriaBar = ({
   releaseCount,
 }: CriteriaBarProps) => {
   const [activeTab, setActiveTab] = useState<FilterTab>('genre');
-  const [areOptionsExpanded, setAreOptionsExpanded] = useState(false);
-  const optionsId = useId();
-  const optionsButton = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
-
   const activeFilterCount = countActiveFilters(filters, MIN_YEAR, MAX_YEAR);
 
   const counts = useMemo<FilterCounts>(() => {
@@ -104,90 +100,79 @@ const CriteriaBar = ({
     onFiltersChange((previous) => ({ ...previous, yearStart, yearEnd }));
   };
 
-  const handleMobileReset = () => {
-    optionsButton.current?.focus();
-    onResetFilters();
-  };
-
   return (
     <section className={styles.panel} aria-label="Timeline criteria and filters">
       <div className={styles.inner}>
-        <SearchControl value={filters.search} onChange={handleSearchChange} />
-
-        <div className={styles.mobileActions}>
-          <AppButton
-            ref={optionsButton}
-            aria-controls={optionsId}
-            aria-expanded={areOptionsExpanded}
-            onClick={() => setAreOptionsExpanded((previous) => !previous)}
-          >
-            {areOptionsExpanded ? 'Hide filters' : 'Show filters'}
-          </AppButton>
-          <span role="status" className={styles.resultCount}>
-            {releaseCount} {releaseCount === 1 ? 'release' : 'releases'}
-          </span>
-          {activeFilterCount > 0 && (
-            <AppButton variant="link" onClick={handleMobileReset}>
-              Clear all
-            </AppButton>
-          )}
-        </div>
-
-        <div id={optionsId} className={styles.options} data-expanded={areOptionsExpanded}>
-          <Flex align="flex-end" gap={16} wrap="wrap">
-            <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
-            {groupBy === 'chronological' && (
-              <Flex vertical gap={5}>
-                <Text variant="label">Direction</Text>
-                <Segmented<LayoutOrientation>
-                  aria-label="Timeline layout orientation"
-                  value={orientation}
-                  onChange={onOrientationChange}
-                  options={[
-                    {
-                      value: 'horizontal',
-                      label: (
-                        <Text variant="inherit" data-tooltip="Horizontal year-by-year track">
-                          Horizontal
-                        </Text>
-                      ),
-                    },
-                    {
-                      value: 'vertical',
-                      label: (
-                        <Text variant="inherit" data-tooltip="Vertical editorial list">
-                          Vertical
-                        </Text>
-                      ),
-                    },
-                  ]}
-                />
-              </Flex>
+        <Flex vertical gap={8}>
+          <SearchControl value={filters.search} onChange={handleSearchChange} />
+          <Flex align="center" justify="space-between" gap={8} className={styles.summaryRow}>
+            <Text variant="mono" className={styles.resultCount} role="status">
+              {releaseCount}/{allEntries.length} {releaseCount === 1 ? 'release' : 'releases'}
+            </Text>
+            {activeFilterCount > 0 && (
+              <AppButton variant="link" className={styles.clearBtn} onClick={onResetFilters}>
+                Clear filters
+              </AppButton>
             )}
-            <YearRangeControl
-              yearStart={filters.yearStart}
-              yearEnd={filters.yearEnd}
-              onRangeChange={handleYearRangeChange}
-            />
-            <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
           </Flex>
-          <FilterByRow
-            activeTab={activeTab}
-            onActiveTabChange={setActiveTab}
-            filters={filters}
-            onEraSelect={handleYearRangeChange}
-          />
+        </Flex>
 
-          <FilterValuePills
-            activeTab={activeTab}
-            filters={filters}
-            counts={counts}
-            allLabels={allLabels}
-            sortedArtists={sortedArtists}
-            allMovements={allMovements}
-            onFiltersChange={onFiltersChange}
+        <Flex vertical gap={12} className={styles.sectionBlock}>
+          <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
+          {groupBy === 'chronological' && (
+            <Flex vertical gap={5}>
+              <Text variant="label">Direction</Text>
+              <Segmented<LayoutOrientation>
+                aria-label="Timeline layout orientation"
+                block
+                size="small"
+                value={orientation}
+                onChange={onOrientationChange}
+                options={[
+                  {
+                    value: 'horizontal',
+                    label: (
+                      <Text variant="inherit" data-tooltip="Horizontal year-by-year track">
+                        Horizontal
+                      </Text>
+                    ),
+                  },
+                  {
+                    value: 'vertical',
+                    label: (
+                      <Text variant="inherit" data-tooltip="Vertical editorial list">
+                        Vertical
+                      </Text>
+                    ),
+                  },
+                ]}
+              />
+            </Flex>
+          )}
+          <YearRangeControl
+            yearStart={filters.yearStart}
+            yearEnd={filters.yearEnd}
+            onRangeChange={handleYearRangeChange}
           />
-        </div>
+          <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
+        </Flex>
+
+        <FilterByRow
+          activeTab={activeTab}
+          onActiveTabChange={setActiveTab}
+          filters={filters}
+          onEraSelect={handleYearRangeChange}
+        />
+
+        <FilterValuePills
+          activeTab={activeTab}
+          filters={filters}
+          counts={counts}
+          allLabels={allLabels}
+          sortedArtists={sortedArtists}
+          allMovements={allMovements}
+          onFiltersChange={onFiltersChange}
+        />
 
         {activeFilterCount > 0 && (
           <ActiveCriteriaStrip

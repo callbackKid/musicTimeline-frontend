@@ -1,20 +1,30 @@
-import { ConfigProvider, Flex, Layout } from 'antd';
-import { Activity, lazy, Suspense, useCallback, useLayoutEffect, useState } from 'react';
+import { ConfigProvider, Flex } from 'antd';
+import { Activity, lazy, Suspense, useCallback, useId, useLayoutEffect, useState } from 'react';
 
 import { TimelinePage } from '@/pages/timeline';
-import { useTheme } from '@/shared/lib/theme';
-import { Text, TooltipLayer } from '@/shared/ui';
+import { load, save } from '@/shared/lib/storage';
+import { toggleTheme, useTheme } from '@/shared/lib/theme';
+import { AppButton, Text, TooltipLayer } from '@/shared/ui';
 import {
-  AppHeader,
+  IconDarkTheme,
+  IconLightTheme,
+  IconSidebarClose,
+  IconSidebarOpen,
+} from '@/shared/ui/icons';
+import {
+  AppSidebar,
   type ArchiveTab,
   getArchivePanelId,
   getArchiveTabId,
-} from '@/widgets/app-header';
+} from '@/widgets/app-sidebar';
 
 import { applyThemeCssVars, getAntdTheme } from './antdTheme';
 import ErrorBoundary from './ErrorBoundary';
 
 import styles from './App.module.css';
+
+const SIDEBAR_STORAGE_KEY = 'music-timeline:sidebar-open';
+const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
 
 const AcademicMusicPage = lazy(async () => {
   const { AcademicMusicPage } = await import('@/pages/academic-music');
@@ -26,10 +36,31 @@ const readInitialTab = (): ArchiveTab => {
   return params.get('tab') === 'academic' ? 'academic' : 'jazz';
 };
 
+const readInitialSidebarExpanded = (): boolean => {
+  if (window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
+    return false;
+  }
+  const stored = load(SIDEBAR_STORAGE_KEY);
+  if (stored === 'false') {
+    return false;
+  }
+  if (stored === 'true') {
+    return true;
+  }
+  return true;
+};
+
 const App = () => {
   const theme = useTheme();
+  const sidebarId = useId();
   const [activeTab, setActiveTab] = useState<ArchiveTab>(() => readInitialTab());
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([activeTab]));
+  const [isSidebarExpanded, setIsSidebarExpanded] = useState(readInitialSidebarExpanded);
+  const [jazzFiltersContainer, setJazzFiltersContainer] = useState<HTMLDivElement | null>(null);
+  const [jazzHeaderContainer, setJazzHeaderContainer] = useState<HTMLDivElement | null>(null);
+  const [academicFiltersContainer, setAcademicFiltersContainer] = useState<HTMLDivElement | null>(
+    null
+  );
 
   useLayoutEffect(() => {
     applyThemeCssVars(theme);
@@ -54,48 +85,137 @@ const App = () => {
     );
   }, []);
 
+  const setSidebarOpen = useCallback((nextOpen: boolean) => {
+    setIsSidebarExpanded(nextOpen);
+    if (!window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
+      save(SIDEBAR_STORAGE_KEY, String(nextOpen));
+    }
+  }, []);
+
+  const handleToggleSidebar = useCallback(() => {
+    setSidebarOpen(!isSidebarExpanded);
+  }, [isSidebarExpanded, setSidebarOpen]);
+
+  const sidebarToggleLabel = isSidebarExpanded ? 'Hide sidebar' : 'Show sidebar and filters';
+  const nextThemeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+
   return (
     <ConfigProvider theme={getAntdTheme(theme)}>
       <ErrorBoundary>
-        <Layout style={{ minHeight: '100vh' }}>
-          <AppHeader activeTab={activeTab} onTabChange={handleTabChange} />
-          <section
-            className={styles.archivePanel}
-            id={getArchivePanelId('jazz')}
-            role="tabpanel"
-            aria-labelledby={getArchiveTabId('jazz')}
-            hidden={activeTab !== 'jazz'}
-          >
-            {visitedTabs.has('jazz') && (
-              <Activity mode={activeTab === 'jazz' ? 'visible' : 'hidden'}>
-                <TimelinePage />
-              </Activity>
-            )}
-          </section>
-          <section
-            className={styles.archivePanel}
-            id={getArchivePanelId('academic')}
-            role="tabpanel"
-            aria-labelledby={getArchiveTabId('academic')}
-            hidden={activeTab !== 'academic'}
-          >
-            {visitedTabs.has('academic') && (
-              <Activity mode={activeTab === 'academic' ? 'visible' : 'hidden'}>
-                <ErrorBoundary sectionName="Academic Timeline">
-                  <Suspense
-                    fallback={
-                      <Flex justify="center" role="status">
-                        <Text paragraph>Loading Academic Timeline…</Text>
-                      </Flex>
-                    }
-                  >
-                    <AcademicMusicPage />
-                  </Suspense>
-                </ErrorBoundary>
-              </Activity>
-            )}
-          </section>
-        </Layout>
+        <div className={styles.appShell}>
+          <header className={styles.pageHeader}>
+            <div className={styles.pageHeaderInner}>
+              <AppButton
+                className={styles.sidebarToggleBtn}
+                aria-controls={sidebarId}
+                aria-expanded={isSidebarExpanded}
+                aria-label={sidebarToggleLabel}
+                data-tooltip={sidebarToggleLabel}
+                onClick={handleToggleSidebar}
+                icon={
+                  isSidebarExpanded ? (
+                    <IconSidebarClose className={styles.toggleIcon} />
+                  ) : (
+                    <IconSidebarOpen className={styles.toggleIcon} />
+                  )
+                }
+              />
+
+              {activeTab === 'jazz' && (
+                <Text variant="title" level={1} className={styles.srOnly}>
+                  Japanese Jazz Timeline
+                </Text>
+              )}
+
+              <div
+                ref={setJazzHeaderContainer}
+                className={styles.headerCenter}
+                hidden={activeTab !== 'jazz'}
+              />
+
+              {activeTab === 'academic' && (
+                <Flex align="baseline" gap={10} className={styles.academicTitleGroup}>
+                  <Text variant="title" level={1} className={styles.title}>
+                    Academic Music Timeline
+                  </Text>
+                  <Text variant="mono" className={styles.periodTag}>
+                    1890–2023
+                  </Text>
+                </Flex>
+              )}
+
+              <AppButton
+                className={styles.themeBtn}
+                onClick={toggleTheme}
+                aria-label={nextThemeLabel}
+                data-tooltip={nextThemeLabel}
+                icon={
+                  theme === 'dark' ? (
+                    <IconLightTheme className={styles.headerIcon} />
+                  ) : (
+                    <IconDarkTheme className={styles.headerIcon} />
+                  )
+                }
+              />
+            </div>
+          </header>
+
+          <div className={styles.archiveLayout} data-expanded={isSidebarExpanded}>
+            <AppSidebar
+              sidebarId={sidebarId}
+              activeTab={activeTab}
+              onTabChange={handleTabChange}
+              isExpanded={isSidebarExpanded}
+              onClose={() => setSidebarOpen(false)}
+            >
+              <div ref={setJazzFiltersContainer} hidden={activeTab !== 'jazz'} />
+              <div ref={setAcademicFiltersContainer} hidden={activeTab !== 'academic'} />
+            </AppSidebar>
+
+            <div className={styles.archiveContent}>
+              <section
+                className={styles.archivePanel}
+                id={getArchivePanelId('jazz')}
+                role="tabpanel"
+                aria-labelledby={getArchiveTabId('jazz')}
+                hidden={activeTab !== 'jazz'}
+              >
+                {visitedTabs.has('jazz') && (
+                  <Activity mode={activeTab === 'jazz' ? 'visible' : 'hidden'}>
+                    <TimelinePage
+                      filtersContainer={jazzFiltersContainer}
+                      headerContainer={jazzHeaderContainer}
+                    />
+                  </Activity>
+                )}
+              </section>
+
+              <section
+                className={styles.archivePanel}
+                id={getArchivePanelId('academic')}
+                role="tabpanel"
+                aria-labelledby={getArchiveTabId('academic')}
+                hidden={activeTab !== 'academic'}
+              >
+                {visitedTabs.has('academic') && (
+                  <Activity mode={activeTab === 'academic' ? 'visible' : 'hidden'}>
+                    <ErrorBoundary sectionName="Academic Timeline">
+                      <Suspense
+                        fallback={
+                          <Flex justify="center" role="status">
+                            <Text paragraph>Loading Academic Timeline…</Text>
+                          </Flex>
+                        }
+                      >
+                        <AcademicMusicPage filtersContainer={academicFiltersContainer} />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </Activity>
+                )}
+              </section>
+            </div>
+          </div>
+        </div>
         <TooltipLayer />
       </ErrorBoundary>
     </ConfigProvider>

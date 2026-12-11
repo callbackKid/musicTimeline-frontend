@@ -1,6 +1,6 @@
 export {
-  default as AppHeader,
+  default as AppSidebar,
   type ArchiveTab,
   getArchivePanelId,
   getArchiveTabId,
-} from './ui/AppHeader';
+} from './ui/AppSidebar';

@@ -1,4 +1,4 @@
-import { Flex, Segmented } from 'antd';
+import { Flex, Select } from 'antd';
 
 import { Text } from '@/shared/ui';
 
@@ -13,7 +13,7 @@ type TimelineLanesControlProps = {
 const TimelineLanesControl = ({ groupBy, onGroupByChange }: TimelineLanesControlProps) => (
   <Flex vertical gap={5}>
     <Text variant="label">Timeline lanes</Text>
-    <Segmented<GroupByCriterion>
+    <Select<GroupByCriterion>
       aria-label="Group timeline by criterion"
       value={groupBy}
       onChange={onGroupByChange}

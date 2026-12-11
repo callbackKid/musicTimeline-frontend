@@ -11,6 +11,7 @@ type TextProps = {
   level?: 1 | 2 | 3 | 4 | 5;
   paragraph?: boolean;
   className?: string;
+  role?: 'status';
   'aria-hidden'?: boolean;
   'data-tooltip'?: string;
   children: ReactNode;
@@ -21,6 +22,7 @@ const Text = ({
   level,
   paragraph = false,
   className,
+  role,
   'aria-hidden': ariaHidden,
   'data-tooltip': dataTooltip,
   children,
@@ -57,6 +59,7 @@ const Text = ({
   return (
     <Typography.Text
       className={combinedClassName}
+      role={role}
       aria-hidden={ariaHidden}
       data-tooltip={dataTooltip}
     >

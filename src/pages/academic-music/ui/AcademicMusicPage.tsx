@@ -1,4 +1,5 @@
 import { Flex, Layout } from 'antd';
+import { createPortal } from 'react-dom';
 
 import { academicComposers } from '@/entities/academic-movements';
 import { AppButton, Text } from '@/shared/ui';
@@ -12,7 +13,7 @@ import AcademicTimelineBoard from './AcademicTimelineBoard';
 
 import styles from './AcademicMusicPage.module.css';
 
-const AcademicMusicPage = () => {
+const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement | null }) => {
   const {
     viewMode,
     setViewMode,
@@ -91,25 +92,29 @@ const AcademicMusicPage = () => {
 
   return (
     <Layout className={styles.page}>
-      <AcademicCriteriaBar
-        viewMode={viewMode}
-        onViewModeChange={setViewMode}
-        timelineGrouping={timelineGrouping}
-        onTimelineGroupingChange={setTimelineGrouping}
-        selectedTradition={selectedTradition}
-        onTraditionChange={setSelectedTradition}
-        selectedMovementId={selectedMovementId}
-        onMovementChange={setSelectedMovementId}
-        search={search}
-        onSearchChange={setSearch}
-        selectedEras={selectedEras}
-        onToggleEra={toggleEra}
-        eraCounts={eraCounts}
-        filteredComposersCount={filteredComposers.length}
-        filteredWorksCount={filteredWorksCount}
-        hasActiveFilters={hasActiveFilters}
-        onResetFilters={handleResetFilters}
-      />
+      {filtersContainer !== null &&
+        createPortal(
+          <AcademicCriteriaBar
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            timelineGrouping={timelineGrouping}
+            onTimelineGroupingChange={setTimelineGrouping}
+            selectedTradition={selectedTradition}
+            onTraditionChange={setSelectedTradition}
+            selectedMovementId={selectedMovementId}
+            onMovementChange={setSelectedMovementId}
+            search={search}
+            onSearchChange={setSearch}
+            selectedEras={selectedEras}
+            onToggleEra={toggleEra}
+            eraCounts={eraCounts}
+            filteredComposersCount={filteredComposers.length}
+            filteredWorksCount={filteredWorksCount}
+            hasActiveFilters={hasActiveFilters}
+            onResetFilters={handleResetFilters}
+          />,
+          filtersContainer
+        )}
 
       <Layout.Content className={styles.stage}>{renderContent()}</Layout.Content>
 

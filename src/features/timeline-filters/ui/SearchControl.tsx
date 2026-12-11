@@ -10,7 +10,7 @@ type SearchControlProps = {
 };
 
 const SearchControl = ({ value, onChange }: SearchControlProps) => (
-  <Flex vertical gap={5} className={styles.controlSearch}>
+  <Flex vertical gap={5}>
     <label className={styles.controlLabel} htmlFor="timeline-search">
       Search archive
     </label>

@@ -25,14 +25,36 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
   ];
 
   return (
-    <Flex align="center" justify="space-between" gap={16} wrap="wrap" className={styles.rowTabs}>
-      <Flex align="center" gap={6} wrap="wrap">
+    <Flex vertical gap={12} className={styles.rowTabs}>
+      <Flex vertical gap={6}>
+        <Text variant="label" className={styles.criterionTabsCaption}>
+          Era presets
+        </Text>
+        <Flex align="center" gap={6} wrap="wrap" role="group" aria-label="Era presets">
+          {ERA_PRESETS.map((preset) => {
+            const isActive = filters.yearStart === preset.start && filters.yearEnd === preset.end;
+            return (
+              <AppButton
+                key={preset.id}
+                variant="pill"
+                aria-pressed={isActive}
+                className={isActive ? `${styles.eraChip} ${styles.eraChipActive}` : styles.eraChip}
+                onClick={() => onEraSelect(preset.start, preset.end)}
+              >
+                {preset.label}
+              </AppButton>
+            );
+          })}
+        </Flex>
+      </Flex>
+
+      <Flex vertical gap={6} className={styles.sectionBlock}>
         <Text variant="label" className={styles.criterionTabsCaption}>
           Filter by
         </Text>
         <Flex
           align="center"
-          gap={6}
+          gap={4}
           wrap="wrap"
           role="tablist"
           aria-label="Choose filter criterion"
@@ -62,23 +84,6 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
             );
           })}
         </Flex>
-      </Flex>
-
-      <Flex align="center" gap={6} wrap="wrap" role="group" aria-label="Era presets">
-        {ERA_PRESETS.map((preset) => {
-          const isActive = filters.yearStart === preset.start && filters.yearEnd === preset.end;
-          return (
-            <AppButton
-              key={preset.id}
-              variant="pill"
-              aria-pressed={isActive}
-              className={isActive ? `${styles.eraChip} ${styles.eraChipActive}` : styles.eraChip}
-              onClick={() => onEraSelect(preset.start, preset.end)}
-            >
-              {preset.label}
-            </AppButton>
-          );
-        })}
       </Flex>
     </Flex>
   );
