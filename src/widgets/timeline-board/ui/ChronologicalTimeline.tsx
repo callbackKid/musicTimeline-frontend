@@ -32,11 +32,10 @@ type ChronologicalTimelineProps = {
   onFilterInstrument: (instrument: Instrument) => void;
 };
 
-const MIN_SCROLL_STEP_PX = 420;
+const MIN_SCROLL_STEP_PX = 360;
 const SCROLL_VIEWPORT_RATIO = 0.65;
-const BASE_YEAR_COL_WIDTH = 244;
-const BASE_EMPTY_COL_WIDTH = 68;
-const BASE_EMPTY_DECADE_COL_WIDTH = 82;
+const BASE_YEAR_COL_WIDTH = 192;
+const BASE_EMPTY_COL_WIDTH = 48;
 
 const ChronologicalTimeline = ({
   years,
@@ -86,12 +85,8 @@ const ChronologicalTimeline = ({
 
     return (
       <Flex vertical className={styles.verticalTimeline}>
-        {populatedYears.map((year, index) => {
+        {populatedYears.map((year) => {
           const items = entriesByYear.get(year) ?? [];
-          const previousYear = index > 0 ? populatedYears[index - 1] : undefined;
-          const decadeChanged =
-            previousYear === undefined || Math.floor(year / 10) !== Math.floor(previousYear / 10);
-          const decadeLabel = `${Math.floor(year / 10) * 10}s`;
 
           return (
             <section
@@ -103,12 +98,7 @@ const ChronologicalTimeline = ({
                   : styles.verticalYearRow
               }
             >
-              <Flex vertical gap={6} className={styles.verticalYearMarker}>
-                {decadeChanged && (
-                  <Text variant="kicker" className={styles.decadeTag}>
-                    {decadeLabel}
-                  </Text>
-                )}
+              <Flex vertical gap={4} className={styles.verticalYearMarker}>
                 <Flex vertical className={styles.verticalYearBadge}>
                   <Text variant="mono" level={2} className={styles.yearNumber}>
                     {year}
@@ -192,7 +182,6 @@ const ChronologicalTimeline = ({
             const previousYear = index > 0 ? years[index - 1] : undefined;
             const isDecadeStart =
               previousYear === undefined || Math.floor(year / 10) !== Math.floor(previousYear / 10);
-            const decadeLabel = `${Math.floor(year / 10) * 10}s`;
 
             const columnClasses = [
               styles.yearColumn,
@@ -203,10 +192,7 @@ const ChronologicalTimeline = ({
               .filter(Boolean)
               .join(' ');
 
-            let baseColumnWidth = BASE_YEAR_COL_WIDTH;
-            if (isEmpty) {
-              baseColumnWidth = isDecadeStart ? BASE_EMPTY_DECADE_COL_WIDTH : BASE_EMPTY_COL_WIDTH;
-            }
+            const baseColumnWidth = isEmpty ? BASE_EMPTY_COL_WIDTH : BASE_YEAR_COL_WIDTH;
             const columnWidth = Math.round(baseColumnWidth * zoom);
 
             return (
@@ -218,13 +204,6 @@ const ChronologicalTimeline = ({
                 aria-label={`${year} releases`}
               >
                 <header className={styles.yearColumnHeader}>
-                  <div className={styles.yearDecadeSlot}>
-                    {isDecadeStart && (
-                      <Text variant="kicker" className={styles.decadeTag}>
-                        {decadeLabel}
-                      </Text>
-                    )}
-                  </div>
                   <Flex align="center" gap={6} className={styles.yearRailRow}>
                     <span className={styles.yearNode} aria-hidden="true" />
                     <Text variant="mono" level={2} className={styles.yearHeading}>

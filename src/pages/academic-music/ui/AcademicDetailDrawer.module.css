@@ -47,16 +47,16 @@
 }
 
 .obiMain {
-  padding: 20px 22px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .obiMain .obiPeriod {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   letter-spacing: 0.04em;
   color: var(--ink-on-dark-muted);
 }
@@ -64,17 +64,17 @@
 .obiMain .obiTitle {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 500;
   line-height: 1.18;
   color: var(--ink-on-dark);
 }
 
 .body {
-  padding: 26px 26px 44px;
+  padding: 18px 18px 28px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .sectionTitle {
@@ -83,10 +83,10 @@
 
 .summary {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.68;
+  font-size: 13px;
+  line-height: 1.58;
   color: var(--ink-primary);
-  padding: 16px;
+  padding: 12px;
   background: var(--bg-paper);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);

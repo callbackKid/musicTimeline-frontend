@@ -3,7 +3,7 @@
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-left: 3px solid var(--card-accent, var(--accent-indigo));
+  border-left: 2.5px solid var(--card-accent, var(--accent-indigo));
   border-radius: 0;
   display: flex;
   flex-direction: column;
@@ -43,77 +43,84 @@
   border: none;
   background: transparent;
   text-align: left;
-  padding: 12px 12px 8px;
+  padding: 8px 9px 5px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   width: 100%;
 }
 
 .card.compact .trigger {
-  padding: 8px 9px 6px;
+  padding: 6px 7px 4px;
 }
 
 .head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 6px;
+  gap: 5px;
 }
 
 .head .title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.2;
   color: var(--ink-primary);
 }
 
 .compact .head .title {
-  font-size: 14px;
+  font-size: 12.5px;
 }
 
 .relatedPip {
-  flex-shrink: 0;
+  position: absolute;
+  top: -7px;
+  right: 6px;
+  z-index: 4;
+  pointer-events: none;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.25;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-indigo);
-  background: var(--accent-indigo-soft);
-  padding: 2px 5px;
+  color: var(--ink-on-accent);
+  background: var(--accent-indigo);
+  border: 1px solid var(--bg-surface);
+  padding: 1px 4px;
   border-radius: 0;
 }
 
 .trigger .artist {
   margin: 0;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-secondary);
 }
 
 .compact .trigger .artist {
-  font-size: 12px;
+  font-size: 10.5px;
 }
 
 .trigger .credited {
-  margin: 1px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: 10.5px;
   font-style: italic;
   color: var(--ink-muted);
 }
 
 .meta {
-  padding: 0 12px 12px;
+  padding: 0 9px 8px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .compact .meta {
-  padding: 0 9px 8px;
-  gap: 4px;
+  padding: 0 7px 6px;
+  gap: 3px;
 }
 
 .labelBtn {
@@ -122,7 +129,7 @@
   background: transparent;
   padding: 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10px;
   color: var(--ink-muted);
   text-align: left;
   transition: color 120ms ease;
@@ -137,19 +144,19 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3px;
 }
 
 .genreTag,
 .instrumentTag {
   border: 1px solid var(--border-hairline);
   border-radius: 0;
-  padding: 1px 6px;
+  padding: 1px 5px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  line-height: 1.45;
+  line-height: 1.35;
   transition: border-color 120ms ease;
 }
 

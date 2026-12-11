@@ -57,6 +57,11 @@ const AlbumCard = ({
       onMouseEnter={() => onHoverArtist(artist.id)}
       onMouseLeave={() => onHoverArtist(null)}
     >
+      {isRelated && (
+        <Text variant="mono" className={styles.relatedPip}>
+          Related
+        </Text>
+      )}
       <AppButton
         variant="unstyled"
         className={styles.trigger}
@@ -67,11 +72,6 @@ const AlbumCard = ({
           <Text variant="title" level={3} className={styles.title}>
             {album.title}
           </Text>
-          {isRelated && (
-            <Text variant="mono" className={styles.relatedPip} data-tooltip="Connected musician">
-              Related
-            </Text>
-          )}
         </Flex>
         {cardFields.artist && (
           <Text variant="secondary" paragraph className={styles.artist}>

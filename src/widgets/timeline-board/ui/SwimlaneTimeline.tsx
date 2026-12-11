@@ -39,9 +39,9 @@ type SwimlaneTimelineProps = {
 };
 
 // Fixed pixel widths keep sticky lane labels aligned with year columns and span bars.
-const LANE_LABEL_WIDTH = 216;
-const YEAR_CELL_WIDTH = 176;
-const MIN_MATRIX_SCROLL_PX = 400;
+const LANE_LABEL_WIDTH = 176;
+const YEAR_CELL_WIDTH = 148;
+const MIN_MATRIX_SCROLL_PX = 360;
 const MATRIX_SCROLL_RATIO = 0.6;
 
 const SwimlaneTimeline = ({

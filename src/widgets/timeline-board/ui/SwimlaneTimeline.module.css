@@ -9,30 +9,30 @@
   max-width: 1520px;
   width: 100%;
   margin: 0 auto;
-  padding: 12px 28px 8px;
+  padding: 6px 16px 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .hint {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
 .scrollNavBtns {
   display: flex;
-  gap: 6px;
+  gap: 4px;
 }
 
 .scrollArrowBtn {
-  padding: 5px 11px;
+  padding: 3px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--ink-secondary);
   transition: all 140ms ease;
@@ -46,9 +46,9 @@
 
 .scroller {
   overflow: auto;
-  max-height: calc(100vh - 280px);
-  min-height: 440px;
-  margin: 0 28px;
+  max-height: calc(100vh - 110px);
+  min-height: 400px;
+  margin: 0 16px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -114,7 +114,7 @@
   position: relative;
   display: grid;
   border-bottom: 1px solid var(--border-hairline);
-  min-height: 92px;
+  min-height: 68px;
   transition: background-color 140ms ease;
 }
 
@@ -180,13 +180,13 @@
 
 .labelContent .laneTitle {
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 12px;
   color: var(--ink-primary);
   line-height: 1.2;
 }
 
 .laneSubtitle {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -195,17 +195,17 @@
 
 .spanYears {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 9.5px;
   color: var(--ink-secondary);
 }
 
 .cell {
-  padding: 8px 6px;
+  padding: 5px 4px;
   border-right: 1px solid var(--border-cell);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .fifthYear {

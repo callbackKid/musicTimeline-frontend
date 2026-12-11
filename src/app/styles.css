@@ -177,8 +177,8 @@ body {
   background-color: var(--bg-paper, #eef1f4);
   color: var(--ink-primary, #090b0d);
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 12.5px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

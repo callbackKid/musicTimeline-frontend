@@ -8,7 +8,8 @@ const FONT_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monosp
 
 const RADIUS_SM = 0;
 const RADIUS_MD = 0;
-const CONTROL_HEIGHT = 34;
+const CONTROL_HEIGHT = 28;
+const BASE_FONT_SIZE = 12.5;
 
 type ThemePalette = {
   accentObi: string;
@@ -89,6 +90,7 @@ const buildAntdTheme = (mode: Theme): ThemeConfig => {
       colorBorderSecondary: palette.borderHairline,
       fontFamily: FONT_SANS,
       fontFamilyCode: FONT_MONO,
+      fontSize: BASE_FONT_SIZE,
       borderRadius: RADIUS_SM,
       borderRadiusLG: RADIUS_MD,
       borderRadiusSM: RADIUS_SM,
