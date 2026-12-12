@@ -4,7 +4,6 @@ import {
   ACADEMIC_TRADITION_LABELS,
   type AcademicComposer,
   academicComposers,
-  type AcademicEra,
   academicMovements,
   filterAcademicComposers,
 } from '@/entities/academic-movements';
@@ -26,30 +25,18 @@ export const useAcademicMusicState = () => {
   const [timelineGrouping, setTimelineGrouping] = useState<AcademicTimelineGrouping>('tradition');
   const [search, setSearch] = useState('');
   const [selectedTradition, setSelectedTradition] = useState<TraditionFilter>('all');
-  const [selectedEras, setSelectedEras] = useState<AcademicEra[]>([]);
   const [selectedMovementId, setSelectedMovementId] = useState<string | null>(null);
   const [selectedComposer, setSelectedComposer] = useState<AcademicComposer | null>(null);
   const [highlightedWorkId, setHighlightedWorkId] = useState<string | null>(null);
-
-  const eraCounts = useMemo(() => {
-    const counts = new Map<AcademicEra, number>();
-    for (const composer of academicComposers) {
-      for (const era of composer.eras) {
-        counts.set(era, (counts.get(era) ?? 0) + 1);
-      }
-    }
-    return counts;
-  }, []);
 
   const filteredComposers = useMemo(
     () =>
       filterAcademicComposers(academicComposers, {
         search,
         selectedTradition,
-        selectedEras,
         selectedMovementId,
       }),
-    [search, selectedTradition, selectedEras, selectedMovementId]
+    [search, selectedTradition, selectedMovementId]
   );
 
   const groupedMovementId =
@@ -107,21 +94,16 @@ export const useAcademicMusicState = () => {
   }, [filteredComposers, filteredMovements, groupedMovementId, timelineGrouping]);
 
   const hasActiveFilters =
-    search.trim().length > 0 ||
-    selectedTradition !== 'all' ||
-    selectedEras.length > 0 ||
-    selectedMovementId !== null;
+    search.trim().length > 0 || selectedTradition !== 'all' || selectedMovementId !== null;
 
-  const toggleEra = (era: AcademicEra) => {
-    setSelectedEras((previous) =>
-      previous.includes(era) ? previous.filter((item) => item !== era) : [...previous, era]
-    );
+  const handleViewModeChange = (nextMode: AcademicViewMode) => {
+    setViewMode(nextMode);
+    window.scrollTo({ top: 0 });
   };
 
   const handleResetFilters = () => {
     setSearch('');
     setSelectedTradition('all');
-    setSelectedEras([]);
     setSelectedMovementId(null);
   };
 
@@ -143,25 +125,21 @@ export const useAcademicMusicState = () => {
 
   return {
     viewMode,
-    setViewMode,
+    setViewMode: handleViewModeChange,
     timelineGrouping,
     setTimelineGrouping,
     search,
     setSearch,
     selectedTradition,
     setSelectedTradition,
-    selectedEras,
     selectedMovementId,
     setSelectedMovementId,
     selectedComposer,
     highlightedWorkId,
-    eraCounts,
     filteredComposers,
     filteredWorksCount,
     groupedTimelineSections,
-    filteredMovements,
     hasActiveFilters,
-    toggleEra,
     handleResetFilters,
     handleOpenComposer,
     handleCloseDrawer,

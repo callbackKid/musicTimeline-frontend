@@ -1,11 +1,5 @@
 import { academicMovements } from '../model/academicMovements';
-import type {
-  AcademicComposer,
-  AcademicEra,
-  AcademicMovement,
-  AcademicTradition,
-  AcademicWork,
-} from '../model/types';
+import type { AcademicComposer, AcademicMovement, AcademicTradition } from '../model/types';
 
 const movementsById = new Map<string, AcademicMovement>(
   academicMovements.map((movement) => [movement.id, movement])
@@ -35,7 +29,6 @@ export const filterAcademicComposers = (
   options: {
     search: string;
     selectedTradition: AcademicTradition | 'all';
-    selectedEras: AcademicEra[];
     selectedMovementId: string | null;
   }
 ): AcademicComposer[] => {
@@ -47,13 +40,6 @@ export const filterAcademicComposers = (
     }
 
     if (
-      options.selectedEras.length > 0 &&
-      !composer.eras.some((era) => options.selectedEras.includes(era))
-    ) {
-      return false;
-    }
-
-    if (
       options.selectedMovementId !== null &&
       !composer.movementIds.includes(options.selectedMovementId)
     ) {
@@ -61,18 +47,12 @@ export const filterAcademicComposers = (
     }
 
     if (normalizedSearch.length > 0) {
-      const movementNames = composer.movementIds.map((id) => getMovementById(id).name);
-      const haystack = [
-        composer.name,
-        composer.nationality,
-        composer.summary,
-        ...movementNames,
-        ...composer.works.flatMap((work) => [work.title, String(work.year), work.note ?? '']),
-      ]
-        .join(' ')
-        .toLowerCase();
+      const matchesName = composer.name.toLowerCase().includes(normalizedSearch);
+      const matchesWork = composer.works.some((work) =>
+        work.title.toLowerCase().includes(normalizedSearch)
+      );
 
-      if (!haystack.includes(normalizedSearch)) {
+      if (!matchesName && !matchesWork) {
         return false;
       }
     }
@@ -93,19 +73,4 @@ export const getRelatedComposersByMovement = (
         candidate.movementIds.some((id) => movementSet.has(id))
     )
     .slice(0, 8);
-};
-
-export const getWorksForMovement = (
-  composers: AcademicComposer[],
-  movementId: string
-): { composer: AcademicComposer; work: AcademicWork }[] => {
-  const entries: { composer: AcademicComposer; work: AcademicWork }[] = [];
-  for (const composer of composers) {
-    for (const work of composer.works) {
-      if (work.movementId === movementId) {
-        entries.push({ composer, work });
-      }
-    }
-  }
-  return entries.sort((a, b) => a.work.year - b.work.year);
 };

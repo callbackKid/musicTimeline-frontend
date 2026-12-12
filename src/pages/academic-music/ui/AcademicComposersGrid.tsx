@@ -15,7 +15,7 @@ const CARD_BODY_STYLE: CSSProperties = {
   padding: 0,
   display: 'flex',
   flexDirection: 'column',
-  justifyContent: 'space-between',
+  justifyContent: 'flex-start',
   height: '100%',
 };
 

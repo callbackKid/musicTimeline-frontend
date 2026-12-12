@@ -4,7 +4,7 @@ import type {
   AcademicTradition,
 } from '@/entities/academic-movements';
 
-export type AcademicViewMode = 'timeline' | 'composers' | 'movements';
+export type AcademicViewMode = 'timeline' | 'composers';
 
 export type AcademicTimelineGrouping = 'tradition' | 'movement';
 

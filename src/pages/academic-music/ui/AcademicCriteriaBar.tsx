@@ -1,12 +1,9 @@
 import { Flex, Input, Segmented, Select } from 'antd';
 
 import {
-  ACADEMIC_ERA_LABELS,
   ACADEMIC_TRADITION_LABELS,
   academicComposers,
-  type AcademicEra,
   academicMovements,
-  ALL_ACADEMIC_ERAS,
   ALL_ACADEMIC_TRADITIONS,
 } from '@/entities/academic-movements';
 import { AppButton, Text } from '@/shared/ui';
@@ -28,9 +25,6 @@ type AcademicCriteriaBarProps = {
   onMovementChange: (movementId: string | null) => void;
   search: string;
   onSearchChange: (search: string) => void;
-  selectedEras: AcademicEra[];
-  onToggleEra: (era: AcademicEra) => void;
-  eraCounts: Map<AcademicEra, number>;
   filteredComposersCount: number;
   filteredWorksCount: number;
   hasActiveFilters: boolean;
@@ -48,9 +42,6 @@ const AcademicCriteriaBar = ({
   onMovementChange,
   search,
   onSearchChange,
-  selectedEras,
-  onToggleEra,
-  eraCounts,
   filteredComposersCount,
   filteredWorksCount,
   hasActiveFilters,
@@ -68,7 +59,7 @@ const AcademicCriteriaBar = ({
             type="search"
             allowClear
             prefix={<IconSearch className={styles.searchIcon} />}
-            placeholder="Shostakovich, quartet, spectral, 1977…"
+            placeholder="Shostakovich, quartet, symphony…"
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
           />
@@ -99,7 +90,6 @@ const AcademicCriteriaBar = ({
             options={[
               { label: 'Timeline', value: 'timeline' },
               { label: 'Composers', value: 'composers' },
-              { label: 'Movements', value: 'movements' },
             ]}
           />
         </Flex>
@@ -155,37 +145,6 @@ const AcademicCriteriaBar = ({
               value: movement.id,
             }))}
           />
-        </Flex>
-      </Flex>
-
-      <Flex vertical gap={8} className={styles.sectionBlock}>
-        <Text variant="label">Eras</Text>
-        <Flex
-          align="center"
-          gap={6}
-          wrap="wrap"
-          className={styles.eraPills}
-          role="group"
-          aria-label="Filter by era"
-        >
-          {ALL_ACADEMIC_ERAS.map((era) => {
-            const isActive = selectedEras.includes(era);
-            const count = eraCounts.get(era) ?? 0;
-            return (
-              <AppButton
-                key={era}
-                variant="pill"
-                aria-pressed={isActive}
-                className={isActive ? `${styles.eraPill} ${styles.eraPillActive}` : styles.eraPill}
-                onClick={() => onToggleEra(era)}
-              >
-                <Text variant="inherit">{ACADEMIC_ERA_LABELS[era]}</Text>
-                <Text variant="inherit" className={styles.pillCount}>
-                  {count}
-                </Text>
-              </AppButton>
-            );
-          })}
         </Flex>
       </Flex>
     </Flex>

@@ -8,7 +8,6 @@ import { useAcademicMusicState } from '../model/useAcademicMusicState';
 import AcademicComposersGrid from './AcademicComposersGrid';
 import AcademicCriteriaBar from './AcademicCriteriaBar';
 import AcademicDetailDrawer from './AcademicDetailDrawer';
-import AcademicMovementsGrid from './AcademicMovementsGrid';
 import AcademicTimelineBoard from './AcademicTimelineBoard';
 
 import styles from './AcademicMusicPage.module.css';
@@ -23,18 +22,14 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
     setSearch,
     selectedTradition,
     setSelectedTradition,
-    selectedEras,
     selectedMovementId,
     setSelectedMovementId,
     selectedComposer,
     highlightedWorkId,
-    eraCounts,
     filteredComposers,
     filteredWorksCount,
     groupedTimelineSections,
-    filteredMovements,
     hasActiveFilters,
-    toggleEra,
     handleResetFilters,
     handleOpenComposer,
     handleCloseDrawer,
@@ -52,7 +47,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
             No composers match this combination of criteria
           </Text>
           <Text variant="secondary" paragraph className={styles.emptyCopy}>
-            Try clearing the search query or removing a tradition, era, or movement filter.
+            Try clearing the search query or removing a tradition or movement filter.
           </Text>
           <AppButton variant="primary" onClick={handleResetFilters}>
             Reset all criteria
@@ -64,16 +59,6 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
     if (viewMode === 'composers') {
       return (
         <AcademicComposersGrid
-          composers={filteredComposers}
-          onSelectComposer={handleOpenComposer}
-        />
-      );
-    }
-
-    if (viewMode === 'movements') {
-      return (
-        <AcademicMovementsGrid
-          movements={filteredMovements}
           composers={filteredComposers}
           onSelectComposer={handleOpenComposer}
         />
@@ -105,9 +90,6 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
             onMovementChange={setSelectedMovementId}
             search={search}
             onSearchChange={setSearch}
-            selectedEras={selectedEras}
-            onToggleEra={toggleEra}
-            eraCounts={eraCounts}
             filteredComposersCount={filteredComposers.length}
             filteredWorksCount={filteredWorksCount}
             hasActiveFilters={hasActiveFilters}
