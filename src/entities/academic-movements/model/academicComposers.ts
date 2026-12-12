@@ -894,6 +894,29 @@ export const academicComposers: AcademicComposer[] = [
     ],
   },
   {
+    id: 'sergei-protopopov',
+    name: 'Sergei Protopopov',
+    born: 1893,
+    died: 1954,
+    nationality: 'Russian / Soviet',
+    tradition: 'russian-soviet',
+    primaryMovementId: 'early-soviet-avant-garde',
+    movementIds: ['early-soviet-avant-garde'],
+    eras: ['interwar-mid-century'],
+    summary:
+      'Student of Boleslav Yavorsky who applied modal-rhythm theory to intensely chromatic, visionary early Soviet piano sonatas.',
+    works: [
+      {
+        id: 'protopopov-piano-sonata-1-op1',
+        title: 'Piano Sonata No. 1, Op. 1',
+        year: 1922,
+        movementId: 'early-soviet-avant-garde',
+        note: 'Composed 1920–1922',
+        youtubeUrl: 'https://www.youtube.com/watch?v=_X5Q49ImFGs',
+      },
+    ],
+  },
+  {
     id: 'paul-hindemith',
     name: 'Paul Hindemith',
     born: 1895,
