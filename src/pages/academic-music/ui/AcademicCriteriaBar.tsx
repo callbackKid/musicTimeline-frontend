@@ -1,16 +1,15 @@
 import { Flex, Input, Segmented, Select } from 'antd';
 
 import {
-  ACADEMIC_TRADITION_LABELS,
   academicComposers,
+  type AcademicCountry,
   type AcademicMovement,
   type AcademicMovementId,
-  ALL_ACADEMIC_TRADITIONS,
 } from '@/entities/academic-movements';
 import { AppButton, Text } from '@/shared/ui';
 import { IconSearch } from '@/shared/ui/icons';
 
-import type { AcademicTimelineGrouping, AcademicViewMode, TraditionFilter } from '../model/types';
+import type { AcademicGrouping, AcademicViewMode } from '../model/types';
 import { TOTAL_ACADEMIC_WORKS_COUNT } from '../model/useAcademicMusicState';
 
 import styles from './AcademicCriteriaBar.module.css';
@@ -18,10 +17,11 @@ import styles from './AcademicCriteriaBar.module.css';
 type AcademicCriteriaBarProps = {
   viewMode: AcademicViewMode;
   onViewModeChange: (mode: AcademicViewMode) => void;
-  timelineGrouping: AcademicTimelineGrouping;
-  onTimelineGroupingChange: (grouping: AcademicTimelineGrouping) => void;
-  selectedTradition: TraditionFilter;
-  onTraditionChange: (tradition: TraditionFilter) => void;
+  grouping: AcademicGrouping;
+  onGroupingChange: (grouping: AcademicGrouping) => void;
+  availableCountries: AcademicCountry[];
+  selectedCountry: AcademicCountry | null;
+  onCountryChange: (country: AcademicCountry | null) => void;
   availableMovements: AcademicMovement[];
   selectedMovementId: AcademicMovementId | null;
   onMovementChange: (movementId: AcademicMovementId | null) => void;
@@ -33,13 +33,21 @@ type AcademicCriteriaBarProps = {
   onResetFilters: () => void;
 };
 
+const GROUPING_OPTIONS: Array<{ label: string; value: AcademicGrouping }> = [
+  { label: 'Country', value: 'country' },
+  { label: 'Movement', value: 'movement' },
+  { label: 'Movement → Country', value: 'movement-country' },
+  { label: 'Country → Movement', value: 'country-movement' },
+];
+
 const AcademicCriteriaBar = ({
   viewMode,
   onViewModeChange,
-  timelineGrouping,
-  onTimelineGroupingChange,
-  selectedTradition,
-  onTraditionChange,
+  grouping,
+  onGroupingChange,
+  availableCountries,
+  selectedCountry,
+  onCountryChange,
   availableMovements,
   selectedMovementId,
   onMovementChange,
@@ -99,38 +107,33 @@ const AcademicCriteriaBar = ({
           />
         </Flex>
 
-        {viewMode === 'timeline' && (
-          <Flex vertical gap={5}>
-            <label htmlFor="academic-timeline-grouping" className={styles.controlLabel}>
-              Group by
-            </label>
-            <Select<AcademicTimelineGrouping>
-              id="academic-timeline-grouping"
-              value={timelineGrouping}
-              onChange={onTimelineGroupingChange}
-              options={[
-                { label: 'Tradition', value: 'tradition' },
-                { label: 'Movement', value: 'movement' },
-              ]}
-            />
-          </Flex>
-        )}
+        <Flex vertical gap={5}>
+          <label htmlFor="academic-grouping" className={styles.controlLabel}>
+            Group by
+          </label>
+          <Select<AcademicGrouping>
+            id="academic-grouping"
+            value={grouping}
+            onChange={onGroupingChange}
+            options={GROUPING_OPTIONS}
+          />
+        </Flex>
 
         <Flex vertical gap={5}>
-          <label htmlFor="academic-tradition" className={styles.controlLabel}>
-            Tradition
+          <label htmlFor="academic-country" className={styles.controlLabel}>
+            Country
           </label>
-          <Select<TraditionFilter>
-            id="academic-tradition"
-            value={selectedTradition}
-            onChange={onTraditionChange}
-            options={[
-              { label: 'All', value: 'all' },
-              ...ALL_ACADEMIC_TRADITIONS.map((tradition) => ({
-                label: ACADEMIC_TRADITION_LABELS[tradition],
-                value: tradition,
-              })),
-            ]}
+          <Select<AcademicCountry | null>
+            id="academic-country"
+            allowClear
+            showSearch={{ optionFilterProp: 'label' }}
+            placeholder="All countries"
+            value={selectedCountry}
+            onChange={(value: AcademicCountry | null | undefined) => onCountryChange(value ?? null)}
+            options={availableCountries.map((country) => ({
+              label: country,
+              value: country,
+            }))}
           />
         </Flex>
 

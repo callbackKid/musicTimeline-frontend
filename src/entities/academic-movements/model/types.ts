@@ -1,4 +1,4 @@
-import type { ACADEMIC_MOVEMENT_IDS, ALL_ACADEMIC_TRADITIONS } from './constants';
+import type { ACADEMIC_MOVEMENT_IDS, ALL_ACADEMIC_COUNTRIES } from './constants';
 
 export type AcademicEra =
   | 'late-19th-early-20th'
@@ -6,7 +6,7 @@ export type AcademicEra =
   | 'postwar-avant-garde'
   | 'late-20th-contemporary';
 
-export type AcademicTradition = (typeof ALL_ACADEMIC_TRADITIONS)[number];
+export type AcademicCountry = (typeof ALL_ACADEMIC_COUNTRIES)[number];
 
 export type AcademicMovementId = (typeof ACADEMIC_MOVEMENT_IDS)[number];
 
@@ -26,7 +26,7 @@ export type AcademicComposer = {
   born: number;
   died?: number;
   nationality: string;
-  tradition: AcademicTradition;
+  country: AcademicCountry;
   primaryMovementId: AcademicMovementId;
   movementIds: AcademicMovementId[];
   eras: AcademicEra[];

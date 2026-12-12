@@ -1,18 +1,20 @@
-import type {
-  AcademicComposer,
-  AcademicMovement,
-  AcademicTradition,
-} from '@/entities/academic-movements';
+import type { AcademicComposer, AcademicMovement } from '@/entities/academic-movements';
 
 export type AcademicViewMode = 'timeline' | 'composers';
 
-export type AcademicTimelineGrouping = 'tradition' | 'movement';
+export type AcademicGrouping = 'country' | 'movement' | 'movement-country' | 'country-movement';
 
-export type TraditionFilter = AcademicTradition | 'all';
+export type GroupedComposerSubgroup = {
+  id: string;
+  label: string;
+  composers: AcademicComposer[];
+  movement?: AcademicMovement;
+};
 
 export type GroupedComposerSection = {
   id: string;
   label: string;
   composers: AcademicComposer[];
   movement?: AcademicMovement;
+  subgroups?: GroupedComposerSubgroup[];
 };

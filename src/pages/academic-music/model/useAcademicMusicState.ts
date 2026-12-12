@@ -1,21 +1,18 @@
 import { useMemo, useState } from 'react';
 
 import {
-  ACADEMIC_TRADITION_LABELS,
   type AcademicComposer,
   academicComposers,
+  type AcademicCountry,
   type AcademicMovementId,
   academicMovements,
   filterAcademicComposers,
-  getMovementsForTradition,
+  getCountriesForMovement,
+  getMovementsForCountry,
 } from '@/entities/academic-movements';
 
-import type {
-  AcademicTimelineGrouping,
-  AcademicViewMode,
-  GroupedComposerSection,
-  TraditionFilter,
-} from './types';
+import { buildGroupedComposerSections } from '../lib/groupComposers';
+import type { AcademicGrouping, AcademicViewMode, GroupedComposerSection } from './types';
 
 export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
   (sum, composer) => sum + composer.works.length,
@@ -24,30 +21,35 @@ export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
 
 export const useAcademicMusicState = () => {
   const [viewMode, setViewMode] = useState<AcademicViewMode>('timeline');
-  const [timelineGrouping, setTimelineGrouping] = useState<AcademicTimelineGrouping>('tradition');
+  const [grouping, setGrouping] = useState<AcademicGrouping>('country');
   const [search, setSearch] = useState('');
-  const [selectedTradition, setSelectedTradition] = useState<TraditionFilter>('all');
+  const [selectedCountry, setSelectedCountry] = useState<AcademicCountry | null>(null);
   const [selectedMovementId, setSelectedMovementId] = useState<AcademicMovementId | null>(null);
   const [selectedComposer, setSelectedComposer] = useState<AcademicComposer | null>(null);
   const [highlightedWorkId, setHighlightedWorkId] = useState<string | null>(null);
 
+  const availableCountries = useMemo(
+    () => getCountriesForMovement(academicComposers, selectedMovementId),
+    [selectedMovementId]
+  );
+
   const availableMovements = useMemo(
-    () => getMovementsForTradition(academicComposers, selectedTradition),
-    [selectedTradition]
+    () => getMovementsForCountry(academicComposers, selectedCountry),
+    [selectedCountry]
   );
 
   const filteredComposers = useMemo(
     () =>
       filterAcademicComposers(academicComposers, {
         search,
-        selectedTradition,
+        selectedCountry,
         selectedMovementId,
       }),
-    [search, selectedTradition, selectedMovementId]
+    [search, selectedCountry, selectedMovementId]
   );
 
-  const groupedMovementId =
-    viewMode === 'timeline' && timelineGrouping === 'movement' ? selectedMovementId : null;
+  const isGroupedByMovement = grouping !== 'country';
+  const groupedMovementId = isGroupedByMovement ? selectedMovementId : null;
 
   const filteredWorksCount = useMemo(() => {
     const works = filteredComposers.flatMap((composer) => composer.works);
@@ -63,64 +65,48 @@ export const useAcademicMusicState = () => {
     return academicMovements.filter((movement) => activeMovementIds.has(movement.id));
   }, [filteredComposers]);
 
-  const groupedTimelineSections = useMemo<GroupedComposerSection[]>(() => {
-    if (timelineGrouping === 'movement') {
-      return filteredMovements
-        .filter((movement) => groupedMovementId === null || movement.id === groupedMovementId)
-        .sort((a, b) => a.startYear - b.startYear)
-        .map((movement) => ({
-          id: movement.id,
-          label: movement.name,
-          movement,
-          composers: filteredComposers.filter((composer) =>
-            composer.movementIds.includes(movement.id)
-          ),
-        }));
-    }
-
-    const russian = filteredComposers.filter((composer) => composer.tradition === 'russian-soviet');
-    const international = filteredComposers.filter(
-      (composer) => composer.tradition === 'international'
-    );
-    const sections: GroupedComposerSection[] = [];
-    if (russian.length > 0) {
-      sections.push({
-        id: 'russian-soviet',
-        label: ACADEMIC_TRADITION_LABELS['russian-soviet'],
-        composers: russian,
-      });
-    }
-    if (international.length > 0) {
-      sections.push({
-        id: 'international',
-        label: ACADEMIC_TRADITION_LABELS.international,
-        composers: international,
-      });
-    }
-    return sections;
-  }, [filteredComposers, filteredMovements, groupedMovementId, timelineGrouping]);
+  const groupedSections = useMemo<GroupedComposerSection[]>(
+    () =>
+      buildGroupedComposerSections(
+        filteredComposers,
+        filteredMovements,
+        grouping,
+        groupedMovementId
+      ),
+    [filteredComposers, filteredMovements, grouping, groupedMovementId]
+  );
 
   const hasActiveFilters =
-    search.trim().length > 0 || selectedTradition !== 'all' || selectedMovementId !== null;
+    search.trim().length > 0 || selectedCountry !== null || selectedMovementId !== null;
 
   const handleViewModeChange = (nextMode: AcademicViewMode) => {
     setViewMode(nextMode);
     window.scrollTo({ top: 0 });
   };
 
-  const handleTraditionChange = (nextTradition: TraditionFilter) => {
-    setSelectedTradition(nextTradition);
+  const handleCountryChange = (nextCountry: AcademicCountry | null) => {
+    setSelectedCountry(nextCountry);
     if (selectedMovementId !== null) {
-      const nextMovements = getMovementsForTradition(academicComposers, nextTradition);
+      const nextMovements = getMovementsForCountry(academicComposers, nextCountry);
       if (!nextMovements.some((movement) => movement.id === selectedMovementId)) {
         setSelectedMovementId(null);
       }
     }
   };
 
+  const handleMovementChange = (nextMovementId: AcademicMovementId | null) => {
+    setSelectedMovementId(nextMovementId);
+    if (selectedCountry !== null) {
+      const nextCountries = getCountriesForMovement(academicComposers, nextMovementId);
+      if (!nextCountries.includes(selectedCountry)) {
+        setSelectedCountry(null);
+      }
+    }
+  };
+
   const handleResetFilters = () => {
     setSearch('');
-    setSelectedTradition('all');
+    setSelectedCountry(null);
     setSelectedMovementId(null);
   };
 
@@ -135,7 +121,7 @@ export const useAcademicMusicState = () => {
   };
 
   const handleFilterByMovement = (movementId: AcademicMovementId) => {
-    setSelectedMovementId(movementId);
+    handleMovementChange(movementId);
     setSelectedComposer(null);
     setHighlightedWorkId(null);
   };
@@ -143,20 +129,21 @@ export const useAcademicMusicState = () => {
   return {
     viewMode,
     setViewMode: handleViewModeChange,
-    timelineGrouping,
-    setTimelineGrouping,
+    grouping,
+    setGrouping,
     search,
     setSearch,
-    selectedTradition,
-    setSelectedTradition: handleTraditionChange,
+    availableCountries,
+    selectedCountry,
+    setSelectedCountry: handleCountryChange,
     availableMovements,
     selectedMovementId,
-    setSelectedMovementId,
+    setSelectedMovementId: handleMovementChange,
     selectedComposer,
     highlightedWorkId,
     filteredComposers,
     filteredWorksCount,
-    groupedTimelineSections,
+    groupedSections,
     hasActiveFilters,
     handleResetFilters,
     handleOpenComposer,

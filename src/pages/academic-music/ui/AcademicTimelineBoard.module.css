@@ -127,6 +127,46 @@
   background: var(--bg-paper);
 }
 
+.subgroupBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.subgroupDivider {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.subgroupBlock:first-of-type .subgroupDivider {
+  border-top: none;
+}
+
+.subgroupDividerLabel {
+  position: sticky;
+  left: 0;
+  z-index: 11;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border-strong);
+  border-left: 2px solid var(--accent-indigo);
+  padding: 3px 10px 3px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.subgroupDividerTrack {
+  background: var(--bg-subtle);
+}
+
 .timelineRow {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);

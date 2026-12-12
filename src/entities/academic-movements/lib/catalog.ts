@@ -1,9 +1,10 @@
 import { academicMovements } from '../model/academicMovements';
+import { ALL_ACADEMIC_COUNTRIES } from '../model/constants';
 import type {
   AcademicComposer,
+  AcademicCountry,
   AcademicMovement,
   AcademicMovementId,
-  AcademicTradition,
 } from '../model/types';
 
 const movementsById = new Map<AcademicMovementId, AcademicMovement>(
@@ -26,13 +27,13 @@ const fallbackMovement: AcademicMovement = {
 export const getMovementById = (movementId: AcademicMovementId): AcademicMovement =>
   movementsById.get(movementId) ?? fallbackMovement;
 
-export const getMovementsForTradition = (
+export const getMovementsForCountry = (
   composers: readonly AcademicComposer[],
-  tradition: AcademicTradition | 'all'
+  country: AcademicCountry | null
 ): AcademicMovement[] => {
   const matchingMovementIds = new Set<AcademicMovementId>();
   for (const composer of composers) {
-    if (tradition !== 'all' && composer.tradition !== tradition) {
+    if (country !== null && composer.country !== country) {
       continue;
     }
     for (const movementId of composer.movementIds) {
@@ -42,6 +43,20 @@ export const getMovementsForTradition = (
   return academicMovements.filter((movement) => matchingMovementIds.has(movement.id));
 };
 
+export const getCountriesForMovement = (
+  composers: readonly AcademicComposer[],
+  movementId: AcademicMovementId | null
+): AcademicCountry[] => {
+  const matchingCountries = new Set<AcademicCountry>();
+  for (const composer of composers) {
+    if (movementId !== null && !composer.movementIds.includes(movementId)) {
+      continue;
+    }
+    matchingCountries.add(composer.country);
+  }
+  return ALL_ACADEMIC_COUNTRIES.filter((country) => matchingCountries.has(country));
+};
+
 export const formatLifespan = (born: number, died?: number): string =>
   died !== undefined ? `${born}–${died}` : `b. ${born}`;
 
@@ -49,14 +64,14 @@ export const filterAcademicComposers = (
   composers: readonly AcademicComposer[],
   options: {
     search: string;
-    selectedTradition: AcademicTradition | 'all';
+    selectedCountry: AcademicCountry | null;
     selectedMovementId: AcademicMovementId | null;
   }
 ): AcademicComposer[] => {
   const normalizedSearch = options.search.trim().toLowerCase();
 
   return composers.filter((composer) => {
-    if (options.selectedTradition !== 'all' && composer.tradition !== options.selectedTradition) {
+    if (options.selectedCountry !== null && composer.country !== options.selectedCountry) {
       return false;
     }
 

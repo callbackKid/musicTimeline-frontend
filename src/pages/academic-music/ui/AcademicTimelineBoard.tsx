@@ -96,7 +96,8 @@ const AcademicTimelineBoard = ({
               </Text>
             </Flex>
             <Text variant="muted" className={styles.rowMeta}>
-              {formatLifespan(composer.born, composer.died)} · {rowMovement.name}
+              {formatLifespan(composer.born, composer.died)} ·{' '}
+              {movement !== undefined ? composer.nationality : rowMovement.name}
             </Text>
           </Flex>
         </AppButton>
@@ -225,7 +226,37 @@ const AcademicTimelineBoard = ({
                 </Flex>
                 <div className={styles.sectionDividerTrack} aria-hidden="true" />
               </div>
-              {section.composers.map((composer) => renderComposerRow(composer, section.movement))}
+              {section.subgroups !== undefined
+                ? section.subgroups.map((subgroup) => (
+                    <Flex
+                      vertical
+                      key={subgroup.id}
+                      className={styles.subgroupBlock}
+                      role="group"
+                      aria-label={`${section.label} — ${subgroup.label}`}
+                    >
+                      <div className={styles.subgroupDivider}>
+                        <Flex
+                          align="center"
+                          justify="space-between"
+                          gap={8}
+                          className={styles.subgroupDividerLabel}
+                        >
+                          <Text variant="inherit">{subgroup.label}</Text>
+                          <Text variant="inherit" className={styles.sectionDividerCount}>
+                            {subgroup.composers.length}
+                          </Text>
+                        </Flex>
+                        <div className={styles.subgroupDividerTrack} aria-hidden="true" />
+                      </div>
+                      {subgroup.composers.map((composer) =>
+                        renderComposerRow(composer, subgroup.movement ?? section.movement)
+                      )}
+                    </Flex>
+                  ))
+                : section.composers.map((composer) =>
+                    renderComposerRow(composer, section.movement)
+                  )}
             </Flex>
           ))}
         </Flex>

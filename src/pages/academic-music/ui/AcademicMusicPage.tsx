@@ -16,12 +16,13 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
   const {
     viewMode,
     setViewMode,
-    timelineGrouping,
-    setTimelineGrouping,
+    grouping,
+    setGrouping,
     search,
     setSearch,
-    selectedTradition,
-    setSelectedTradition,
+    availableCountries,
+    selectedCountry,
+    setSelectedCountry,
     availableMovements,
     selectedMovementId,
     setSelectedMovementId,
@@ -29,7 +30,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
     highlightedWorkId,
     filteredComposers,
     filteredWorksCount,
-    groupedTimelineSections,
+    groupedSections,
     hasActiveFilters,
     handleResetFilters,
     handleOpenComposer,
@@ -48,7 +49,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
             No composers match this combination of criteria
           </Text>
           <Text variant="secondary" paragraph className={styles.emptyCopy}>
-            Try clearing the search query or removing a tradition or movement filter.
+            Try clearing the search query or removing a country or movement filter.
           </Text>
           <AppButton variant="primary" onClick={handleResetFilters}>
             Reset all criteria
@@ -59,16 +60,13 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
 
     if (viewMode === 'composers') {
       return (
-        <AcademicComposersGrid
-          composers={filteredComposers}
-          onSelectComposer={handleOpenComposer}
-        />
+        <AcademicComposersGrid sections={groupedSections} onSelectComposer={handleOpenComposer} />
       );
     }
 
     return (
       <AcademicTimelineBoard
-        sections={groupedTimelineSections}
+        sections={groupedSections}
         filteredComposersCount={filteredComposers.length}
         filteredWorksCount={filteredWorksCount}
         onSelectComposer={handleOpenComposer}
@@ -83,10 +81,11 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
           <AcademicCriteriaBar
             viewMode={viewMode}
             onViewModeChange={setViewMode}
-            timelineGrouping={timelineGrouping}
-            onTimelineGroupingChange={setTimelineGrouping}
-            selectedTradition={selectedTradition}
-            onTraditionChange={setSelectedTradition}
+            grouping={grouping}
+            onGroupingChange={setGrouping}
+            availableCountries={availableCountries}
+            selectedCountry={selectedCountry}
+            onCountryChange={setSelectedCountry}
             availableMovements={availableMovements}
             selectedMovementId={selectedMovementId}
             onMovementChange={setSelectedMovementId}

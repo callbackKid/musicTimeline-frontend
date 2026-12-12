@@ -1,7 +1,6 @@
 import { Drawer, Flex } from 'antd';
 
 import {
-  ACADEMIC_TRADITION_LABELS,
   type AcademicComposer,
   type AcademicMovementId,
   formatLifespan,
@@ -77,7 +76,7 @@ const AcademicDetailDrawer = ({
                 {formatLifespan(composer.born, composer.died)}
               </Text>
               <Text variant="mono" className={styles.obiEra}>
-                {ACADEMIC_TRADITION_LABELS[composer.tradition]}
+                {composer.country}
               </Text>
             </Flex>
             <Flex vertical gap={8} className={styles.obiMain}>
@@ -150,7 +149,7 @@ const AcademicDetailDrawer = ({
 
             <Flex vertical gap={10}>
               <Text variant="kicker" className={styles.sectionTitle}>
-                Movements & Traditions ({composerMovements.length})
+                Movements ({composerMovements.length})
               </Text>
               <Flex vertical gap={8}>
                 {composerMovements.map((movement) => (

@@ -1,10 +1,35 @@
-import type { AcademicTradition } from './types';
-
 export const ACADEMIC_TIMELINE_MARKS = [
   1890, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020,
 ] as const;
 
-export const ALL_ACADEMIC_TRADITIONS = ['russian-soviet', 'international'] as const;
+export const ALL_ACADEMIC_COUNTRIES = [
+  'Argentina',
+  'Armenia',
+  'Austria',
+  'Belgium',
+  'Brazil',
+  'Chile',
+  'Czech Republic',
+  'Denmark',
+  'Estonia',
+  'Finland',
+  'France',
+  'Germany',
+  'Greece',
+  'Hungary',
+  'Italy',
+  'Japan',
+  'Mexico',
+  'Netherlands',
+  'Norway',
+  'Poland',
+  'Russia',
+  'Spain',
+  'Switzerland',
+  'Ukraine',
+  'United Kingdom',
+  'United States',
+] as const;
 
 export const ACADEMIC_MOVEMENT_IDS = [
   'classical-foundation',
@@ -35,8 +60,3 @@ export const ACADEMIC_MOVEMENT_IDS = [
   'multimedia-and-performance-art',
   'new-complexity',
 ] as const;
-
-export const ACADEMIC_TRADITION_LABELS: Record<AcademicTradition, string> = {
-  'russian-soviet': 'Russian & Soviet',
-  international: 'International',
-};

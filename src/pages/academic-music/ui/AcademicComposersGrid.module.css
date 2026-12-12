@@ -1,7 +1,65 @@
-.cardsGrid {
+.sectionsList {
   max-width: 1520px;
   width: 100%;
   margin: 0 auto;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader {
+  padding: 6px 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+}
+
+.sectionTitle {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-obi);
+}
+
+.sectionCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.subgroupsList {
+  padding-left: 10px;
+  border-left: 2px solid var(--border-hairline);
+}
+
+.subgroupBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subgroupHeader {
+  padding: 4px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--accent-indigo);
+}
+
+.subgroupTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.cardsGrid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   align-items: start;
@@ -49,7 +107,7 @@
   letter-spacing: 0.02em;
 }
 
-.traditionTag {
+.countryTag {
   font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 600;
