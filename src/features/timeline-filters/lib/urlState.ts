@@ -7,7 +7,11 @@ import {
   MIN_YEAR,
 } from '@/entities/music';
 
-import { DEFAULT_FILTERS } from '../model/constants';
+import {
+  ALL_GROUP_BY_CRITERIA,
+  ALL_LAYOUT_ORIENTATIONS,
+  DEFAULT_FILTERS,
+} from '../model/constants';
 import type { FilterState, GroupByCriterion, LayoutOrientation } from '../model/types';
 
 export type TimelineUrlState = {
@@ -22,22 +26,15 @@ export type TimelineUrlValidationOptions = {
   validMovements: readonly string[];
 };
 
-const VALID_GROUP_BY: readonly GroupByCriterion[] = [
-  'chronological',
-  'genre',
-  'instrument',
-  'label',
-  'artist',
-];
-const VALID_ORIENTATIONS: readonly LayoutOrientation[] = ['horizontal', 'vertical'];
+const VALID_GROUP_BY_SET = new Set<string>(ALL_GROUP_BY_CRITERIA);
+const VALID_ORIENTATION_SET = new Set<string>(ALL_LAYOUT_ORIENTATIONS);
 const VALID_GENRE_SET = new Set<string>(ALL_GENRES);
 const VALID_INSTRUMENT_SET = new Set<string>(ALL_INSTRUMENTS);
 
-const isGroupBy = (value: string): value is GroupByCriterion =>
-  (VALID_GROUP_BY as readonly string[]).includes(value);
+const isGroupBy = (value: string): value is GroupByCriterion => VALID_GROUP_BY_SET.has(value);
 
 const isOrientation = (value: string): value is LayoutOrientation =>
-  (VALID_ORIENTATIONS as readonly string[]).includes(value);
+  VALID_ORIENTATION_SET.has(value);
 
 const isGenre = (value: string): value is Genre => VALID_GENRE_SET.has(value);
 

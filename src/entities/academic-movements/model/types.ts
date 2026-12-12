@@ -1,16 +1,20 @@
+import type { ACADEMIC_MOVEMENT_IDS, ALL_ACADEMIC_TRADITIONS } from './constants';
+
 export type AcademicEra =
   | 'late-19th-early-20th'
   | 'interwar-mid-century'
   | 'postwar-avant-garde'
   | 'late-20th-contemporary';
 
-export type AcademicTradition = 'russian-soviet' | 'international';
+export type AcademicTradition = (typeof ALL_ACADEMIC_TRADITIONS)[number];
+
+export type AcademicMovementId = (typeof ACADEMIC_MOVEMENT_IDS)[number];
 
 export type AcademicWork = {
   id: string;
   title: string;
   year: number;
-  movementId: string;
+  movementId: AcademicMovementId;
   note?: string;
   youtubeUrl?: string;
   spotifyUrl?: string;
@@ -23,15 +27,15 @@ export type AcademicComposer = {
   died?: number;
   nationality: string;
   tradition: AcademicTradition;
-  primaryMovementId: string;
-  movementIds: string[];
+  primaryMovementId: AcademicMovementId;
+  movementIds: AcademicMovementId[];
   eras: AcademicEra[];
   summary: string;
   works: AcademicWork[];
 };
 
 export type AcademicMovement = {
-  id: string;
+  id: AcademicMovementId;
   name: string;
   period: string;
   startYear: number;

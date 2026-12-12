@@ -1,8 +1,10 @@
 import type { Artist, Genre, Instrument, TimelineAlbumEntry } from '@/entities/music';
 
-export type GroupByCriterion = 'chronological' | 'genre' | 'instrument' | 'label' | 'artist';
+import type { ALL_GROUP_BY_CRITERIA, ALL_LAYOUT_ORIENTATIONS } from './constants';
 
-export type LayoutOrientation = 'horizontal' | 'vertical';
+export type GroupByCriterion = (typeof ALL_GROUP_BY_CRITERIA)[number];
+
+export type LayoutOrientation = (typeof ALL_LAYOUT_ORIENTATIONS)[number];
 
 export type FilterState = {
   search: string;

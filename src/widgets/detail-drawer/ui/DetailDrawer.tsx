@@ -1,5 +1,4 @@
 import { Descriptions, Drawer, Flex } from 'antd';
-import { type CSSProperties } from 'react';
 
 import {
   type Artist,
@@ -11,6 +10,7 @@ import {
   type SelectionState,
   type TimelineAlbumEntry,
 } from '@/entities/music';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
 
 import styles from './DetailDrawer.module.css';
@@ -67,7 +67,7 @@ const DetailDrawer = ({
   if (artist !== null) {
     lifespan = artist.died !== null ? `${artist.born} – ${artist.died}` : `Born ${artist.born}`;
   }
-  const obiStyle = { '--obi-accent': accent.color } as CSSProperties;
+  const obiStyle = { '--obi-accent': accent.color };
 
   return (
     <Drawer
@@ -263,11 +263,10 @@ const DetailDrawer = ({
                     <AppButton
                       key={entry.key}
                       variant="unstyled"
-                      className={
-                        isActive
-                          ? `${styles.discographyItem} ${styles.discographyItemActive}`
-                          : styles.discographyItem
-                      }
+                      className={joinClasses(
+                        styles.discographyItem,
+                        isActive && styles.discographyItemActive
+                      )}
                       onClick={() => onSelect({ artistId: artist.id, albumKey: entry.key })}
                     >
                       <Text variant="mono" className={styles.discoYear}>
@@ -300,12 +299,16 @@ const DetailDrawer = ({
                       key={related.id}
                       variant="unstyled"
                       className={styles.relatedCard}
-                      onClick={() =>
-                        onSelect({
-                          artistId: related.id,
-                          albumKey: allEntries.find((entry) => entry.artist.id === related.id)?.key,
-                        })
-                      }
+                      onClick={() => {
+                        const firstAlbum = allEntries.find(
+                          (entry) => entry.artist.id === related.id
+                        );
+                        onSelect(
+                          firstAlbum !== undefined
+                            ? { artistId: related.id, albumKey: firstAlbum.key }
+                            : { artistId: related.id }
+                        );
+                      }}
                     >
                       <Text className={styles.relatedName}>{related.artistName}</Text>
                       <Text variant="muted" className={styles.relatedMeta}>

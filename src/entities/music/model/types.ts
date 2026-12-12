@@ -1,28 +1,8 @@
-export type Genre =
-  | 'bebop'
-  | 'cool'
-  | 'hard bop'
-  | 'post-bop'
-  | 'modal'
-  | 'spiritual jazz'
-  | 'free jazz'
-  | 'fusion'
-  | 'jazz-funk'
-  | 'big band';
+import type { ALL_GENRES, ALL_INSTRUMENTS } from './constants';
 
-export type Instrument =
-  | 'piano'
-  | 'keyboards'
-  | 'organ'
-  | 'saxophone'
-  | 'trumpet'
-  | 'trombone'
-  | 'bass'
-  | 'cello'
-  | 'drums'
-  | 'guitar'
-  | 'shakuhachi'
-  | 'flute';
+export type Genre = (typeof ALL_GENRES)[number];
+
+export type Instrument = (typeof ALL_INSTRUMENTS)[number];
 
 export type Album = {
   // Release IDs stay fixed when an album is reordered or its metadata is edited.

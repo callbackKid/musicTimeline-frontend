@@ -3,7 +3,8 @@ import { Flex, Input, Segmented, Select } from 'antd';
 import {
   ACADEMIC_TRADITION_LABELS,
   academicComposers,
-  academicMovements,
+  type AcademicMovement,
+  type AcademicMovementId,
   ALL_ACADEMIC_TRADITIONS,
 } from '@/entities/academic-movements';
 import { AppButton, Text } from '@/shared/ui';
@@ -21,8 +22,9 @@ type AcademicCriteriaBarProps = {
   onTimelineGroupingChange: (grouping: AcademicTimelineGrouping) => void;
   selectedTradition: TraditionFilter;
   onTraditionChange: (tradition: TraditionFilter) => void;
-  selectedMovementId: string | null;
-  onMovementChange: (movementId: string | null) => void;
+  availableMovements: AcademicMovement[];
+  selectedMovementId: AcademicMovementId | null;
+  onMovementChange: (movementId: AcademicMovementId | null) => void;
   search: string;
   onSearchChange: (search: string) => void;
   filteredComposersCount: number;
@@ -38,6 +40,7 @@ const AcademicCriteriaBar = ({
   onTimelineGroupingChange,
   selectedTradition,
   onTraditionChange,
+  availableMovements,
   selectedMovementId,
   onMovementChange,
   search,
@@ -61,7 +64,9 @@ const AcademicCriteriaBar = ({
             prefix={<IconSearch className={styles.searchIcon} />}
             placeholder="Shostakovich, quartet, symphony…"
             value={search}
-            onChange={(event) => onSearchChange(event.target.value)}
+            onChange={(event) => {
+              onSearchChange(event.target.value);
+            }}
           />
         </Flex>
 
@@ -133,14 +138,16 @@ const AcademicCriteriaBar = ({
           <label htmlFor="academic-movement" className={styles.controlLabel}>
             Movement
           </label>
-          <Select
+          <Select<AcademicMovementId | null>
             id="academic-movement"
             allowClear
-            showSearch
+            showSearch={{ optionFilterProp: 'label' }}
             placeholder="All movements"
             value={selectedMovementId}
-            onChange={(value) => onMovementChange(value ?? null)}
-            options={academicMovements.map((movement) => ({
+            onChange={(value: AcademicMovementId | null | undefined) =>
+              onMovementChange(value ?? null)
+            }
+            options={availableMovements.map((movement) => ({
               label: movement.name,
               value: movement.id,
             }))}

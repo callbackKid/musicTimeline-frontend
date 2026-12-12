@@ -1,7 +1,12 @@
 import { academicMovements } from '../model/academicMovements';
-import type { AcademicComposer, AcademicMovement, AcademicTradition } from '../model/types';
+import type {
+  AcademicComposer,
+  AcademicMovement,
+  AcademicMovementId,
+  AcademicTradition,
+} from '../model/types';
 
-const movementsById = new Map<string, AcademicMovement>(
+const movementsById = new Map<AcademicMovementId, AcademicMovement>(
   academicMovements.map((movement) => [movement.id, movement])
 );
 
@@ -18,18 +23,34 @@ const fallbackMovement: AcademicMovement = {
   accentBorder: 'var(--genre-cool-border)',
 };
 
-export const getMovementById = (movementId: string): AcademicMovement =>
+export const getMovementById = (movementId: AcademicMovementId): AcademicMovement =>
   movementsById.get(movementId) ?? fallbackMovement;
+
+export const getMovementsForTradition = (
+  composers: readonly AcademicComposer[],
+  tradition: AcademicTradition | 'all'
+): AcademicMovement[] => {
+  const matchingMovementIds = new Set<AcademicMovementId>();
+  for (const composer of composers) {
+    if (tradition !== 'all' && composer.tradition !== tradition) {
+      continue;
+    }
+    for (const movementId of composer.movementIds) {
+      matchingMovementIds.add(movementId);
+    }
+  }
+  return academicMovements.filter((movement) => matchingMovementIds.has(movement.id));
+};
 
 export const formatLifespan = (born: number, died?: number): string =>
   died !== undefined ? `${born}–${died}` : `b. ${born}`;
 
 export const filterAcademicComposers = (
-  composers: AcademicComposer[],
+  composers: readonly AcademicComposer[],
   options: {
     search: string;
     selectedTradition: AcademicTradition | 'all';
-    selectedMovementId: string | null;
+    selectedMovementId: AcademicMovementId | null;
   }
 ): AcademicComposer[] => {
   const normalizedSearch = options.search.trim().toLowerCase();
@@ -62,7 +83,7 @@ export const filterAcademicComposers = (
 };
 
 export const getRelatedComposersByMovement = (
-  composers: AcademicComposer[],
+  composers: readonly AcademicComposer[],
   targetComposer: AcademicComposer
 ): AcademicComposer[] => {
   const movementSet = new Set(targetComposer.movementIds);

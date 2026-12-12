@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { joinClasses } from '@/shared/lib/joinClasses';
+
 import styles from './TooltipLayer.module.css';
 
 type ActiveTooltip = {
@@ -109,11 +111,10 @@ const TooltipLayer = () => {
   return (
     <div
       role="tooltip"
-      className={
-        tooltip.placement === 'top'
-          ? `${styles.tooltip} ${styles.top}`
-          : `${styles.tooltip} ${styles.bottom}`
-      }
+      className={joinClasses(
+        styles.tooltip,
+        tooltip.placement === 'top' ? styles.top : styles.bottom
+      )}
       style={{ left: `${tooltip.left}px`, top: `${tooltip.top}px` }}
     >
       {tooltip.text}

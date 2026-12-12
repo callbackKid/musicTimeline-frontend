@@ -185,11 +185,22 @@ export default [
       },
     },
     rules: {
+      ...Object.assign(
+        {},
+        ...typescript.configs.strictTypeChecked.map((config) => config.rules ?? {})
+      ),
       '@typescript-eslint/await-thenable': 'error',
+      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+      '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-misused-promises': [
         'error',
         { checksVoidReturn: { attributes: false } },
+      ],
+      '@typescript-eslint/prefer-nullish-coalescing': 'error',
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        { allowNumber: true, allowBoolean: false, allowNullish: false },
       ],
       '@typescript-eslint/strict-boolean-expressions': [
         'error',

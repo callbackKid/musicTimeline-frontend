@@ -1,5 +1,6 @@
 import { Flex } from 'antd';
 
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
 import { ERA_PRESETS } from '../model/constants';
@@ -38,7 +39,7 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
                 key={preset.id}
                 variant="pill"
                 aria-pressed={isActive}
-                className={isActive ? `${styles.eraChip} ${styles.eraChipActive}` : styles.eraChip}
+                className={joinClasses(styles.eraChip, isActive && styles.eraChipActive)}
                 onClick={() => onEraSelect(preset.start, preset.end)}
               >
                 {preset.label}
@@ -67,11 +68,10 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
                 variant="tab"
                 role="tab"
                 aria-selected={isSelected}
-                className={
-                  isSelected
-                    ? `${styles.criterionTab} ${styles.criterionTabActive}`
-                    : styles.criterionTab
-                }
+                className={joinClasses(
+                  styles.criterionTab,
+                  isSelected && styles.criterionTabActive
+                )}
                 onClick={() => onActiveTabChange(tab.id)}
               >
                 <Text variant="inherit">{tab.label}</Text>

@@ -1,6 +1,7 @@
 import { Flex } from 'antd';
 import { type KeyboardEvent, type ReactNode, useEffect } from 'react';
 
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
 import styles from './AppSidebar.module.css';
@@ -104,7 +105,7 @@ const AppSidebar = ({
                     tabIndex={isSelected ? 0 : -1}
                     aria-controls={getArchivePanelId(item.id)}
                     aria-selected={isSelected}
-                    className={isSelected ? `${styles.tabBtn} ${styles.tabActive}` : styles.tabBtn}
+                    className={joinClasses(styles.tabBtn, isSelected && styles.tabActive)}
                     onClick={() => onTabChange(item.id)}
                   >
                     <Text variant="inherit" className={styles.tabLabel}>

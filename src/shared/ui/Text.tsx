@@ -10,7 +10,7 @@ type TextProps = {
   variant?: TextVariant;
   level?: 1 | 2 | 3 | 4 | 5;
   paragraph?: boolean;
-  className?: string;
+  className?: string | undefined;
   role?: 'status';
   'aria-hidden'?: boolean;
   'data-tooltip'?: string;

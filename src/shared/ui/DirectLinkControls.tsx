@@ -1,7 +1,12 @@
 import { Flex, Input, Popover, Typography } from 'antd';
 import { useState } from 'react';
 
-import { saveCustomLinks, useCustomLink, validateDirectLink } from '@/shared/lib/customLinks';
+import {
+  type CustomLinkEntry,
+  saveCustomLinks,
+  useCustomLink,
+  validateDirectLink,
+} from '@/shared/lib/customLinks';
 
 import AppButton from './AppButton';
 import { IconSpotify, IconYoutube } from './icons';
@@ -12,8 +17,8 @@ import styles from './DirectLinkControls.module.css';
 type DirectLinkControlsProps = {
   itemKey: string;
   itemLabel: string;
-  catalogYoutubeUrl?: string;
-  catalogSpotifyUrl?: string;
+  catalogYoutubeUrl?: string | undefined;
+  catalogSpotifyUrl?: string | undefined;
   tone?: 'surface' | 'obi';
   compact?: boolean;
 };
@@ -57,10 +62,14 @@ const DirectLinkControls = ({
       return;
     }
 
-    saveCustomLinks(itemKey, {
-      youtubeUrl: ytCheck.url !== (catalogYoutubeUrl ?? '') ? ytCheck.url : undefined,
-      spotifyUrl: spCheck.url !== (catalogSpotifyUrl ?? '') ? spCheck.url : undefined,
-    });
+    const nextLinks: CustomLinkEntry = {};
+    if (ytCheck.url !== (catalogYoutubeUrl ?? '')) {
+      nextLinks.youtubeUrl = ytCheck.url;
+    }
+    if (spCheck.url !== (catalogSpotifyUrl ?? '')) {
+      nextLinks.spotifyUrl = spCheck.url;
+    }
+    saveCustomLinks(itemKey, nextLinks);
     setErrorText(null);
     setEditorOpen(false);
   };
@@ -73,8 +82,8 @@ const DirectLinkControls = ({
     setEditorOpen(false);
   };
 
-  const linkClass = tone === 'obi' ? styles.obiLink : styles.surfaceLink;
-  const addBtnClass = tone === 'obi' ? styles.obiAddBtn : styles.surfaceAddBtn;
+  const linkClass = (tone === 'obi' ? styles.obiLink : styles.surfaceLink) ?? '';
+  const addBtnClass = (tone === 'obi' ? styles.obiAddBtn : styles.surfaceAddBtn) ?? '';
 
   const popoverContent = (
     <Flex vertical gap={10} className={styles.popoverBody}>
@@ -146,7 +155,7 @@ const DirectLinkControls = ({
             href={effectiveYoutube}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.compactLink}
+            className={styles.compactLink ?? ''}
             aria-label={`Open ${itemLabel} on YouTube`}
             data-tooltip="Open on YouTube"
           >
@@ -158,7 +167,7 @@ const DirectLinkControls = ({
             href={effectiveSpotify}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.compactLink}
+            className={styles.compactLink ?? ''}
             aria-label={`Open ${itemLabel} on Spotify`}
             data-tooltip="Open on Spotify"
           >

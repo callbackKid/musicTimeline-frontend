@@ -7,23 +7,23 @@ type AppButtonVariant = 'primary' | 'default' | 'ghost' | 'link' | 'pill' | 'tab
 
 type AppButtonProps = {
   ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
-  id?: string;
-  tabIndex?: number;
+  id?: string | undefined;
+  tabIndex?: number | undefined;
   variant?: AppButtonVariant;
   size?: 'small' | 'middle' | 'large';
   shape?: 'default' | 'circle' | 'round';
   icon?: ReactNode;
-  disabled?: boolean;
-  className?: string;
-  style?: CSSProperties;
-  role?: string;
-  'aria-controls'?: string;
-  'aria-expanded'?: boolean;
-  'aria-label'?: string;
-  'aria-pressed'?: boolean;
-  'aria-selected'?: boolean;
-  'data-tooltip'?: string;
-  onClick?: MouseEventHandler<HTMLElement>;
+  disabled?: boolean | undefined;
+  className?: string | undefined;
+  style?: CSSProperties | undefined;
+  role?: string | undefined;
+  'aria-controls'?: string | undefined;
+  'aria-expanded'?: boolean | undefined;
+  'aria-label'?: string | undefined;
+  'aria-pressed'?: boolean | undefined;
+  'aria-selected'?: boolean | undefined;
+  'data-tooltip'?: string | undefined;
+  onClick?: MouseEventHandler<HTMLElement> | undefined;
   children?: ReactNode;
 };
 
@@ -66,25 +66,25 @@ const AppButton = ({
 
   return (
     <Button
-      ref={ref}
-      id={id}
-      tabIndex={tabIndex}
+      {...(ref !== undefined ? { ref } : {})}
+      {...(id !== undefined ? { id } : {})}
+      {...(tabIndex !== undefined ? { tabIndex } : {})}
       type={ANTD_TYPE_BY_VARIANT[variant]}
       ghost={variant === 'ghost'}
-      size={size}
-      shape={shape}
-      icon={icon}
-      disabled={disabled}
+      {...(size !== undefined ? { size } : {})}
+      {...(shape !== undefined ? { shape } : {})}
+      {...(icon !== undefined ? { icon } : {})}
+      {...(disabled !== undefined ? { disabled } : {})}
       className={combinedClassName}
-      style={style}
-      role={role}
-      aria-controls={ariaControls}
-      aria-expanded={ariaExpanded}
-      aria-label={ariaLabel}
-      aria-pressed={ariaPressed}
-      aria-selected={ariaSelected}
-      data-tooltip={dataTooltip}
-      onClick={onClick}
+      {...(style !== undefined ? { style } : {})}
+      {...(role !== undefined ? { role } : {})}
+      {...(ariaControls !== undefined ? { 'aria-controls': ariaControls } : {})}
+      {...(ariaExpanded !== undefined ? { 'aria-expanded': ariaExpanded } : {})}
+      {...(ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {})}
+      {...(ariaPressed !== undefined ? { 'aria-pressed': ariaPressed } : {})}
+      {...(ariaSelected !== undefined ? { 'aria-selected': ariaSelected } : {})}
+      {...(dataTooltip !== undefined ? { 'data-tooltip': dataTooltip } : {})}
+      {...(onClick !== undefined ? { onClick } : {})}
     >
       {children}
     </Button>

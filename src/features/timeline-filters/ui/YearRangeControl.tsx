@@ -28,7 +28,7 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
       <Flex align="center" gap={6}>
         <Select<number>
           aria-label="Start year"
-          className={styles.yearSelect}
+          className={styles.yearSelect ?? ''}
           value={yearStart}
           options={YEAR_OPTIONS}
           popupMatchSelectWidth={false}
@@ -39,7 +39,7 @@ const YearRangeControl = ({ yearStart, yearEnd, onRangeChange }: YearRangeContro
         </Text>
         <Select<number>
           aria-label="End year"
-          className={styles.yearSelect}
+          className={styles.yearSelect ?? ''}
           value={yearEnd}
           options={YEAR_OPTIONS}
           popupMatchSelectWidth={false}

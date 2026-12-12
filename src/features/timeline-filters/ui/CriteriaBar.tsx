@@ -34,7 +34,7 @@ type CriteriaBarProps = {
   onResetFilters: () => void;
   cardFields: CardVisibleFields;
   onCardFieldsChange: (updater: (previous: CardVisibleFields) => CardVisibleFields) => void;
-  allArtists: Artist[];
+  allArtists: readonly Artist[];
   allLabels: string[];
   allMovements: string[];
   allEntries: TimelineAlbumEntry[];

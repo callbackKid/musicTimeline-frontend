@@ -1,5 +1,5 @@
 type IconProps = {
-  className?: string;
+  className?: string | undefined;
 };
 
 export const IconYoutube = ({ className }: IconProps) => (

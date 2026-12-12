@@ -1,6 +1,6 @@
 import type { Artist } from './types';
 
-export const japaneseJazzArtists: Artist[] = [
+export const japaneseJazzArtists: readonly Artist[] = [
   {
     id: 'ryo-fukui',
     artistName: 'Ryo Fukui',

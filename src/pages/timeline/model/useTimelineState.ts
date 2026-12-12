@@ -140,7 +140,7 @@ export const useTimelineState = () => {
 
   const handleSelectArtist = useCallback((artistId: string) => {
     const firstAlbum = ALL_ENTRIES.find((entry) => entry.artist.id === artistId);
-    setSelection({ artistId, albumKey: firstAlbum?.key });
+    setSelection(firstAlbum !== undefined ? { artistId, albumKey: firstAlbum.key } : { artistId });
   }, []);
 
   const applySingleFilter = useCallback((patch: Partial<FilterState>) => {

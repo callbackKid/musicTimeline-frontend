@@ -4,8 +4,10 @@ import {
   ACADEMIC_TRADITION_LABELS,
   type AcademicComposer,
   academicComposers,
+  type AcademicMovementId,
   academicMovements,
   filterAcademicComposers,
+  getMovementsForTradition,
 } from '@/entities/academic-movements';
 
 import type {
@@ -25,9 +27,14 @@ export const useAcademicMusicState = () => {
   const [timelineGrouping, setTimelineGrouping] = useState<AcademicTimelineGrouping>('tradition');
   const [search, setSearch] = useState('');
   const [selectedTradition, setSelectedTradition] = useState<TraditionFilter>('all');
-  const [selectedMovementId, setSelectedMovementId] = useState<string | null>(null);
+  const [selectedMovementId, setSelectedMovementId] = useState<AcademicMovementId | null>(null);
   const [selectedComposer, setSelectedComposer] = useState<AcademicComposer | null>(null);
   const [highlightedWorkId, setHighlightedWorkId] = useState<string | null>(null);
+
+  const availableMovements = useMemo(
+    () => getMovementsForTradition(academicComposers, selectedTradition),
+    [selectedTradition]
+  );
 
   const filteredComposers = useMemo(
     () =>
@@ -101,6 +108,16 @@ export const useAcademicMusicState = () => {
     window.scrollTo({ top: 0 });
   };
 
+  const handleTraditionChange = (nextTradition: TraditionFilter) => {
+    setSelectedTradition(nextTradition);
+    if (selectedMovementId !== null) {
+      const nextMovements = getMovementsForTradition(academicComposers, nextTradition);
+      if (!nextMovements.some((movement) => movement.id === selectedMovementId)) {
+        setSelectedMovementId(null);
+      }
+    }
+  };
+
   const handleResetFilters = () => {
     setSearch('');
     setSelectedTradition('all');
@@ -117,7 +134,7 @@ export const useAcademicMusicState = () => {
     setHighlightedWorkId(null);
   };
 
-  const handleFilterByMovement = (movementId: string) => {
+  const handleFilterByMovement = (movementId: AcademicMovementId) => {
     setSelectedMovementId(movementId);
     setSelectedComposer(null);
     setHighlightedWorkId(null);
@@ -131,7 +148,8 @@ export const useAcademicMusicState = () => {
     search,
     setSearch,
     selectedTradition,
-    setSelectedTradition,
+    setSelectedTradition: handleTraditionChange,
+    availableMovements,
     selectedMovementId,
     setSelectedMovementId,
     selectedComposer,

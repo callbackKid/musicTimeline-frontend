@@ -15,7 +15,7 @@ import type { FilterState, GroupByCriterion, SwimlaneRow } from '../model/types'
 const FALLBACK_SORT_YEAR = 9999;
 
 export const filterAlbumEntries = (
-  entries: TimelineAlbumEntry[],
+  entries: readonly TimelineAlbumEntry[],
   filters: FilterState
 ): TimelineAlbumEntry[] => {
   const normalizedSearch = filters.search.trim().toLowerCase();
@@ -84,7 +84,7 @@ export const getVisibleYears = (yearStart: number, yearEnd: number): number[] =>
 };
 
 export const groupEntriesByYear = (
-  entries: TimelineAlbumEntry[]
+  entries: readonly TimelineAlbumEntry[]
 ): Map<number, TimelineAlbumEntry[]> => {
   const map = new Map<number, TimelineAlbumEntry[]>();
   for (const entry of entries) {
@@ -121,7 +121,7 @@ export const countActiveFilters = (
 const finalizeSwimlane = (
   id: string,
   label: string,
-  entries: TimelineAlbumEntry[],
+  entries: readonly TimelineAlbumEntry[],
   options?: { subtitle?: string; accentColor?: string; artist?: Artist }
 ): SwimlaneRow => {
   const entriesByYear = groupEntriesByYear(entries);
@@ -132,9 +132,9 @@ const finalizeSwimlane = (
   return {
     id,
     label,
-    subtitle: options?.subtitle,
-    accentColor: options?.accentColor,
-    artist: options?.artist,
+    ...(options?.subtitle !== undefined ? { subtitle: options.subtitle } : {}),
+    ...(options?.accentColor !== undefined ? { accentColor: options.accentColor } : {}),
+    ...(options?.artist !== undefined ? { artist: options.artist } : {}),
     entriesByYear,
     totalEntries: entries.length,
     firstYear,
@@ -143,13 +143,13 @@ const finalizeSwimlane = (
 };
 
 export const buildSwimlanes = (
-  entries: TimelineAlbumEntry[],
+  entries: readonly TimelineAlbumEntry[],
   criterion: Exclude<GroupByCriterion, 'chronological'>,
   activeFilters: FilterState
 ): SwimlaneRow[] => {
   switch (criterion) {
     case 'genre': {
-      const genresToCheck: Genre[] =
+      const genresToCheck: readonly Genre[] =
         activeFilters.genres.length > 0 ? activeFilters.genres : ALL_GENRES;
 
       return genresToCheck
@@ -164,7 +164,7 @@ export const buildSwimlanes = (
     }
 
     case 'instrument': {
-      const instrumentsToCheck: Instrument[] =
+      const instrumentsToCheck: readonly Instrument[] =
         activeFilters.instruments.length > 0 ? activeFilters.instruments : ALL_INSTRUMENTS;
 
       return instrumentsToCheck
@@ -226,7 +226,7 @@ export const buildSwimlanes = (
           const primaryGenre = artist.genres[0];
           return finalizeSwimlane(artist.id, artist.artistName, list, {
             artist,
-            accentColor: primaryGenre !== undefined ? GENRE_META[primaryGenre].color : undefined,
+            ...(primaryGenre !== undefined ? { accentColor: GENRE_META[primaryGenre].color } : {}),
             subtitle: `${instrumentsText} · ${lifespan}`,
           });
         })

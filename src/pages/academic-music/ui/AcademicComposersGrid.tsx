@@ -31,14 +31,16 @@ const AcademicComposersGrid = ({ composers, onSelectComposer }: AcademicComposer
       return (
         <Card
           key={composer.id}
-          className={styles.composerCard}
-          style={{ '--composer-accent': primaryMovement.accentColor } as CSSProperties}
+          className={styles.composerCard ?? ''}
+          style={{ '--composer-accent': primaryMovement.accentColor }}
           styles={{ body: CARD_BODY_STYLE }}
         >
           <AppButton
             variant="unstyled"
             className={styles.cardTrigger}
-            onClick={() => onSelectComposer(composer)}
+            onClick={() => {
+              onSelectComposer(composer);
+            }}
             aria-label={`Inspect ${composer.name}`}
           >
             <Flex align="center" justify="space-between" gap={8} className={styles.cardTop}>
@@ -69,7 +71,9 @@ const AcademicComposersGrid = ({ composers, onSelectComposer }: AcademicComposer
                 <AppButton
                   variant="unstyled"
                   className={styles.cardWorkTrigger}
-                  onClick={() => onSelectComposer(composer, work.id)}
+                  onClick={() => {
+                    onSelectComposer(composer, work.id);
+                  }}
                 >
                   <Text variant="mono" className={styles.cardWorkYear}>
                     {work.year}

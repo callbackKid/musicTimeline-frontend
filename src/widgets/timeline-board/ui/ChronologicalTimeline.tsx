@@ -9,6 +9,7 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import type { LayoutOrientation } from '@/features/timeline-filters';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { getScrollBehavior } from '@/shared/lib/scrollBehavior';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
@@ -92,11 +93,10 @@ const ChronologicalTimeline = ({
             <section
               key={year}
               ref={(node) => registerYearNode(year, node)}
-              className={
-                activeYear === year
-                  ? `${styles.verticalYearRow} ${styles.highlightedRow}`
-                  : styles.verticalYearRow
-              }
+              className={joinClasses(
+                styles.verticalYearRow,
+                activeYear === year && styles.highlightedRow
+              )}
             >
               <Flex vertical gap={4} className={styles.verticalYearMarker}>
                 <Flex vertical className={styles.verticalYearBadge}>

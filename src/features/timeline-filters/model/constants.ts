@@ -2,7 +2,17 @@ import { type CardVisibleFields, MAX_YEAR, MIN_YEAR } from '@/entities/music';
 
 import type { FilterState, GroupByCriterion } from './types';
 
-export const GROUP_BY_OPTIONS: {
+export const ALL_GROUP_BY_CRITERIA = [
+  'chronological',
+  'genre',
+  'instrument',
+  'label',
+  'artist',
+] as const;
+
+export const ALL_LAYOUT_ORIENTATIONS = ['horizontal', 'vertical'] as const;
+
+export const GROUP_BY_OPTIONS: readonly {
   value: GroupByCriterion;
   label: string;
   description: string;
@@ -34,7 +44,7 @@ export const GROUP_BY_OPTIONS: {
   },
 ];
 
-export const ERA_PRESETS: {
+export const ERA_PRESETS: readonly {
   id: string;
   label: string;
   start: number;

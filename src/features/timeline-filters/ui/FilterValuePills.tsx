@@ -9,6 +9,7 @@ import {
   type Instrument,
   INSTRUMENT_LABELS,
 } from '@/entities/music';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
 import type { FilterState } from '../model/types';
@@ -64,9 +65,7 @@ const FilterValuePills = ({
           <AppButton
             key={genre}
             variant="pill"
-            className={
-              isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
-            }
+            className={joinClasses(styles.valuePill, isActive && styles.valuePillActive)}
             style={
               isActive
                 ? {
@@ -107,9 +106,7 @@ const FilterValuePills = ({
           <AppButton
             key={instrument}
             variant="pill"
-            className={
-              isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
-            }
+            className={joinClasses(styles.valuePill, isActive && styles.valuePillActive)}
             onClick={() =>
               onFiltersChange((previous) => ({
                 ...previous,
@@ -134,9 +131,7 @@ const FilterValuePills = ({
           <AppButton
             key={label}
             variant="pill"
-            className={
-              isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
-            }
+            className={joinClasses(styles.valuePill, isActive && styles.valuePillActive)}
             onClick={() =>
               onFiltersChange((previous) => ({
                 ...previous,
@@ -161,9 +156,7 @@ const FilterValuePills = ({
           <AppButton
             key={artist.id}
             variant="pill"
-            className={
-              isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
-            }
+            className={joinClasses(styles.valuePill, isActive && styles.valuePillActive)}
             onClick={() =>
               onFiltersChange((previous) => ({
                 ...previous,
@@ -188,9 +181,7 @@ const FilterValuePills = ({
           <AppButton
             key={movement}
             variant="pill"
-            className={
-              isActive ? `${styles.valuePill} ${styles.valuePillActive}` : styles.valuePill
-            }
+            className={joinClasses(styles.valuePill, isActive && styles.valuePillActive)}
             onClick={() =>
               onFiltersChange((previous) => ({
                 ...previous,

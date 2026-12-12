@@ -29,10 +29,10 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 - No `var`; use `const` by default and `let` only when reassigned (`no-var`, `prefer-const`) 🤖.
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`.
-- `strict`, `noUncheckedIndexedAccess`, and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`), or destructuring defaults.
-- No `any` 🤖. Untrusted data (such as `localStorage` or external responses) is `unknown` until validated.
+- `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUncheckedSideEffectImports`, `noImplicitOverride`, `noImplicitReturns`, `erasableSyntaxOnly`, and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`), or destructuring defaults.
+- No `any` 🤖 (`typescript-eslint` `strictTypeChecked`). Untrusted data (such as `localStorage` or external responses) is `unknown` until validated.
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
-- `as` only where a check on the same line or the line above proves it.
+- No `as` type assertions (`@typescript-eslint/consistent-type-assertions: never`) 🤖 — narrow with guards, `Set<string>`, or typed augmentations instead (`as const` for literal tuples is allowed).
 - Types are imported as types: `import type { Artist }` or `import { type Artist, MIN_YEAR }` 🤖.
 - Use `type` aliases instead of `interface` (`@typescript-eslint/consistent-type-definitions`) 🤖.
 - Unions of string literals instead of enums (`type Theme = 'light' | 'dark'`) 🤖. When the values are also needed at runtime, derive or pair them with a typed `as const` array.

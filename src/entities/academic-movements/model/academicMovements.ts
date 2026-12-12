@@ -1,6 +1,6 @@
 import type { AcademicMovement } from './types';
 
-export const academicMovements: AcademicMovement[] = [
+export const academicMovements: readonly AcademicMovement[] = [
   {
     id: 'classical-foundation',
     name: 'Classical & Early Romantic Foundation',

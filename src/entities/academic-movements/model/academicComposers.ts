@@ -1,6 +1,6 @@
 import type { AcademicComposer } from './types';
 
-export const academicComposers: AcademicComposer[] = [
+export const academicComposers: readonly AcademicComposer[] = [
   {
     id: 'johannes-brahms',
     name: 'Johannes Brahms',

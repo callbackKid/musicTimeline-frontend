@@ -71,6 +71,9 @@ export const validateDirectLink = (
   return { ok: true, url: trimmed };
 };
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
 const parseStoredLinks = (): CustomLinksMap => {
   const raw = load(STORAGE_KEY);
   if (raw === null) {
@@ -78,21 +81,20 @@ const parseStoredLinks = (): CustomLinksMap => {
   }
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    if (!isRecord(parsed)) {
       return {};
     }
     const validated: CustomLinksMap = {};
     for (const [key, value] of Object.entries(parsed)) {
-      if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+      if (!isRecord(value)) {
         continue;
       }
-      const record = value as Record<string, unknown>;
       const entry: CustomLinkEntry = {};
-      if (typeof record.youtubeUrl === 'string' && isValidDirectUrl(record.youtubeUrl, 'youtube')) {
-        entry.youtubeUrl = record.youtubeUrl.trim();
+      if (typeof value.youtubeUrl === 'string' && isValidDirectUrl(value.youtubeUrl, 'youtube')) {
+        entry.youtubeUrl = value.youtubeUrl.trim();
       }
-      if (typeof record.spotifyUrl === 'string' && isValidDirectUrl(record.spotifyUrl, 'spotify')) {
-        entry.spotifyUrl = record.spotifyUrl.trim();
+      if (typeof value.spotifyUrl === 'string' && isValidDirectUrl(value.spotifyUrl, 'spotify')) {
+        entry.spotifyUrl = value.spotifyUrl.trim();
       }
       if (entry.youtubeUrl !== undefined || entry.spotifyUrl !== undefined) {
         validated[key] = entry;
@@ -129,18 +131,19 @@ const updateCustomLinks = (updated: CustomLinksMap): void => {
 };
 
 export const migrateCustomLinkKeys = (aliases: ReadonlyMap<string, string>): void => {
-  let updated: CustomLinksMap | null = null;
+  let hasChanges = false;
+  const migratedEntries = new Map<string, CustomLinkEntry>(Object.entries(currentLinks));
   for (const [legacyKey, currentKey] of aliases) {
-    const legacyEntry = currentLinks[legacyKey];
+    const legacyEntry = migratedEntries.get(legacyKey);
     if (legacyEntry === undefined) {
       continue;
     }
-    updated ??= { ...currentLinks };
-    updated[currentKey] = { ...legacyEntry, ...updated[currentKey] };
-    delete updated[legacyKey];
+    migratedEntries.set(currentKey, { ...legacyEntry, ...migratedEntries.get(currentKey) });
+    migratedEntries.delete(legacyKey);
+    hasChanges = true;
   }
-  if (updated !== null) {
-    updateCustomLinks(updated);
+  if (hasChanges) {
+    updateCustomLinks(Object.fromEntries(migratedEntries));
   }
 };
 
@@ -150,7 +153,7 @@ export const useCustomLink = (itemKey: string): CustomLinkEntry | undefined => {
 };
 
 export const saveCustomLinks = (itemKey: string, next: CustomLinkEntry): void => {
-  const updated: CustomLinksMap = { ...currentLinks };
+  const nextEntries = new Map<string, CustomLinkEntry>(Object.entries(currentLinks));
   const entry: CustomLinkEntry = {};
   if (next.youtubeUrl !== undefined && next.youtubeUrl.length > 0) {
     entry.youtubeUrl = next.youtubeUrl;
@@ -159,9 +162,9 @@ export const saveCustomLinks = (itemKey: string, next: CustomLinkEntry): void =>
     entry.spotifyUrl = next.spotifyUrl;
   }
   if (entry.youtubeUrl === undefined && entry.spotifyUrl === undefined) {
-    delete updated[itemKey];
+    nextEntries.delete(itemKey);
   } else {
-    updated[itemKey] = entry;
+    nextEntries.set(itemKey, entry);
   }
-  updateCustomLinks(updated);
+  updateCustomLinks(Object.fromEntries(nextEntries));
 };

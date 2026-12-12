@@ -1,5 +1,4 @@
 import { Flex } from 'antd';
-import type { CSSProperties } from 'react';
 
 import { AppButton, Text } from '@/shared/ui';
 
@@ -53,9 +52,13 @@ const AlbumCard = ({
   return (
     <article
       className={cardClasses}
-      style={{ '--card-accent': accentColor } as CSSProperties}
-      onMouseEnter={() => onHoverArtist(artist.id)}
-      onMouseLeave={() => onHoverArtist(null)}
+      style={{ '--card-accent': accentColor }}
+      onMouseEnter={() => {
+        onHoverArtist(artist.id);
+      }}
+      onMouseLeave={() => {
+        onHoverArtist(null);
+      }}
     >
       {isRelated && (
         <Text variant="mono" className={styles.relatedPip}>
@@ -65,7 +68,9 @@ const AlbumCard = ({
       <AppButton
         variant="unstyled"
         className={styles.trigger}
-        onClick={() => onSelect(entry)}
+        onClick={() => {
+          onSelect(entry);
+        }}
         aria-label={`${album.title} by ${artist.artistName} (${album.year})`}
       >
         <Flex align="flex-start" justify="space-between" gap={8} className={styles.head}>

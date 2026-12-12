@@ -34,7 +34,7 @@ const ActiveCriteriaStrip = ({
         <Tag
           key={`genre-${genre}`}
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip={`Remove ${GENRE_META[genre].label} filter`}
           onClose={() =>
             onFiltersChange((previous) => ({
@@ -59,7 +59,7 @@ const ActiveCriteriaStrip = ({
         <Tag
           key={`instrument-${instrument}`}
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip={`Remove ${INSTRUMENT_LABELS[instrument]} filter`}
           onClose={() =>
             onFiltersChange((previous) => ({
@@ -79,7 +79,7 @@ const ActiveCriteriaStrip = ({
         <Tag
           key={`label-${label}`}
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip={`Remove ${label} filter`}
           onClose={() =>
             onFiltersChange((previous) => ({
@@ -99,7 +99,7 @@ const ActiveCriteriaStrip = ({
         <Tag
           key={`artist-${artistId}`}
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip={`Remove ${artistNameMap.get(artistId) ?? artistId} filter`}
           onClose={() =>
             onFiltersChange((previous) => ({
@@ -119,7 +119,7 @@ const ActiveCriteriaStrip = ({
         <Tag
           key={`movement-${movement}`}
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip={`Remove ${movement} filter`}
           onClose={() =>
             onFiltersChange((previous) => ({
@@ -138,7 +138,7 @@ const ActiveCriteriaStrip = ({
       {(filters.yearStart > MIN_YEAR || filters.yearEnd < MAX_YEAR) && (
         <Tag
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip="Reset year range to 1955–1981"
           onClose={() =>
             onFiltersChange((previous) => ({
@@ -160,7 +160,7 @@ const ActiveCriteriaStrip = ({
       {filters.search.trim().length > 0 && (
         <Tag
           closable
-          className={styles.activeChip}
+          className={styles.activeChip ?? ''}
           data-tooltip="Clear search query"
           onClose={() => onFiltersChange((previous) => ({ ...previous, search: '' }))}
         >

@@ -1,4 +1,5 @@
 import { ALL_YEARS, MAX_YEAR, MIN_YEAR } from '@/entities/music';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
 import styles from './YearScrubber.module.css';
@@ -65,7 +66,7 @@ const YearScrubber = ({
                 </span>
                 <Text
                   variant="mono"
-                  className={isLandmark ? `${styles.year} ${styles.landmark}` : styles.year}
+                  className={joinClasses(styles.year, isLandmark && styles.landmark)}
                 >
                   {isLandmark ? year : `'${String(year).slice(2)}`}
                 </Text>

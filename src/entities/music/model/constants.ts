@@ -9,7 +9,7 @@ export const ALL_YEARS: number[] = Array.from(
   (_item, index) => MIN_YEAR + index
 );
 
-export const ALL_GENRES: Genre[] = [
+export const ALL_GENRES = [
   'bebop',
   'big band',
   'cool',
@@ -20,9 +20,9 @@ export const ALL_GENRES: Genre[] = [
   'free jazz',
   'jazz-funk',
   'fusion',
-];
+] as const;
 
-export const ALL_INSTRUMENTS: Instrument[] = [
+export const ALL_INSTRUMENTS = [
   'piano',
   'keyboards',
   'organ',
@@ -35,7 +35,7 @@ export const ALL_INSTRUMENTS: Instrument[] = [
   'guitar',
   'shakuhachi',
   'flute',
-];
+] as const;
 
 export const GENRE_META: Record<
   Genre,

@@ -1,13 +1,14 @@
 import { Drawer, Flex } from 'antd';
-import type { CSSProperties } from 'react';
 
 import {
   ACADEMIC_TRADITION_LABELS,
   type AcademicComposer,
+  type AcademicMovementId,
   formatLifespan,
   getMovementById,
   getRelatedComposersByMovement,
 } from '@/entities/academic-movements';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
 
 import styles from './AcademicDetailDrawer.module.css';
@@ -15,10 +16,10 @@ import styles from './AcademicDetailDrawer.module.css';
 type AcademicDetailDrawerProps = {
   composer: AcademicComposer | null;
   highlightedWorkId: string | null;
-  allComposers: AcademicComposer[];
+  allComposers: readonly AcademicComposer[];
   onClose: () => void;
   onSelectComposer: (composer: AcademicComposer) => void;
-  onFilterByMovement: (movementId: string) => void;
+  onFilterByMovement: (movementId: AcademicMovementId) => void;
 };
 
 const AcademicDetailDrawer = ({
@@ -35,9 +36,7 @@ const AcademicDetailDrawer = ({
   const relatedComposers =
     composer !== null ? getRelatedComposersByMovement(allComposers, composer) : [];
   const obiStyle =
-    primaryMovement !== null
-      ? ({ '--obi-accent': primaryMovement.accentColor } as CSSProperties)
-      : undefined;
+    primaryMovement !== null ? { '--obi-accent': primaryMovement.accentColor } : undefined;
 
   return (
     <Drawer
@@ -114,11 +113,10 @@ const AcademicDetailDrawer = ({
                       key={work.id}
                       align="flex-start"
                       gap={12}
-                      className={
-                        isHighlighted
-                          ? `${styles.workItem} ${styles.workItemHighlighted}`
-                          : styles.workItem
-                      }
+                      className={joinClasses(
+                        styles.workItem,
+                        isHighlighted && styles.workItemHighlighted
+                      )}
                     >
                       <Text variant="mono" className={styles.workYear}>
                         {work.year}
@@ -162,7 +160,9 @@ const AcademicDetailDrawer = ({
                         variant="unstyled"
                         className={styles.movementLink}
                         data-tooltip={`Filter timeline to ${movement.name}`}
-                        onClick={() => onFilterByMovement(movement.id)}
+                        onClick={() => {
+                          onFilterByMovement(movement.id);
+                        }}
                       >
                         {movement.name}
                       </AppButton>
@@ -191,7 +191,9 @@ const AcademicDetailDrawer = ({
                       key={related.id}
                       variant="unstyled"
                       className={styles.relatedCard}
-                      onClick={() => onSelectComposer(related)}
+                      onClick={() => {
+                        onSelectComposer(related);
+                      }}
                     >
                       <Text variant="title" className={styles.relatedName}>
                         {related.name}

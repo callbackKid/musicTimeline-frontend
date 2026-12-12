@@ -22,6 +22,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
     setSearch,
     selectedTradition,
     setSelectedTradition,
+    availableMovements,
     selectedMovementId,
     setSelectedMovementId,
     selectedComposer,
@@ -86,6 +87,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
             onTimelineGroupingChange={setTimelineGrouping}
             selectedTradition={selectedTradition}
             onTraditionChange={setSelectedTradition}
+            availableMovements={availableMovements}
             selectedMovementId={selectedMovementId}
             onMovementChange={setSelectedMovementId}
             search={search}

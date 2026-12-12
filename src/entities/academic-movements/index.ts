@@ -2,6 +2,7 @@ export {
   filterAcademicComposers,
   formatLifespan,
   getMovementById,
+  getMovementsForTradition,
   getRelatedComposersByMovement,
 } from './lib/catalog';
 export { academicComposers } from './model/academicComposers';
@@ -11,4 +12,9 @@ export {
   ACADEMIC_TRADITION_LABELS,
   ALL_ACADEMIC_TRADITIONS,
 } from './model/constants';
-export type { AcademicComposer, AcademicMovement, AcademicTradition } from './model/types';
+export type {
+  AcademicComposer,
+  AcademicMovement,
+  AcademicMovementId,
+  AcademicTradition,
+} from './model/types';
