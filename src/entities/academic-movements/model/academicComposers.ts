@@ -230,6 +230,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'french-impressionism',
       },
       {
+        id: 'faure-requiem',
+        title: 'Requiem in D minor, Op. 48',
+        year: 1900,
+        movementId: 'late-romanticism',
+        note: 'Original chamber version completed in 1888; final full orchestral version published in 1900.',
+      },
+      {
         id: 'faure-chanson-deve',
         title: "La chanson d'Ève, Op. 95",
         year: 1910,
@@ -411,6 +418,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1915,
         movementId: 'early-soviet-avant-garde',
       },
+      {
+        id: 'matyushin-quarter-tone-violin',
+        title: 'Composition in Quarter Tones for Violin and Piano',
+        year: 1915,
+        movementId: 'early-modernism',
+        note: 'Microtonal chamber work written alongside his 1915 quarter-tone violin treatise.',
+      },
     ],
   },
   {
@@ -511,6 +525,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         title: "The Sorcerer's Apprentice",
         year: 1897,
         movementId: 'french-impressionism',
+      },
+      {
+        id: 'dukas-piano-sonata',
+        title: 'Piano Sonata in E-flat minor',
+        year: 1900,
+        movementId: 'late-romanticism',
+        note: 'Monumental four-movement late-Romantic piano sonata dedicated to Camille Saint-Saëns.',
       },
       {
         id: 'dukas-ariane-et-barbe-bleue',
@@ -945,6 +966,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'early-modernism',
       },
       {
+        id: 'schreker-die-gezeichneten',
+        title: 'Die Gezeichneten',
+        year: 1915,
+        movementId: 'late-romanticism',
+        note: 'Completed in 1915 and premiered in 1918; his most celebrated late-Romantic opera.',
+      },
+      {
         id: 'schreker-chamber-symphony',
         title: 'Chamber Symphony',
         year: 1916,
@@ -1045,6 +1073,13 @@ export const academicComposers: readonly AcademicComposer[] = [
     summary:
       'Redefined 20th-century rhythm and orchestral color in his Russian ballets before spearheading Neoclassicism with crisp, wind-driven textures.',
     works: [
+      {
+        id: 'stravinsky-petrushka',
+        title: 'Petrushka',
+        year: 1911,
+        movementId: 'early-modernism',
+        note: 'Ballets Russes landmark featuring bitonality, rhythmic montage, and the Petrushka chord.',
+      },
       {
         id: 'stravinsky-rite-of-spring',
         title: 'The Rite of Spring',
@@ -1167,6 +1202,13 @@ export const academicComposers: readonly AcademicComposer[] = [
     summary:
       'Moscow ACM circle composer who fused Jewish liturgical and folk modes with Scriabinian chromaticism and intense modernist harmony.',
     works: [
+      {
+        id: 'krein-salome',
+        title: 'Salome (Poème de la passion), Op. 19',
+        year: 1914,
+        movementId: 'early-modernism',
+        note: 'Early modernist symphonic poem after Oscar Wilde blending Scriabinesque harmony with dramatic orchestral color.',
+      },
       {
         id: 'krein-kaddish',
         title: 'Kaddish, Op. 33',
@@ -1330,6 +1372,13 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Legendary pianist-composer whose ecstatic, densely polyphonic early piano sonatas pushed late-Scriabin harmony into expressionist modernism.',
     works: [
       {
+        id: 'feinberg-piano-sonata-1',
+        title: 'Piano Sonata No. 1 in A major, Op. 1',
+        year: 1915,
+        movementId: 'early-modernism',
+        note: 'Compressed single-movement modernist sonata extending late Scriabin into dense chromatic polyphony.',
+      },
+      {
         id: 'feinberg-piano-sonata-3',
         title: 'Piano Sonata No. 3, Op. 3',
         year: 1917,
@@ -1410,6 +1459,13 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Member of Les Six who brought polytonality and Harlem jazz syncopation into European ballet and chamber concertos.',
     works: [
       {
+        id: 'milhaud-le-boeuf-sur-le-toit',
+        title: 'Le bœuf sur le toit, Op. 58',
+        year: 1919,
+        movementId: 'les-six',
+        note: 'Bitonal ballet-pantomime on Brazilian popular melodies with a Jean Cocteau scenario; an emblem of Les Six.',
+      },
+      {
         id: 'milhaud-la-creation-du-monde',
         title: 'La création du monde',
         year: 1923,
@@ -1443,6 +1499,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         title: "Formes en l'air",
         year: 1915,
         movementId: 'early-soviet-avant-garde',
+      },
+      {
+        id: 'lourie-concerto-spirituale',
+        title: 'Concerto Spirituale',
+        year: 1929,
+        movementId: 'neoclassicism',
+        note: 'Neoclassical sacred work for piano, chorus, brass, and organ that preceded Stravinsky’s Symphony of Psalms.',
       },
     ],
   },
@@ -1494,6 +1557,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         title: 'Le Livre de vie',
         year: 1926,
         movementId: 'early-soviet-avant-garde',
+      },
+      {
+        id: 'obukhov-troisieme-testament',
+        title: 'Le Troisième et Dernier Testament',
+        year: 1946,
+        movementId: 'musique-concrete-and-early-electronic',
+        note: 'Large-scale vocal-orchestral work integrating his invented electronic instrument, the Croix Sonore.',
       },
     ],
   },
@@ -1565,6 +1635,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         title: "La Journée de l'Existence",
         year: 1917,
         movementId: 'early-soviet-avant-garde',
+      },
+      {
+        id: 'wyschnegradsky-zarathoustra',
+        title: 'Ainsi parlait Zarathoustra, Op. 17',
+        year: 1930,
+        movementId: 'early-modernism',
+        note: 'Quarter-tone symphony for four pianos (composed 1929–1930, revised 1936).',
       },
       {
         id: 'wyschnegradsky-24-preludes',
@@ -1692,6 +1769,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1914,
         movementId: 'early-soviet-avant-garde',
       },
+      {
+        id: 'golyshev-anti-symphonie',
+        title: 'Anti-Symphonie (Musikalische Kreisguillotine)',
+        year: 1919,
+        movementId: 'early-modernism',
+        note: 'Dadaist anti-symphony premiered in Berlin in April 1919.',
+      },
     ],
   },
   {
@@ -1742,6 +1826,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1928,
         movementId: 'early-soviet-avant-garde',
       },
+      {
+        id: 'knipper-symphony-4',
+        title: 'Symphony No. 4 in D major, Op. 41 (“Poem of the Komsomol Fighter”)',
+        year: 1934,
+        movementId: 'soviet-classical-music',
+        note: 'His best-known Soviet symphony, containing the internationally famous song Polyushko-polye.',
+      },
     ],
   },
   {
@@ -1757,6 +1848,13 @@ export const academicComposers: readonly AcademicComposer[] = [
     summary:
       'Member of Les Six uniting Parisian wit, sunlit neoclassical clarity, and deeply felt sacred and operatic lyricism.',
     works: [
+      {
+        id: 'poulenc-les-biches',
+        title: 'Les Biches',
+        year: 1923,
+        movementId: 'les-six',
+        note: 'Witty, sunlit Ballets Russes score commissioned by Diaghilev and premiered in 1924.',
+      },
       {
         id: 'poulenc-two-piano-concerto',
         title: 'Concerto for Two Pianos in D minor',
@@ -1938,6 +2036,13 @@ export const academicComposers: readonly AcademicComposer[] = [
         title: 'Symphony No. 1 in F minor, Op. 6',
         year: 1925,
         movementId: 'early-soviet-avant-garde',
+      },
+      {
+        id: 'shebalin-string-quartet-5',
+        title: 'String Quartet No. 5 in F minor, Op. 33 (“Slavonic”)',
+        year: 1942,
+        movementId: 'soviet-classical-music',
+        note: 'Wartime chamber landmark built on Russian, Ukrainian, Polish, Slovak, and Serbian folk themes.',
       },
     ],
   },
@@ -2496,6 +2601,13 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Darmstadt composer-conductor and co-founder of Milan’s Studio di Fonologia who infused strict serialism with Venetian lyricism and open-form theater.',
     works: [
       {
+        id: 'maderna-musica-su-due-dimensioni',
+        title: 'Musica su due dimensioni',
+        year: 1952,
+        movementId: 'musique-concrete-and-early-electronic',
+        note: 'Pioneering work for live flute and magnetic tape, revised in 1958 at the Studio di Fonologia in Milan.',
+      },
+      {
         id: 'maderna-serenata-2',
         title: 'Serenata No. 2',
         year: 1957,
@@ -2977,6 +3089,13 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Belgian Darmstadt serialist and theorist who bridged total serialism, Milan tape electronics, and mobile open-form polystylism.',
     works: [
       {
+        id: 'pousseur-quintette-webern',
+        title: 'Quintette à la mémoire d’Anton Webern',
+        year: 1955,
+        movementId: 'postwar-serialism',
+        note: 'Darmstadt postwar serialist chamber landmark extending Webern’s pointillist structures.',
+      },
+      {
         id: 'pousseur-scambi',
         title: 'Scambi',
         year: 1957,
@@ -3410,6 +3529,13 @@ export const academicComposers: readonly AcademicComposer[] = [
     summary:
       'Moved from Kyiv avant-garde serialism to "metamusic"—luminous, elegiac postludes echoing the memory of Romantic tonality.',
     works: [
+      {
+        id: 'silvestrov-symphony-3',
+        title: 'Symphony No. 3 (“Eschatophony”)',
+        year: 1966,
+        movementId: 'postwar-soviet-modernism',
+        note: 'Flagship work of his avant-garde period, premiered at Darmstadt in 1968 under Bruno Maderna.',
+      },
       {
         id: 'silvestrov-silent-songs',
         title: 'Silent Songs',
