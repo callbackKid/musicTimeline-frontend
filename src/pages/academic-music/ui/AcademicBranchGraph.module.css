@@ -1,0 +1,374 @@
+.graphShell {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.graphToolbar {
+  margin-bottom: 8px;
+}
+
+.graphHint {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.graphScroller {
+  overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.graphBoard {
+  position: relative;
+  display: flex;
+  min-width: 100%;
+}
+
+.laneColumn {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  width: 176px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-strong);
+}
+
+.laneLabelCell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 28px 10px 8px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.lanePill {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.axisCornerCell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.axisCornerText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-secondary);
+}
+
+.canvasTrack {
+  position: relative;
+  flex: 1;
+}
+
+.laneTrackBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.laneGuideLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  opacity: 0.35;
+}
+
+.verticalGridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-cell);
+  pointer-events: none;
+}
+
+.centerAxis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+}
+
+.centerAxisLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.axisYearTick {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2px 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.edgesSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.arrowFill {
+  fill: var(--ink-muted);
+}
+
+.movementEdge {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  opacity: 0.45;
+  transition:
+    opacity 140ms ease,
+    stroke-width 140ms ease;
+}
+
+.movementEdgeHighlighted {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.movementEdgeDimmed {
+  opacity: 0.14;
+}
+
+.composerBranchEdge {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0.78;
+}
+
+.workBranchEdge {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.72;
+}
+
+.movementNodeWrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.movementNodeWrap:hover {
+  z-index: 16;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.movementNodeExpanded {
+  z-index: 15;
+}
+
+.nodeDimmed {
+  opacity: 0.3;
+}
+
+.movementNodeWrap .movementNode {
+  position: relative;
+  height: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+}
+
+.commitCircle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+}
+
+.commitCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-on-accent);
+  line-height: 1;
+}
+
+.movementCaption {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.composerNodeWrap {
+  position: absolute;
+  transform: translate(0, -50%);
+  z-index: 13;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.composerNodeWrap .composerNode {
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+}
+
+.composerNodeWrap .composerNode:hover,
+.composerNodeWrap .composerNodeExpanded {
+  background: var(--bg-same-artist);
+}
+
+.composerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.composerName {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.composerMeta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  padding: 0 4px;
+}
+
+.composerNodeWrap .dossierBtn {
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.composerNodeWrap .dossierBtn:hover {
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
+}
+
+.canvasTrack .workNode {
+  position: absolute;
+  transform: translate(0, -50%);
+  z-index: 11;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.canvasTrack .workNode:hover {
+  background: var(--bg-same-artist);
+  border-color: var(--ink-primary);
+  z-index: 16;
+}
+
+.workDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.workYear {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-obi);
+}
+
+.workTitle {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--ink-primary);
+}

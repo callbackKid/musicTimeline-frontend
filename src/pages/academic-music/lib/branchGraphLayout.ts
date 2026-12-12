@@ -1,0 +1,355 @@
+import {
+  ACADEMIC_BRANCH_LANES,
+  ACADEMIC_MOVEMENT_EDGES,
+  type AcademicBranchLane,
+  type AcademicBranchLaneId,
+  type AcademicComposer,
+  type AcademicMovement,
+  type AcademicMovementId,
+  type AcademicWork,
+  MOVEMENT_BRANCH_LANE,
+} from '@/entities/academic-movements';
+
+export const GRAPH_LABEL_WIDTH = 176;
+export const GRAPH_BASE_TRACK_WIDTH = 1280;
+export const GRAPH_START_YEAR = 1880;
+export const GRAPH_END_YEAR = 2026;
+export const GRAPH_DECADE_MARKS = [
+  1880, 1890, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020,
+] as const;
+
+const TRACK_PADDING_LEFT = 56;
+const TRACK_PADDING_RIGHT = 120;
+const LANE_TOP_PADDING = 46;
+const LANE_BOTTOM_PADDING = 44;
+const CENTER_AXIS_HEIGHT = 38;
+const CENTER_AXIS_AFTER_LANE_INDEX = 1;
+const MIN_MOVEMENT_GAP_PX = 128;
+const COMPOSER_ROW_HEIGHT = 44;
+const COMPOSER_BRANCH_OFFSET_PX = 108;
+const WORK_ROW_HEIGHT = 34;
+const WORK_BRANCH_OFFSET_PX = 96;
+const EXPANSION_TOP_GAP = 32;
+const EXPANSION_BOTTOM_GAP = 14;
+const MOVEMENT_NODE_RADIUS = 13;
+
+export type BranchWorkNode = {
+  key: string;
+  work: AcademicWork;
+  composer: AcademicComposer;
+  movementId: AcademicMovementId;
+  x: number;
+  y: number;
+  parentX: number;
+  parentY: number;
+  accentColor: string;
+};
+
+export type BranchComposerNode = {
+  key: string;
+  composer: AcademicComposer;
+  movementId: AcademicMovementId;
+  works: AcademicWork[];
+  isExpanded: boolean;
+  x: number;
+  y: number;
+  parentX: number;
+  parentY: number;
+  accentColor: string;
+  workNodes: BranchWorkNode[];
+};
+
+export type BranchMovementNode = {
+  movement: AcademicMovement;
+  laneId: AcademicBranchLaneId;
+  composers: AcademicComposer[];
+  isExpanded: boolean;
+  isMatched: boolean;
+  x: number;
+  y: number;
+  accentColor: string;
+  composerNodes: BranchComposerNode[];
+};
+
+export type BranchLaneLayout = {
+  lane: AcademicBranchLane;
+  top: number;
+  height: number;
+  nodeY: number;
+};
+
+export type BranchEdgeLayout = {
+  key: string;
+  from: AcademicMovementId;
+  to: AcademicMovementId;
+  path: string;
+  accentColor: string;
+};
+
+export type BranchGraphLayout = {
+  lanes: BranchLaneLayout[];
+  centerAxisTop: number;
+  centerAxisHeight: number;
+  totalHeight: number;
+  movementNodes: BranchMovementNode[];
+  edges: BranchEdgeLayout[];
+};
+
+export const getGraphYearX = (year: number, trackWidthPx: number): number => {
+  const usableWidth = Math.max(300, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
+  const clamped = Math.min(Math.max(year, GRAPH_START_YEAR), GRAPH_END_YEAR);
+  const ratio = (clamped - GRAPH_START_YEAR) / (GRAPH_END_YEAR - GRAPH_START_YEAR);
+  return Math.round(TRACK_PADDING_LEFT + ratio * usableWidth);
+};
+
+export const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): string => {
+  if (Math.abs(y1 - y2) < 1) {
+    return `M ${x1} ${y1} L ${x2} ${y2}`;
+  }
+  const horizontalDelta = x2 - x1;
+  const controlOffset = Math.max(34, Math.min(110, Math.abs(horizontalDelta) * 0.45));
+  const controlX1 = x1 + controlOffset;
+  const controlX2 = x2 - controlOffset;
+  return `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
+};
+
+const getMovementAnchorYear = (movement: AcademicMovement): number => {
+  if (movement.id === 'classical-foundation') {
+    return 1882;
+  }
+  if (movement.id === 'late-romanticism') {
+    return 1891;
+  }
+  return Math.max(movement.startYear, 1894);
+};
+
+const getComposerWorksForMovement = (
+  composer: AcademicComposer,
+  movementId: AcademicMovementId
+): AcademicWork[] => {
+  const matching = composer.works.filter((work) => work.movementId === movementId);
+  return (matching.length > 0 ? matching : composer.works).slice().sort((a, b) => a.year - b.year);
+};
+
+export const computeBranchGraphLayout = (options: {
+  movements: readonly AcademicMovement[];
+  filteredComposers: readonly AcademicComposer[];
+  expandedMovementIds: ReadonlySet<AcademicMovementId>;
+  expandedComposerKeys: ReadonlySet<string>;
+  trackWidthPx: number;
+}): BranchGraphLayout => {
+  const { movements, filteredComposers, expandedMovementIds, expandedComposerKeys, trackWidthPx } =
+    options;
+
+  const composersByMovement = new Map<AcademicMovementId, AcademicComposer[]>();
+  for (const composer of filteredComposers) {
+    for (const movementId of composer.movementIds) {
+      const list = composersByMovement.get(movementId);
+      if (list !== undefined) {
+        list.push(composer);
+      } else {
+        composersByMovement.set(movementId, [composer]);
+      }
+    }
+  }
+
+  const movementsByLane = new Map<AcademicBranchLaneId, AcademicMovement[]>();
+  for (const lane of ACADEMIC_BRANCH_LANES) {
+    movementsByLane.set(lane.id, []);
+  }
+  for (const movement of movements) {
+    const laneId = MOVEMENT_BRANCH_LANE[movement.id];
+    const bucket = movementsByLane.get(laneId);
+    if (bucket !== undefined) {
+      bucket.push(movement);
+    }
+  }
+
+  const lanes: BranchLaneLayout[] = [];
+  const movementNodes: BranchMovementNode[] = [];
+  const movementNodeById = new Map<AcademicMovementId, BranchMovementNode>();
+
+  let currentTop = 0;
+  let centerAxisTop = 0;
+
+  for (let laneIndex = 0; laneIndex < ACADEMIC_BRANCH_LANES.length; laneIndex++) {
+    const lane = ACADEMIC_BRANCH_LANES[laneIndex];
+    if (lane === undefined) {
+      continue;
+    }
+
+    const laneMovements = (movementsByLane.get(lane.id) ?? [])
+      .slice()
+      .sort((a, b) => getMovementAnchorYear(a) - getMovementAnchorYear(b));
+
+    const laneTop = currentTop;
+    const nodeY = laneTop + LANE_TOP_PADDING;
+    let expansionBottomY = nodeY + LANE_BOTTOM_PADDING;
+
+    let previousNodeX = -Infinity;
+    const placedMovements: Array<{
+      movement: AcademicMovement;
+      x: number;
+      composers: AcademicComposer[];
+      isExpanded: boolean;
+    }> = [];
+
+    for (const movement of laneMovements) {
+      const baseX = getGraphYearX(getMovementAnchorYear(movement), trackWidthPx);
+      const nodeX = Math.max(baseX, previousNodeX + MIN_MOVEMENT_GAP_PX);
+      previousNodeX = nodeX;
+
+      const movementComposers = (composersByMovement.get(movement.id) ?? [])
+        .slice()
+        .sort((a, b) => {
+          const firstYearA = getComposerWorksForMovement(a, movement.id)[0]?.year ?? a.born;
+          const firstYearB = getComposerWorksForMovement(b, movement.id)[0]?.year ?? b.born;
+          return firstYearA - firstYearB;
+        });
+      const isExpanded = expandedMovementIds.has(movement.id) && movementComposers.length > 0;
+
+      placedMovements.push({
+        movement,
+        x: nodeX,
+        composers: movementComposers,
+        isExpanded,
+      });
+    }
+
+    let nextExpansionY = nodeY + EXPANSION_TOP_GAP;
+
+    for (const item of placedMovements) {
+      const composerNodes: BranchComposerNode[] = [];
+
+      if (item.isExpanded) {
+        for (const composer of item.composers) {
+          const composerKey = `${item.movement.id}:${composer.id}`;
+          const works = getComposerWorksForMovement(composer, item.movement.id);
+          const earliestWorkYear = works[0]?.year ?? composer.born;
+          const composerX = Math.max(
+            item.x + COMPOSER_BRANCH_OFFSET_PX,
+            getGraphYearX(earliestWorkYear, trackWidthPx)
+          );
+          const composerY = nextExpansionY + Math.round(COMPOSER_ROW_HEIGHT / 2);
+          nextExpansionY += COMPOSER_ROW_HEIGHT;
+
+          const isComposerExpanded = expandedComposerKeys.has(composerKey);
+          const workNodes: BranchWorkNode[] = [];
+
+          if (isComposerExpanded) {
+            for (const work of works) {
+              const workX = Math.max(
+                composerX + WORK_BRANCH_OFFSET_PX,
+                getGraphYearX(work.year, trackWidthPx)
+              );
+              const workY = nextExpansionY + Math.round(WORK_ROW_HEIGHT / 2);
+              nextExpansionY += WORK_ROW_HEIGHT;
+
+              workNodes.push({
+                key: `${composerKey}:${work.id}`,
+                work,
+                composer,
+                movementId: item.movement.id,
+                x: workX,
+                y: workY,
+                parentX: composerX,
+                parentY: composerY,
+                accentColor: item.movement.accentColor,
+              });
+            }
+          }
+
+          composerNodes.push({
+            key: composerKey,
+            composer,
+            movementId: item.movement.id,
+            works,
+            isExpanded: isComposerExpanded,
+            x: composerX,
+            y: composerY,
+            parentX: item.x,
+            parentY: nodeY,
+            accentColor: item.movement.accentColor,
+            workNodes,
+          });
+        }
+
+        expansionBottomY = Math.max(expansionBottomY, nextExpansionY + EXPANSION_BOTTOM_GAP);
+      }
+
+      const movementNode: BranchMovementNode = {
+        movement: item.movement,
+        laneId: lane.id,
+        composers: item.composers,
+        isExpanded: item.isExpanded,
+        isMatched: item.composers.length > 0,
+        x: item.x,
+        y: nodeY,
+        accentColor: lane.accentColor,
+        composerNodes,
+      };
+      movementNodes.push(movementNode);
+      movementNodeById.set(item.movement.id, movementNode);
+    }
+
+    const laneHeight = expansionBottomY - laneTop;
+    lanes.push({
+      lane,
+      top: laneTop,
+      height: laneHeight,
+      nodeY,
+    });
+    currentTop += laneHeight;
+
+    if (laneIndex === CENTER_AXIS_AFTER_LANE_INDEX) {
+      centerAxisTop = currentTop;
+      currentTop += CENTER_AXIS_HEIGHT;
+    }
+  }
+
+  const edges: BranchEdgeLayout[] = [];
+  for (const edge of ACADEMIC_MOVEMENT_EDGES) {
+    const source = movementNodeById.get(edge.from);
+    const target = movementNodeById.get(edge.to);
+    if (source === undefined || target === undefined) {
+      continue;
+    }
+    const startX = source.x + MOVEMENT_NODE_RADIUS;
+    const endX = target.x - MOVEMENT_NODE_RADIUS - 4;
+    edges.push({
+      key: `${edge.from}->${edge.to}`,
+      from: edge.from,
+      to: edge.to,
+      path: buildGitBranchPath(startX, source.y, endX, target.y),
+      accentColor: target.accentColor,
+    });
+  }
+
+  return {
+    lanes,
+    centerAxisTop,
+    centerAxisHeight: CENTER_AXIS_HEIGHT,
+    totalHeight: currentTop,
+    movementNodes,
+    edges,
+  };
+};
+
+export const getConnectedMovementIds = (
+  targetId: AcademicMovementId | null
+): ReadonlySet<AcademicMovementId> => {
+  const connected = new Set<AcademicMovementId>();
+  if (targetId === null) {
+    return connected;
+  }
+  connected.add(targetId);
+  for (const edge of ACADEMIC_MOVEMENT_EDGES) {
+    if (edge.from === targetId) {
+      connected.add(edge.to);
+    }
+    if (edge.to === targetId) {
+      connected.add(edge.from);
+    }
+  }
+  return connected;
+};

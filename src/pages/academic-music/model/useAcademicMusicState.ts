@@ -20,7 +20,7 @@ export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
 );
 
 export const useAcademicMusicState = () => {
-  const [viewMode, setViewMode] = useState<AcademicViewMode>('timeline');
+  const [viewMode, setViewMode] = useState<AcademicViewMode>('graph');
   const [grouping, setGrouping] = useState<AcademicGrouping>('country');
   const [search, setSearch] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<AcademicCountry | null>(null);

@@ -1,10 +1,11 @@
 import { Flex, Layout } from 'antd';
 import { createPortal } from 'react-dom';
 
-import { academicComposers } from '@/entities/academic-movements';
+import { academicComposers, academicMovements } from '@/entities/academic-movements';
 import { AppButton, Text } from '@/shared/ui';
 
 import { useAcademicMusicState } from '../model/useAcademicMusicState';
+import AcademicBranchGraph from './AcademicBranchGraph';
 import AcademicComposersGrid from './AcademicComposersGrid';
 import AcademicCriteriaBar from './AcademicCriteriaBar';
 import AcademicDetailDrawer from './AcademicDetailDrawer';
@@ -55,6 +56,16 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
             Reset all criteria
           </AppButton>
         </Flex>
+      );
+    }
+
+    if (viewMode === 'graph') {
+      return (
+        <AcademicBranchGraph
+          movements={academicMovements}
+          filteredComposers={filteredComposers}
+          onSelectComposer={handleOpenComposer}
+        />
       );
     }
 

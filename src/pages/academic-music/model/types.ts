@@ -1,6 +1,6 @@
 import type { AcademicComposer, AcademicMovement } from '@/entities/academic-movements';
 
-export type AcademicViewMode = 'timeline' | 'composers';
+export type AcademicViewMode = 'graph' | 'timeline' | 'composers';
 
 export type AcademicGrouping = 'country' | 'movement' | 'movement-country' | 'country-movement';
 

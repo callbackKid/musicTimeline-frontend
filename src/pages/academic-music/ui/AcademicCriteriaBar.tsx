@@ -101,23 +101,26 @@ const AcademicCriteriaBar = ({
             value={viewMode}
             onChange={onViewModeChange}
             options={[
+              { label: 'Branches', value: 'graph' },
               { label: 'Timeline', value: 'timeline' },
               { label: 'Composers', value: 'composers' },
             ]}
           />
         </Flex>
 
-        <Flex vertical gap={5}>
-          <label htmlFor="academic-grouping" className={styles.controlLabel}>
-            Group by
-          </label>
-          <Select<AcademicGrouping>
-            id="academic-grouping"
-            value={grouping}
-            onChange={onGroupingChange}
-            options={GROUPING_OPTIONS}
-          />
-        </Flex>
+        {viewMode !== 'graph' && (
+          <Flex vertical gap={5}>
+            <label htmlFor="academic-grouping" className={styles.controlLabel}>
+              Group by
+            </label>
+            <Select<AcademicGrouping>
+              id="academic-grouping"
+              value={grouping}
+              onChange={onGroupingChange}
+              options={GROUPING_OPTIONS}
+            />
+          </Flex>
+        )}
 
         <Flex vertical gap={5}>
           <label htmlFor="academic-country" className={styles.controlLabel}>
