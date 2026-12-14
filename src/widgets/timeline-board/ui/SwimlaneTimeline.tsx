@@ -138,6 +138,7 @@ const SwimlaneTimeline = ({
               size="small"
               className={styles.scrollArrowBtn}
               onClick={() => scrollMatrix(-1)}
+              aria-label="Scroll earlier in timeline"
               data-tooltip="Scroll to earlier years"
             >
               ← Earlier
@@ -146,6 +147,7 @@ const SwimlaneTimeline = ({
               size="small"
               className={styles.scrollArrowBtn}
               onClick={() => scrollMatrix(1)}
+              aria-label="Scroll later in timeline"
               data-tooltip="Scroll to later years"
             >
               Later →

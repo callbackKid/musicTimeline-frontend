@@ -126,11 +126,11 @@
   background: var(--bg-row-stripe);
 }
 
-.laneFocused {
+.row.laneFocused {
   background: var(--bg-lane-focused);
 }
 
-.laneRelated {
+.row.laneRelated:not(.laneFocused) {
   background: var(--bg-lane-related);
 }
 
