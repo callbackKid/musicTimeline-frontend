@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import {
   type AcademicComposer,
@@ -20,14 +20,61 @@ export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
   0
 );
 
+const readAcademicQuery = () => {
+  const params = new URLSearchParams(window.location.search);
+  const view = params.get('academic-view');
+  const group = params.get('academic-group');
+  const country = params.get('academic-country');
+  const movement = params.get('academic-movement');
+  return {
+    viewMode: view === 'timeline' || view === 'composers' ? view : 'graph',
+    grouping:
+      group === 'movement' || group === 'movement-country' || group === 'country-movement'
+        ? group
+        : 'country',
+    search: params.get('academic-q') ?? '',
+    country: academicComposers.find((composer) => composer.country === country)?.country ?? null,
+    movement:
+      getMovementsForCountry(academicComposers, null).find((item) => item.id === movement)?.id ??
+      null,
+  } as const;
+};
+
 export const useAcademicMusicState = () => {
-  const [viewMode, setViewMode] = useState<AcademicViewMode>('graph');
-  const [grouping, setGrouping] = useState<AcademicGrouping>('country');
-  const [search, setSearch] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState<AcademicCountry | null>(null);
-  const [selectedMovementId, setSelectedMovementId] = useState<AcademicMovementId | null>(null);
+  const [initial] = useState(readAcademicQuery);
+  const [viewMode, setViewMode] = useState<AcademicViewMode>(initial.viewMode);
+  const [grouping, setGrouping] = useState<AcademicGrouping>(initial.grouping);
+  const [search, setSearch] = useState(initial.search);
+  const [selectedCountry, setSelectedCountry] = useState<AcademicCountry | null>(initial.country);
+  const [selectedMovementId, setSelectedMovementId] = useState<AcademicMovementId | null>(
+    initial.movement
+  );
   const [selectedComposer, setSelectedComposer] = useState<AcademicComposer | null>(null);
   const [highlightedWorkId, setHighlightedWorkId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('tab') === 'jazz') {
+      return;
+    }
+    const filters = {
+      'academic-view': viewMode === 'graph' ? '' : viewMode,
+      'academic-group': grouping === 'country' ? '' : grouping,
+      'academic-q': search.trim(),
+      'academic-country': selectedCountry ?? '',
+      'academic-movement': selectedMovementId ?? '',
+    };
+    for (const [key, value] of Object.entries(filters)) {
+      if (value.length > 0) {
+        url.searchParams.set(key, value);
+      } else {
+        url.searchParams.delete(key);
+      }
+    }
+    if (url.href !== window.location.href) {
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }, [viewMode, grouping, search, selectedCountry, selectedMovementId]);
 
   const availableCountries = useMemo(
     () => getCountriesForMovement(academicComposers, selectedMovementId),
