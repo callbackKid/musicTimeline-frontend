@@ -144,6 +144,7 @@ const TimelinePage = ({ filtersContainer, headerContainer }: TimelinePageProps) 
             yearStart={filters.yearStart}
             yearEnd={filters.yearEnd}
             activeYear={activeYear}
+            disableEmptyYears={groupBy === 'chronological' && orientation === 'vertical'}
             onJumpToYear={handleJumpToYear}
           />,
           headerContainer
