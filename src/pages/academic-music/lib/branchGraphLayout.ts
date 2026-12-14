@@ -13,9 +13,9 @@ import {
 
 export const GRAPH_LABEL_WIDTH = 176;
 export const GRAPH_BASE_TRACK_WIDTH = 1280;
-const GRAPH_START_YEAR = 1880;
+const GRAPH_START_YEAR = 1780;
 const GRAPH_END_YEAR = 2026;
-const AXIS_STEP_CANDIDATES = [1, 2, 5, 10] as const;
+const AXIS_STEP_CANDIDATES = [1, 2, 5, 10, 20, 50] as const;
 const MIN_AXIS_TICK_GAP_PX = 44; // Minimum spacing so 4-digit year labels never collide.
 
 export type GraphAxisMark = {
@@ -32,9 +32,7 @@ const CENTER_AXIS_AFTER_LANE_INDEX = 3;
 const MIN_MOVEMENT_GAP_PX = 156; // Includes the caption and horizontal spacing.
 const MOVEMENT_ROW_HEIGHT = 56; // Leaves clearance below the circle for its caption.
 const COMPOSER_ROW_HEIGHT = 44;
-const COMPOSER_BRANCH_OFFSET_PX = 108;
 const WORK_ROW_HEIGHT = 34;
-const WORK_BRANCH_OFFSET_PX = 96;
 const EXPANSION_TOP_GAP = 32;
 const EXPANSION_BOTTOM_GAP = 14;
 const MOVEMENT_NODE_RADIUS = 13;
@@ -116,7 +114,7 @@ export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
   const pixelsPerYear = usableWidth / (GRAPH_END_YEAR - GRAPH_START_YEAR);
   const step =
     AXIS_STEP_CANDIDATES.find((candidate) => candidate * pixelsPerYear >= MIN_AXIS_TICK_GAP_PX) ??
-    10;
+    50;
 
   const marks: GraphAxisMark[] = [];
   for (let year = GRAPH_START_YEAR; year <= GRAPH_END_YEAR; year += step) {
@@ -243,10 +241,7 @@ export const computeBranchGraphLayout = (options: {
           const composerKey = `${item.movement.id}:${composer.id}`;
           const works = getComposerWorksForMovement(composer, item.movement.id);
           const earliestWorkYear = works[0]?.year ?? composer.born;
-          const composerX = Math.max(
-            item.x + COMPOSER_BRANCH_OFFSET_PX,
-            getGraphYearX(earliestWorkYear, trackWidthPx)
-          );
+          const composerX = getGraphYearX(earliestWorkYear, trackWidthPx);
           const composerY = nextExpansionY + Math.round(COMPOSER_ROW_HEIGHT / 2);
           nextExpansionY += COMPOSER_ROW_HEIGHT;
 
@@ -255,10 +250,7 @@ export const computeBranchGraphLayout = (options: {
 
           if (isComposerExpanded) {
             for (const work of works) {
-              const workX = Math.max(
-                composerX + WORK_BRANCH_OFFSET_PX,
-                getGraphYearX(work.year, trackWidthPx)
-              );
+              const workX = getGraphYearX(work.year, trackWidthPx);
               const workY = nextExpansionY + Math.round(WORK_ROW_HEIGHT / 2);
               nextExpansionY += WORK_ROW_HEIGHT;
 
