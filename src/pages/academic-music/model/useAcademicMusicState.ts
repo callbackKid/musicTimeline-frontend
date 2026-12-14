@@ -45,19 +45,20 @@ export const useAcademicMusicState = () => {
         search,
         selectedCountry,
         selectedMovementId,
-      }),
+      }).map((composer) => ({
+        ...composer,
+        works:
+          selectedMovementId === null
+            ? composer.works
+            : composer.works.filter((work) => workBelongsToMovement(work, selectedMovementId)),
+      })),
     [search, selectedCountry, selectedMovementId]
   );
 
-  const isGroupedByMovement = grouping !== 'country';
-  const groupedMovementId = isGroupedByMovement ? selectedMovementId : null;
-
-  const filteredWorksCount = useMemo(() => {
-    const works = filteredComposers.flatMap((composer) => composer.works);
-    return groupedMovementId === null
-      ? works.length
-      : works.filter((work) => workBelongsToMovement(work, groupedMovementId)).length;
-  }, [filteredComposers, groupedMovementId]);
+  const filteredWorksCount = useMemo(
+    () => filteredComposers.reduce((total, composer) => total + composer.works.length, 0),
+    [filteredComposers]
+  );
 
   const filteredMovements = useMemo(() => {
     const activeMovementIds = new Set(
@@ -72,9 +73,9 @@ export const useAcademicMusicState = () => {
         filteredComposers,
         filteredMovements,
         grouping,
-        groupedMovementId
+        selectedMovementId
       ),
-    [filteredComposers, filteredMovements, grouping, groupedMovementId]
+    [filteredComposers, filteredMovements, grouping, selectedMovementId]
   );
 
   const hasActiveFilters =
@@ -112,7 +113,7 @@ export const useAcademicMusicState = () => {
   };
 
   const handleOpenComposer = (composer: AcademicComposer, workId: string | null = null) => {
-    setSelectedComposer(composer);
+    setSelectedComposer(academicComposers.find((item) => item.id === composer.id) ?? composer);
     setHighlightedWorkId(workId);
   };
 

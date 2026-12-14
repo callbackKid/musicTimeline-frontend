@@ -63,7 +63,11 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
     if (viewMode === 'graph') {
       return (
         <AcademicBranchGraph
-          movements={academicMovements}
+          movements={
+            selectedMovementId === null
+              ? academicMovements
+              : academicMovements.filter((movement) => movement.id === selectedMovementId)
+          }
           filteredComposers={filteredComposers}
           onSelectComposer={handleOpenComposer}
         />

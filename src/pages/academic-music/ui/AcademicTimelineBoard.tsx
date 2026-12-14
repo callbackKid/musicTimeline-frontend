@@ -68,6 +68,9 @@ const AcademicTimelineBoard = ({
       movement === undefined
         ? composer.works
         : composer.works.filter((work) => workBelongsToMovement(work, movement.id));
+    if (works.length === 0) {
+      return null;
+    }
     const shortLabels = works.map((work) => shortenWorkLabel(work.title));
     const { topPositionsPx, rowHeightPx } = computeWorkPinLayout(
       works.map((work, index) => ({
