@@ -196,24 +196,26 @@ const AcademicBranchGraph = ({
             className={styles.laneColumn}
             style={{ height: `${layout.totalHeight}px`, width: labelWidth }}
           >
-            {layout.lanes.map(({ lane, top, height }) => (
-              <div
-                key={lane.id}
-                className={styles.laneLabelCell}
-                style={{ top: `${top}px`, height: `${height}px` }}
-              >
-                <span
-                  className={styles.lanePill}
-                  style={{
-                    color: lane.accentColor,
-                    backgroundColor: lane.accentSoftBg,
-                    borderColor: lane.accentBorder,
-                  }}
+            {layout.lanes
+              .filter(({ lane }) => lane.id !== 'soviet')
+              .map(({ lane, top, height }) => (
+                <div
+                  key={lane.id}
+                  className={styles.laneLabelCell}
+                  style={{ top: `${top}px`, height: `${height}px` }}
                 >
-                  {lane.label}
-                </span>
-              </div>
-            ))}
+                  <span
+                    className={styles.lanePill}
+                    style={{
+                      color: lane.accentColor,
+                      backgroundColor: lane.accentSoftBg,
+                      borderColor: lane.accentBorder,
+                    }}
+                  >
+                    {lane.label}
+                  </span>
+                </div>
+              ))}
             <div
               className={styles.axisCornerCell}
               style={{
