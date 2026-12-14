@@ -1,5 +1,5 @@
 import { Flex } from 'antd';
-import { type KeyboardEvent, type ReactNode, useEffect } from 'react';
+import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef } from 'react';
 
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
@@ -17,6 +17,7 @@ type AppSidebarProps = {
   activeTab: ArchiveTab;
   onTabChange: (tab: ArchiveTab) => void;
   isExpanded: boolean;
+  isModal: boolean;
   onClose: () => void;
   children: ReactNode;
 };
@@ -26,30 +27,65 @@ const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
   { id: 'jazz', label: 'Jazz', period: '1955–1981' },
 ];
 
-const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
+const FOCUSABLE_SELECTOR = 'a[href], button, input, select, textarea, [tabindex]';
 
 const AppSidebar = ({
   sidebarId,
   activeTab,
   onTabChange,
   isExpanded,
+  isModal,
   onClose,
   children,
 }: AppSidebarProps) => {
-  useEffect(() => {
-    if (!isExpanded) {
+  const sidebarRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const sidebar = sidebarRef.current;
+    if (!isModal || sidebar === null) {
       return;
     }
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    sidebar.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape' && window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
+      if (event.defaultPrevented) {
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== 'Tab') {
+        return;
+      }
+
+      const focusable = Array.from(
+        sidebar.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter(
+        (node) =>
+          node.tabIndex >= 0 &&
+          !node.matches(':disabled, [aria-disabled="true"]') &&
+          node.getClientRects().length > 0
+      );
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      const focused = document.activeElement;
+      if (!sidebar.contains(focused) || (event.shiftKey ? focused === first : focused === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isExpanded, onClose]);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isModal, onClose]);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     let nextTab: ArchiveTab;
@@ -75,9 +111,12 @@ const AppSidebar = ({
 
   return (
     <>
-      {isExpanded && <div className={styles.backdrop} onClick={onClose} aria-hidden="true" />}
+      {isModal && <div className={styles.backdrop} onClick={onClose} aria-hidden="true" />}
       <aside
         id={sidebarId}
+        ref={sidebarRef}
+        role={isModal ? 'dialog' : undefined}
+        aria-modal={isModal || undefined}
         className={styles.sidebar}
         data-expanded={isExpanded}
         aria-label="Archive navigation and filters"
@@ -85,6 +124,13 @@ const AppSidebar = ({
         inert={!isExpanded}
       >
         <div className={styles.sidebarInner}>
+          {isModal && (
+            <div className={styles.modalActions}>
+              <AppButton size="small" onClick={onClose}>
+                Close filters
+              </AppButton>
+            </div>
+          )}
           <nav className={styles.navigation} aria-label="Archive sections">
             <Flex
               gap={4}

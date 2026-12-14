@@ -32,6 +32,15 @@
   background: var(--bg-surface);
 }
 
+.modalActions {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 10px;
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
 .navigation {
   flex-shrink: 0;
   padding: 8px 10px;

@@ -1,5 +1,15 @@
 import { ConfigProvider, Flex } from 'antd';
-import { Activity, lazy, Suspense, useCallback, useId, useLayoutEffect, useState } from 'react';
+import {
+  Activity,
+  lazy,
+  Suspense,
+  useCallback,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import { TIMELINE_QUERY_KEYS } from '@/features/timeline-filters';
 import { TimelinePage } from '@/pages/timeline';
@@ -27,6 +37,14 @@ import styles from './App.module.css';
 const SIDEBAR_STORAGE_KEY = 'music-timeline:sidebar-open';
 const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
 
+const isMobileViewport = (): boolean => window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+
+const subscribeToViewport = (listener: () => void): (() => void) => {
+  const query = window.matchMedia(MOBILE_MEDIA_QUERY);
+  query.addEventListener('change', listener);
+  return () => query.removeEventListener('change', listener);
+};
+
 const AcademicMusicPage = lazy(async () => {
   const { AcademicMusicPage } = await import('@/pages/academic-music');
   return { default: AcademicMusicPage };
@@ -46,7 +64,7 @@ const readInitialTab = (): ArchiveTab => {
 };
 
 const readInitialSidebarExpanded = (): boolean => {
-  if (window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
+  if (isMobileViewport()) {
     return false;
   }
   const stored = load(SIDEBAR_STORAGE_KEY);
@@ -62,9 +80,12 @@ const readInitialSidebarExpanded = (): boolean => {
 const App = () => {
   const theme = useTheme();
   const sidebarId = useId();
+  const sidebarToggleRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
+  const isMobile = useSyncExternalStore(subscribeToViewport, isMobileViewport);
   const [activeTab, setActiveTab] = useState<ArchiveTab>(() => readInitialTab());
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([activeTab]));
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(readInitialSidebarExpanded);
+  const isSidebarModal = isMobile && isSidebarExpanded;
   const [jazzFiltersContainer, setJazzFiltersContainer] = useState<HTMLDivElement | null>(null);
   const [jazzHeaderContainer, setJazzHeaderContainer] = useState<HTMLDivElement | null>(null);
   const [academicFiltersContainer, setAcademicFiltersContainer] = useState<HTMLDivElement | null>(
@@ -96,7 +117,7 @@ const App = () => {
 
   const setSidebarOpen = useCallback((nextOpen: boolean) => {
     setIsSidebarExpanded(nextOpen);
-    if (!window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
+    if (!isMobileViewport()) {
       save(SIDEBAR_STORAGE_KEY, String(nextOpen));
     }
   }, []);
@@ -105,6 +126,13 @@ const App = () => {
     setSidebarOpen(!isSidebarExpanded);
   }, [isSidebarExpanded, setSidebarOpen]);
 
+  const handleCloseSidebar = useCallback(() => {
+    setSidebarOpen(false);
+    if (isMobileViewport()) {
+      window.requestAnimationFrame(() => sidebarToggleRef.current?.focus());
+    }
+  }, [setSidebarOpen]);
+
   const sidebarToggleLabel = isSidebarExpanded ? 'Hide sidebar' : 'Show sidebar and filters';
   const nextThemeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
 
@@ -112,9 +140,10 @@ const App = () => {
     <ConfigProvider theme={getAntdTheme(theme)}>
       <ErrorBoundary>
         <div className={styles.appShell}>
-          <header className={styles.pageHeader}>
+          <header className={styles.pageHeader} inert={isSidebarModal}>
             <div className={styles.pageHeaderInner}>
               <AppButton
+                ref={sidebarToggleRef}
                 className={styles.sidebarToggleBtn}
                 aria-controls={sidebarId}
                 aria-expanded={isSidebarExpanded}
@@ -175,13 +204,14 @@ const App = () => {
               activeTab={activeTab}
               onTabChange={handleTabChange}
               isExpanded={isSidebarExpanded}
-              onClose={() => setSidebarOpen(false)}
+              isModal={isSidebarModal}
+              onClose={handleCloseSidebar}
             >
               <div ref={setJazzFiltersContainer} hidden={activeTab !== 'jazz'} />
               <div ref={setAcademicFiltersContainer} hidden={activeTab !== 'academic'} />
             </AppSidebar>
 
-            <div className={styles.archiveContent}>
+            <div className={styles.archiveContent} inert={isSidebarModal}>
               <section
                 className={styles.archivePanel}
                 id={getArchivePanelId('jazz')}
