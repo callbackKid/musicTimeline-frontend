@@ -27,6 +27,10 @@ const GRAPH_START_YEAR =
 const GRAPH_END_YEAR =
   (catalogYears.length === 0 ? EMPTY_CATALOG_YEAR : Math.max(...catalogYears)) +
   CATALOG_YEAR_PADDING;
+const MOVEMENT_EDGE_YEARS: Partial<Record<AcademicMovementId, number>> = {
+  'late-romanticism': GRAPH_START_YEAR,
+  'new-complexity': GRAPH_END_YEAR,
+};
 const AXIS_STEP_CANDIDATES = [1, 2, 5, 10, 20, 50] as const;
 const MIN_AXIS_TICK_GAP_PX = 44; // Minimum spacing so 4-digit year labels never collide.
 
@@ -92,7 +96,7 @@ export type BranchMovementNode = {
   composers: AcademicComposer[];
   isExpanded: boolean;
   isMatched: boolean;
-  startsOutsideRange: boolean;
+  isStartYearOffset: boolean;
   x: number;
   y: number;
   accentColor: string;
@@ -128,9 +132,15 @@ export type BranchGraphLayout = {
 const getGraphUsableWidth = (trackWidthPx: number): number =>
   Math.max(300, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
 
+const clampGraphYear = (year: number): number =>
+  Math.min(Math.max(year, GRAPH_START_YEAR), GRAPH_END_YEAR);
+
+const getMovementPlotYear = (movement: AcademicMovement): number =>
+  clampGraphYear(MOVEMENT_EDGE_YEARS[movement.id] ?? movement.startYear);
+
 export const getGraphYearX = (year: number, trackWidthPx: number): number => {
   const usableWidth = getGraphUsableWidth(trackWidthPx);
-  const clamped = Math.min(Math.max(year, GRAPH_START_YEAR), GRAPH_END_YEAR);
+  const clamped = clampGraphYear(year);
   const ratio = (clamped - GRAPH_START_YEAR) / (GRAPH_END_YEAR - GRAPH_START_YEAR);
   return Math.round(TRACK_PADDING_LEFT + ratio * usableWidth);
 };
@@ -387,7 +397,7 @@ export const computeBranchGraphLayout = (options: {
 
     const laneMovements = (movementsByLane.get(lane.id) ?? [])
       .slice()
-      .sort((a, b) => a.startYear - b.startYear);
+      .sort((a, b) => getMovementPlotYear(a) - getMovementPlotYear(b));
 
     const laneTop = currentTop;
     const nodeY = laneTop + LANE_TOP_PADDING;
@@ -401,7 +411,7 @@ export const computeBranchGraphLayout = (options: {
     }> = [];
 
     for (const movement of laneMovements) {
-      const nodeX = getGraphYearX(movement.startYear, trackWidthPx);
+      const nodeX = getGraphYearX(getMovementPlotYear(movement), trackWidthPx);
       const availableRow = lastXByRow.findIndex((lastX) => nodeX - lastX >= MIN_MOVEMENT_GAP_PX);
       const row = availableRow === -1 ? lastXByRow.length : availableRow;
       lastXByRow[row] = nodeX;
@@ -498,8 +508,7 @@ export const computeBranchGraphLayout = (options: {
         composers: item.composers,
         isExpanded: item.isExpanded,
         isMatched: item.composers.length > 0,
-        startsOutsideRange:
-          item.movement.startYear < GRAPH_START_YEAR || item.movement.startYear > GRAPH_END_YEAR,
+        isStartYearOffset: getMovementPlotYear(item.movement) !== item.movement.startYear,
         x: item.x,
         y: item.y,
         accentColor: lane.accentColor,

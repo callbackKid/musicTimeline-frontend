@@ -41,8 +41,8 @@ const BranchGraphNodes = ({
 }: BranchGraphNodesProps) => (
   <>
     {movementNodes.map((node) => {
-      const clippedDate = node.startsOutsideRange
-        ? ` · Started in ${node.movement.startYear}, outside this view`
+      const clippedDate = node.isStartYearOffset
+        ? ` · Started in ${node.movement.startYear}, shown at the edge of this view`
         : '';
       const isDimmed =
         node.isMatched && hoveredMovementId !== null && !connectedMovementIds.has(node.movement.id);
