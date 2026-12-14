@@ -15,6 +15,10 @@ export type AcademicWork = {
   title: string;
   year: number;
   movementId: AcademicMovementId;
+  relatedMovementIds?: AcademicMovementId[];
+  dateLabel?: string;
+  genre?: string;
+  reference?: string;
   note?: string;
   youtubeUrl?: string;
   spotifyUrl?: string;

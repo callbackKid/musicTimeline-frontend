@@ -7,6 +7,7 @@ import {
   type AcademicMovement,
   formatLifespan,
   getMovementById,
+  workBelongsToMovement,
 } from '@/entities/academic-movements';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
@@ -63,7 +64,7 @@ const AcademicTimelineBoard = ({
     const works =
       movement === undefined
         ? composer.works
-        : composer.works.filter((work) => work.movementId === movement.id);
+        : composer.works.filter((work) => workBelongsToMovement(work, movement.id));
     const shortLabels = works.map((work) => shortenWorkLabel(work.title));
     const { topPositionsPx, rowHeightPx } = computeWorkPinLayout(
       works.map((work, index) => ({
@@ -136,8 +137,8 @@ const AcademicTimelineBoard = ({
                   borderColor: workMovement.accentColor,
                 }}
                 onClick={() => onSelectComposer(composer, work.id)}
-                aria-label={`${composer.name} — ${work.title} (${work.year})`}
-                data-tooltip={`${work.year} · ${work.title} — Click to open & listen`}
+                aria-label={`${composer.name} — ${work.title} (${work.dateLabel ?? work.year})`}
+                data-tooltip={`${work.dateLabel ?? work.year} · ${work.title} — Click to open & listen`}
               >
                 <span
                   className={styles.workPinDot}
@@ -145,7 +146,7 @@ const AcademicTimelineBoard = ({
                   aria-hidden="true"
                 />
                 <Text variant="mono" className={styles.workPinYear}>
-                  {work.year}
+                  {work.dateLabel ?? work.year}
                 </Text>
                 <Text variant="inherit" className={styles.workPinText}>
                   {shortLabel}

@@ -63,14 +63,14 @@ const AcademicCriteriaBar = ({
       <Flex vertical gap={8}>
         <Flex vertical gap={5}>
           <label htmlFor="academic-search" className={styles.controlLabel}>
-            Search composers & works
+            Search the academic catalog
           </label>
           <Input
             id="academic-search"
             type="search"
             allowClear
             prefix={<IconSearch className={styles.searchIcon} />}
-            placeholder="Shostakovich, quartet, symphony…"
+            placeholder="Composer, work, genre, or connection…"
             value={search}
             onChange={(event) => {
               onSearchChange(event.target.value);

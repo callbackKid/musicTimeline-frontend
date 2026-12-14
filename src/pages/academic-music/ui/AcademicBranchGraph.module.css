@@ -245,6 +245,9 @@
 }
 
 .movementCaption {
+  max-width: 144px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   position: absolute;
   top: 29px;
   left: 50%;

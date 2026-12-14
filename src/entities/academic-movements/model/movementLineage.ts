@@ -54,6 +54,10 @@ export const ACADEMIC_BRANCH_LANES: readonly AcademicBranchLane[] = [
 ] as const;
 
 export const MOVEMENT_BRANCH_LANE: Record<AcademicMovementId, AcademicBranchLaneId> = {
+  futurism: 'timbral',
+  'microtonal-music': 'timbral',
+  'new-objectivity': 'core',
+  fluxus: 'experimental',
   'classical-foundation': 'core',
   'late-romanticism': 'core',
   'early-modernism': 'core',
@@ -117,5 +121,11 @@ export const ACADEMIC_MOVEMENT_EDGES: readonly AcademicMovementEdge[] = [
   { from: 'aleatoric-and-experimental', to: 'multimedia-and-performance-art' },
   { from: 'minimalism-and-postminimalism', to: 'neo-romanticism' },
   { from: 'spiritual-music-and-tintinnabuli', to: 'neo-romanticism' },
+  { from: 'early-modernism', to: 'futurism' },
+  { from: 'futurism', to: 'musique-concrete-and-early-electronic' },
+  { from: 'early-modernism', to: 'new-objectivity' },
+  { from: 'microtonal-music', to: 'spectral-music' },
+  { from: 'aleatoric-and-experimental', to: 'fluxus' },
+  { from: 'fluxus', to: 'multimedia-and-performance-art' },
   { from: 'computer-music', to: 'spectral-music' },
 ];

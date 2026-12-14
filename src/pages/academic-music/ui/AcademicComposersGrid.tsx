@@ -6,6 +6,7 @@ import {
   type AcademicMovement,
   formatLifespan,
   getMovementById,
+  workBelongsToMovement,
 } from '@/entities/academic-movements';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
 
@@ -31,6 +32,10 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
     <div className={styles.cardsGrid}>
       {composers.map((composer) => {
         const cardMovement = movement ?? getMovementById(composer.primaryMovementId);
+        const works =
+          movement === undefined
+            ? composer.works
+            : composer.works.filter((work) => workBelongsToMovement(work, movement.id));
         return (
           <Card
             key={composer.id}
@@ -63,7 +68,7 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
             </AppButton>
 
             <Flex vertical gap={6} className={styles.cardWorkList}>
-              {composer.works.map((work) => (
+              {works.map((work) => (
                 <Flex
                   key={work.id}
                   align="center"
@@ -79,7 +84,7 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
                     }}
                   >
                     <Text variant="mono" className={styles.cardWorkYear}>
-                      {work.year}
+                      {work.dateLabel ?? work.year}
                     </Text>
                     <Text variant="inherit" className={styles.cardWorkTitle}>
                       {work.title}

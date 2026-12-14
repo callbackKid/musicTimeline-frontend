@@ -1,3 +1,4 @@
+import { academicConnections } from '../model/academicConnections';
 import { academicMovements } from '../model/academicMovements';
 import { ALL_ACADEMIC_COUNTRIES } from '../model/constants';
 import type {
@@ -5,6 +6,7 @@ import type {
   AcademicCountry,
   AcademicMovement,
   AcademicMovementId,
+  AcademicWork,
 } from '../model/types';
 
 const movementsById = new Map<AcademicMovementId, AcademicMovement>(
@@ -60,6 +62,20 @@ export const getCountriesForMovement = (
 export const formatLifespan = (born: number, died?: number): string =>
   died !== undefined ? `${born}–${died}` : `b. ${born}`;
 
+export const workBelongsToMovement = (
+  work: AcademicWork,
+  movementId: AcademicMovementId
+): boolean =>
+  work.movementId === movementId || work.relatedMovementIds?.includes(movementId) === true;
+
+const normalizeSearchText = (value: string): string =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Mark}/gu, '')
+    .replace(/[’′]/gu, "'")
+    .replace(/[”″]/gu, '"');
+
 export const filterAcademicComposers = (
   composers: readonly AcademicComposer[],
   options: {
@@ -68,7 +84,18 @@ export const filterAcademicComposers = (
     selectedMovementId: AcademicMovementId | null;
   }
 ): AcademicComposer[] => {
-  const normalizedSearch = options.search.trim().toLowerCase();
+  const normalizedSearch = normalizeSearchText(options.search.trim());
+  const connectedComposerIds = new Set(
+    normalizedSearch.length === 0
+      ? []
+      : academicConnections
+          .filter((connection) =>
+            [connection.title, connection.detail].some((value) =>
+              normalizeSearchText(value).includes(normalizedSearch)
+            )
+          )
+          .flatMap((connection) => connection.composerIds)
+  );
 
   return composers.filter((composer) => {
     if (options.selectedCountry !== null && composer.country !== options.selectedCountry) {
@@ -83,12 +110,19 @@ export const filterAcademicComposers = (
     }
 
     if (normalizedSearch.length > 0) {
-      const matchesName = composer.name.toLowerCase().includes(normalizedSearch);
-      const matchesWork = composer.works.some((work) =>
-        work.title.toLowerCase().includes(normalizedSearch)
+      const matchesProfile = [composer.name, composer.summary].some((value) =>
+        normalizeSearchText(value).includes(normalizedSearch)
+      );
+      const matchesWork = composer.works.some(
+        (work) =>
+          (options.selectedMovementId === null ||
+            workBelongsToMovement(work, options.selectedMovementId)) &&
+          [work.title, work.genre, work.note].some(
+            (value) => value !== undefined && normalizeSearchText(value).includes(normalizedSearch)
+          )
       );
 
-      if (!matchesName && !matchesWork) {
+      if (!matchesProfile && !matchesWork && !connectedComposerIds.has(composer.id)) {
         return false;
       }
     }

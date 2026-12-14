@@ -92,10 +92,20 @@ const BranchGraphNodes = ({
                   )}
                   style={{ borderColor: node.accentColor }}
                   onClick={() => {
-                    onToggleComposer(composerNode.key);
+                    if (composerNode.works.length === 0) {
+                      onSelectComposer(composerNode.composer);
+                    } else {
+                      onToggleComposer(composerNode.key);
+                    }
                   }}
-                  aria-expanded={composerNode.isExpanded}
-                  data-tooltip={`${composerNode.composer.name} (${composerNode.composer.country}) · ${composerNode.works.length} works — Click to ${composerNode.isExpanded ? 'collapse' : 'branch works'}`}
+                  aria-expanded={
+                    composerNode.works.length > 0 ? composerNode.isExpanded : undefined
+                  }
+                  data-tooltip={
+                    composerNode.works.length === 0
+                      ? `Open dossier for ${composerNode.composer.name}`
+                      : `${composerNode.composer.name} (${composerNode.composer.country}) · ${composerNode.works.length} works — Click to ${composerNode.isExpanded ? 'collapse' : 'branch works'}`
+                  }
                 >
                   <span
                     className={styles.composerDot}
@@ -135,8 +145,8 @@ const BranchGraphNodes = ({
                   onClick={() => {
                     onSelectComposer(workNode.composer, workNode.work.id);
                   }}
-                  aria-label={`${workNode.composer.name} — ${workNode.work.title} (${workNode.work.year})`}
-                  data-tooltip={`${workNode.work.year} · ${workNode.work.title} — Click to open & listen`}
+                  aria-label={`${workNode.composer.name} — ${workNode.work.title} (${workNode.work.dateLabel ?? workNode.work.year})`}
+                  data-tooltip={`${workNode.work.dateLabel ?? workNode.work.year} · ${workNode.work.title} — Click to open & listen`}
                 >
                   <span
                     className={styles.workDot}
@@ -144,7 +154,7 @@ const BranchGraphNodes = ({
                     aria-hidden="true"
                   />
                   <Text variant="mono" className={styles.workYear}>
-                    {workNode.work.year}
+                    {workNode.work.dateLabel ?? workNode.work.year}
                   </Text>
                   <Text variant="inherit" className={styles.workTitle}>
                     {workNode.work.title}

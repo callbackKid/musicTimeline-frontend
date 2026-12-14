@@ -54,6 +54,19 @@ export const academicMovements: readonly AcademicMovement[] = [
     accentBorder: 'var(--genre-hard-bop-border)',
   },
   {
+    id: 'microtonal-music',
+    name: 'Microtonal Music',
+    period: 'Early 20th century onward',
+    startYear: 1900,
+    endYear: 2020,
+    era: 'late-19th-early-20th',
+    characteristics:
+      'Intervals smaller than a semitone and tuning systems outside twelve-tone equal temperament offer different paths to pitch. Wyschnegradsky wrote for quarter-tone pianos. Partch built instruments for just intonation.',
+    accentColor: 'var(--genre-modal)',
+    accentSoftBg: 'var(--genre-modal-bg)',
+    accentBorder: 'var(--genre-modal-border)',
+  },
+  {
     id: 'folk-influenced-modernism',
     name: 'Folk-Influenced Modernism',
     period: 'First half of the 20th century',
@@ -106,6 +119,19 @@ export const academicMovements: readonly AcademicMovement[] = [
     accentBorder: 'var(--genre-big-band-border)',
   },
   {
+    id: 'futurism',
+    name: 'Italian Futurism',
+    period: '1910s–1920s',
+    startYear: 1913,
+    endYear: 1929,
+    era: 'late-19th-early-20th',
+    characteristics:
+      'Russolo’s intonarumori gave performers control of mechanical noises. His Awakening of a City brings the sounds of modern urban life into a composed performance.',
+    accentColor: 'var(--genre-hard-bop)',
+    accentSoftBg: 'var(--genre-hard-bop-bg)',
+    accentBorder: 'var(--genre-hard-bop-border)',
+  },
+  {
     id: 'early-soviet-avant-garde',
     name: 'Early Soviet Avant-Garde',
     period: '1920s to the early 1930s',
@@ -130,6 +156,19 @@ export const academicMovements: readonly AcademicMovement[] = [
     accentColor: 'var(--genre-cool)',
     accentSoftBg: 'var(--genre-cool-bg)',
     accentBorder: 'var(--genre-cool-border)',
+  },
+  {
+    id: 'new-objectivity',
+    name: 'New Objectivity (Neue Sachlichkeit)',
+    period: 'Weimar Republic, especially the 1920s',
+    startYear: 1920,
+    endYear: 1933,
+    era: 'interwar-mid-century',
+    characteristics:
+      'Composers in Weimar Germany wrote for radio, theatre, schools, and amateur players. Zeitoper brought contemporary life onto the opera stage. Gebrauchsmusik emphasized the occasions and people for whom a piece was written.',
+    accentColor: 'var(--genre-big-band)',
+    accentSoftBg: 'var(--genre-big-band-bg)',
+    accentBorder: 'var(--genre-big-band-border)',
   },
   {
     id: 'soviet-classical-music',
@@ -247,6 +286,19 @@ export const academicMovements: readonly AcademicMovement[] = [
     accentColor: 'var(--genre-fusion)',
     accentSoftBg: 'var(--genre-fusion-bg)',
     accentBorder: 'var(--genre-fusion-border)',
+  },
+  {
+    id: 'fluxus',
+    name: 'Fluxus',
+    period: 'Early 1960s–1970s, with roots in late-1950s event scores',
+    startYear: 1959,
+    endYear: 1979,
+    era: 'postwar-avant-garde',
+    characteristics:
+      'An international network across music, performance, and visual art. George Brecht and Takehisa Kosugi used brief event scores that could be realized with everyday objects and actions.',
+    accentColor: 'var(--genre-funk)',
+    accentSoftBg: 'var(--genre-funk-bg)',
+    accentBorder: 'var(--genre-funk-border)',
   },
   {
     id: 'computer-music',

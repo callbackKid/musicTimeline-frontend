@@ -5,7 +5,9 @@ export {
   getMovementById,
   getMovementsForCountry,
   getRelatedComposersByMovement,
+  workBelongsToMovement,
 } from './lib/catalog';
+export { academicConnections } from './model/academicConnections';
 export { academicComposers } from './model/academicComposers';
 export { academicMovements } from './model/academicMovements';
 export { ACADEMIC_TIMELINE_MARKS } from './model/constants';

@@ -8,6 +8,7 @@ import {
   type AcademicMovementId,
   type AcademicWork,
   MOVEMENT_BRANCH_LANE,
+  workBelongsToMovement,
 } from '@/entities/academic-movements';
 
 export const GRAPH_LABEL_WIDTH = 176;
@@ -24,7 +25,8 @@ const LANE_TOP_PADDING = 46;
 const LANE_BOTTOM_PADDING = 44;
 const CENTER_AXIS_HEIGHT = 38;
 const CENTER_AXIS_AFTER_LANE_INDEX = 1;
-const MIN_MOVEMENT_GAP_PX = 128;
+const MIN_MOVEMENT_GAP_PX = 156; // Includes the caption and horizontal spacing.
+const MOVEMENT_ROW_HEIGHT = 56; // Leaves clearance below the circle for its caption.
 const COMPOSER_ROW_HEIGHT = 44;
 const COMPOSER_BRANCH_OFFSET_PX = 108;
 const WORK_ROW_HEIGHT = 34;
@@ -113,22 +115,13 @@ export const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: numbe
   return `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
 };
 
-const getMovementAnchorYear = (movement: AcademicMovement): number => {
-  if (movement.id === 'classical-foundation') {
-    return 1882;
-  }
-  if (movement.id === 'late-romanticism') {
-    return 1891;
-  }
-  return Math.max(movement.startYear, 1894);
-};
-
 const getComposerWorksForMovement = (
   composer: AcademicComposer,
   movementId: AcademicMovementId
 ): AcademicWork[] => {
-  const matching = composer.works.filter((work) => work.movementId === movementId);
-  return (matching.length > 0 ? matching : composer.works).slice().sort((a, b) => a.year - b.year);
+  return composer.works
+    .filter((work) => workBelongsToMovement(work, movementId))
+    .sort((a, b) => a.year - b.year);
 };
 
 export const computeBranchGraphLayout = (options: {
@@ -180,24 +173,24 @@ export const computeBranchGraphLayout = (options: {
 
     const laneMovements = (movementsByLane.get(lane.id) ?? [])
       .slice()
-      .sort((a, b) => getMovementAnchorYear(a) - getMovementAnchorYear(b));
+      .sort((a, b) => a.startYear - b.startYear);
 
     const laneTop = currentTop;
     const nodeY = laneTop + LANE_TOP_PADDING;
-    let expansionBottomY = nodeY + LANE_BOTTOM_PADDING;
-
-    let previousNodeX = -Infinity;
+    const lastXByRow: number[] = [];
     const placedMovements: Array<{
       movement: AcademicMovement;
       x: number;
+      y: number;
       composers: AcademicComposer[];
       isExpanded: boolean;
     }> = [];
 
     for (const movement of laneMovements) {
-      const baseX = getGraphYearX(getMovementAnchorYear(movement), trackWidthPx);
-      const nodeX = Math.max(baseX, previousNodeX + MIN_MOVEMENT_GAP_PX);
-      previousNodeX = nodeX;
+      const nodeX = getGraphYearX(movement.startYear, trackWidthPx);
+      const availableRow = lastXByRow.findIndex((lastX) => nodeX - lastX >= MIN_MOVEMENT_GAP_PX);
+      const row = availableRow === -1 ? lastXByRow.length : availableRow;
+      lastXByRow[row] = nodeX;
 
       const movementComposers = (composersByMovement.get(movement.id) ?? [])
         .slice()
@@ -211,12 +204,15 @@ export const computeBranchGraphLayout = (options: {
       placedMovements.push({
         movement,
         x: nodeX,
+        y: nodeY + row * MOVEMENT_ROW_HEIGHT,
         composers: movementComposers,
         isExpanded,
       });
     }
 
-    let nextExpansionY = nodeY + EXPANSION_TOP_GAP;
+    const lastMovementY = nodeY + Math.max(0, lastXByRow.length - 1) * MOVEMENT_ROW_HEIGHT;
+    let expansionBottomY = lastMovementY + LANE_BOTTOM_PADDING;
+    let nextExpansionY = lastMovementY + EXPANSION_TOP_GAP;
 
     for (const item of placedMovements) {
       const composerNodes: BranchComposerNode[] = [];
@@ -268,7 +264,7 @@ export const computeBranchGraphLayout = (options: {
             x: composerX,
             y: composerY,
             parentX: item.x,
-            parentY: nodeY,
+            parentY: item.y,
             accentColor: item.movement.accentColor,
             workNodes,
           });
@@ -284,7 +280,7 @@ export const computeBranchGraphLayout = (options: {
         isExpanded: item.isExpanded,
         isMatched: item.composers.length > 0,
         x: item.x,
-        y: nodeY,
+        y: item.y,
         accentColor: lane.accentColor,
         composerNodes,
       };

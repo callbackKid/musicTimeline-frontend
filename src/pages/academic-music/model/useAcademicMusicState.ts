@@ -9,6 +9,7 @@ import {
   filterAcademicComposers,
   getCountriesForMovement,
   getMovementsForCountry,
+  workBelongsToMovement,
 } from '@/entities/academic-movements';
 
 import { buildGroupedComposerSections } from '../lib/groupComposers';
@@ -55,7 +56,7 @@ export const useAcademicMusicState = () => {
     const works = filteredComposers.flatMap((composer) => composer.works);
     return groupedMovementId === null
       ? works.length
-      : works.filter((work) => work.movementId === groupedMovementId).length;
+      : works.filter((work) => workBelongsToMovement(work, groupedMovementId)).length;
   }, [filteredComposers, groupedMovementId]);
 
   const filteredMovements = useMemo(() => {

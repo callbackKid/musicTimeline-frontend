@@ -10,6 +10,8 @@ import {
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
 
+import AcademicHistoricalConnections from './AcademicHistoricalConnections';
+
 import styles from './AcademicDetailDrawer.module.css';
 
 type AcademicDetailDrawerProps = {
@@ -105,7 +107,9 @@ const AcademicDetailDrawer = ({
               </Text>
               <Flex vertical gap={8}>
                 {composer.works.map((work) => {
-                  const workMovement = getMovementById(work.movementId);
+                  const movementNames = [work.movementId, ...(work.relatedMovementIds ?? [])].map(
+                    (id) => getMovementById(id).name
+                  );
                   const isHighlighted = highlightedWorkId === work.id;
                   return (
                     <Flex
@@ -118,7 +122,7 @@ const AcademicDetailDrawer = ({
                       )}
                     >
                       <Text variant="mono" className={styles.workYear}>
-                        {work.year}
+                        {work.dateLabel ?? work.year}
                       </Text>
                       <Flex vertical gap={4} className={styles.workInfo}>
                         <Text variant="title" className={styles.workTitle}>
@@ -126,7 +130,8 @@ const AcademicDetailDrawer = ({
                         </Text>
                         <Flex align="center" gap={6} wrap="wrap">
                           <Text variant="secondary" className={styles.workMovement}>
-                            {workMovement.name}
+                            {movementNames.join(' · ')}
+                            {work.genre !== undefined && ` · ${work.genre}`}
                           </Text>
                           {work.note !== undefined && work.note.length > 0 && (
                             <Text variant="muted" className={styles.workNote}>
@@ -134,6 +139,9 @@ const AcademicDetailDrawer = ({
                             </Text>
                           )}
                         </Flex>
+                        {work.reference !== undefined && (
+                          <Text variant="muted">{work.reference}</Text>
+                        )}
                         <DirectLinkControls
                           itemKey={`academic:${work.id}`}
                           itemLabel={`${composer.name} — ${work.title}`}
@@ -179,10 +187,16 @@ const AcademicDetailDrawer = ({
               </Flex>
             </Flex>
 
+            <AcademicHistoricalConnections
+              composer={composer}
+              allComposers={allComposers}
+              onSelectComposer={onSelectComposer}
+            />
+
             {relatedComposers.length > 0 && (
               <Flex vertical gap={10}>
                 <Text variant="kicker" className={styles.sectionTitle}>
-                  Related Composers ({relatedComposers.length})
+                  Composers sharing a movement ({relatedComposers.length})
                 </Text>
                 <div className={styles.relatedGrid}>
                   {relatedComposers.map((related) => (
