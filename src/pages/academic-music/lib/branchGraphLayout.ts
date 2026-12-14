@@ -123,7 +123,7 @@ export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
   return marks;
 };
 
-export const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): string => {
+const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): string => {
   if (Math.abs(y1 - y2) < 1) {
     return `M ${x1} ${y1} L ${x2} ${y2}`;
   }
@@ -132,6 +132,20 @@ export const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: numbe
   const controlX1 = x1 + controlOffset;
   const controlX2 = x2 - controlOffset;
   return `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
+};
+
+// Stems and branches connect rows without displacing their date anchors.
+export const buildTreeBranchPath = (
+  origin: { x: number; y: number },
+  children: readonly { x: number; y: number }[]
+): string => {
+  if (children.length === 0) {
+    return '';
+  }
+  const trunkX = Math.min(origin.x, ...children.map((child) => child.x)) - MOVEMENT_NODE_RADIUS - 6;
+  const trunkEnd = Math.max(origin.y, ...children.map((child) => child.y));
+  const trunk = `M ${origin.x} ${origin.y} H ${trunkX} V ${trunkEnd}`;
+  return [trunk, ...children.map((child) => `M ${trunkX} ${child.y} H ${child.x}`)].join(' ');
 };
 
 const getComposerWorksForMovement = (

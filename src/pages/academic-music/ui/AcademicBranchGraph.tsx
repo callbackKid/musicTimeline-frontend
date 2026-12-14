@@ -11,7 +11,7 @@ import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
 import {
-  buildGitBranchPath,
+  buildTreeBranchPath,
   computeBranchGraphLayout,
   getConnectedMovementIds,
   getGraphAxisMarks,
@@ -290,33 +290,25 @@ const AcademicBranchGraph = ({
               })}
 
               {layout.movementNodes.map((movementNode) =>
-                movementNode.composerNodes.map((composerNode) => (
-                  <g key={`branch-${composerNode.key}`}>
+                movementNode.composerNodes.length > 0 ? (
+                  <g key={movementNode.movement.id}>
                     <path
-                      d={buildGitBranchPath(
-                        composerNode.parentX,
-                        composerNode.parentY,
-                        composerNode.x,
-                        composerNode.y
-                      )}
+                      d={buildTreeBranchPath(movementNode, movementNode.composerNodes)}
                       className={styles.composerBranchEdge}
                       style={{ stroke: movementNode.accentColor }}
                     />
-                    {composerNode.workNodes.map((workNode) => (
-                      <path
-                        key={`branch-${workNode.key}`}
-                        d={buildGitBranchPath(
-                          workNode.parentX,
-                          workNode.parentY,
-                          workNode.x,
-                          workNode.y
-                        )}
-                        className={styles.workBranchEdge}
-                        style={{ stroke: workNode.accentColor }}
-                      />
-                    ))}
+                    {movementNode.composerNodes
+                      .filter((composer) => composer.workNodes.length > 0)
+                      .map((composer) => (
+                        <path
+                          key={composer.key}
+                          d={buildTreeBranchPath(composer, composer.workNodes)}
+                          className={styles.workBranchEdge}
+                          style={{ stroke: composer.accentColor }}
+                        />
+                      ))}
                   </g>
-                ))
+                ) : null
               )}
             </svg>
 
