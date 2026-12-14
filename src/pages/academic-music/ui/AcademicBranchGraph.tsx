@@ -25,8 +25,6 @@ import BranchGraphNodes from './BranchGraphNodes';
 
 import styles from './AcademicBranchGraph.module.css';
 
-const EXPANDED_TRACK_SCALE = 1.5;
-
 type AcademicBranchGraphProps = {
   movements: readonly AcademicMovement[];
   filteredComposers: readonly AcademicComposer[];
@@ -79,15 +77,7 @@ const AcademicBranchGraph = ({
   });
 
   const baseTrackWidth = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
-  const hasVisibleExpansion = movements.some(
-    ({ id }) =>
-      expandedMovementIds.has(id) &&
-      filteredComposers.some(({ movementIds }) => movementIds.includes(id))
-  );
-  const trackScale = hasVisibleExpansion ? EXPANDED_TRACK_SCALE : 1;
-  const trackWidthPx = Math.round(baseTrackWidth * zoom * trackScale);
-
-  const axisMarks = useMemo(() => getGraphAxisMarks(trackWidthPx), [trackWidthPx]);
+  const baseTrackWidthPx = Math.round(baseTrackWidth * zoom);
 
   const layout = useMemo(
     () =>
@@ -96,9 +86,15 @@ const AcademicBranchGraph = ({
         filteredComposers,
         expandedMovementIds,
         expandedComposerKeys,
-        trackWidthPx,
+        baseTrackWidthPx,
       }),
-    [movements, filteredComposers, expandedMovementIds, expandedComposerKeys, trackWidthPx]
+    [movements, filteredComposers, expandedMovementIds, expandedComposerKeys, baseTrackWidthPx]
+  );
+
+  const { endYear, trackWidthPx } = layout;
+  const axisMarks = useMemo(
+    () => getGraphAxisMarks(trackWidthPx, endYear),
+    [trackWidthPx, endYear]
   );
 
   useLayoutEffect(() => {
@@ -255,7 +251,7 @@ const AcademicBranchGraph = ({
                   styles.verticalGridLine,
                   !isMajor && styles.verticalGridLineMinor
                 )}
-                style={{ left: `${getGraphYearX(year, trackWidthPx)}px` }}
+                style={{ left: `${getGraphYearX(year, trackWidthPx, endYear)}px` }}
                 aria-hidden="true"
               />
             ))}
@@ -273,7 +269,7 @@ const AcademicBranchGraph = ({
                 <span
                   key={year}
                   className={joinClasses(styles.axisYearTick, !isMajor && styles.axisYearTickMinor)}
-                  style={{ left: `${getGraphYearX(year, trackWidthPx)}px` }}
+                  style={{ left: `${getGraphYearX(year, trackWidthPx, endYear)}px` }}
                 >
                   {year}
                 </span>

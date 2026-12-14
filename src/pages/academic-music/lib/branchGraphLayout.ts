@@ -24,9 +24,10 @@ const catalogYears = CATALOG_WORKS.map(getWorkTimelineYear);
 const GRAPH_START_YEAR =
   (catalogYears.length === 0 ? EMPTY_CATALOG_YEAR : Math.min(...catalogYears)) -
   CATALOG_YEAR_PADDING;
-const GRAPH_END_YEAR =
-  (catalogYears.length === 0 ? EMPTY_CATALOG_YEAR : Math.max(...catalogYears)) +
-  CATALOG_YEAR_PADDING;
+const COLLAPSED_END_YEAR = 1980;
+const EXTENDED_END_YEAR = 2030;
+const EXPANDED_TRACK_SCALE = 1.5;
+const END_YEAR_INCREMENT = 5;
 const MOVEMENT_EDGE_YEARS: Partial<Record<AcademicMovementId, number>> = {
   'late-romanticism': GRAPH_START_YEAR,
 };
@@ -124,6 +125,8 @@ export type BranchGraphLayout = {
   centerAxisTop: number;
   centerAxisHeight: number;
   totalHeight: number;
+  endYear: number;
+  trackWidthPx: number;
   movementNodes: BranchMovementNode[];
   edges: BranchEdgeLayout[];
 };
@@ -131,37 +134,37 @@ export type BranchGraphLayout = {
 const getGraphUsableWidth = (trackWidthPx: number): number =>
   Math.max(300, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
 
-const clampGraphYear = (year: number): number =>
-  Math.min(Math.max(year, GRAPH_START_YEAR), GRAPH_END_YEAR);
+const clampGraphYear = (year: number, endYear: number): number =>
+  Math.min(Math.max(year, GRAPH_START_YEAR), endYear);
 
-const getMovementPlotYear = (movement: AcademicMovement): number =>
-  clampGraphYear(MOVEMENT_EDGE_YEARS[movement.id] ?? movement.startYear);
+const getMovementPlotYear = (movement: AcademicMovement, endYear: number): number =>
+  clampGraphYear(MOVEMENT_EDGE_YEARS[movement.id] ?? movement.startYear, endYear);
 
-export const getGraphYearX = (year: number, trackWidthPx: number): number => {
+export const getGraphYearX = (year: number, trackWidthPx: number, endYear: number): number => {
   const usableWidth = getGraphUsableWidth(trackWidthPx);
-  const clamped = clampGraphYear(year);
-  const ratio = (clamped - GRAPH_START_YEAR) / (GRAPH_END_YEAR - GRAPH_START_YEAR);
+  const clamped = clampGraphYear(year, endYear);
+  const ratio = (clamped - GRAPH_START_YEAR) / (endYear - GRAPH_START_YEAR);
   return Math.round(TRACK_PADDING_LEFT + ratio * usableWidth);
 };
 
-export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
+export const getGraphAxisMarks = (trackWidthPx: number, endYear: number): GraphAxisMark[] => {
   const usableWidth = getGraphUsableWidth(trackWidthPx);
-  const pixelsPerYear = usableWidth / (GRAPH_END_YEAR - GRAPH_START_YEAR);
+  const pixelsPerYear = usableWidth / (endYear - GRAPH_START_YEAR);
   const step =
     AXIS_STEP_CANDIDATES.find((candidate) => candidate * pixelsPerYear >= MIN_AXIS_TICK_GAP_PX) ??
     50;
 
-  const left = getGraphYearX(GRAPH_START_YEAR, trackWidthPx);
-  const right = getGraphYearX(GRAPH_END_YEAR, trackWidthPx);
+  const left = getGraphYearX(GRAPH_START_YEAR, trackWidthPx, endYear);
+  const right = getGraphYearX(endYear, trackWidthPx, endYear);
   const marks: GraphAxisMark[] = [{ year: GRAPH_START_YEAR, isMajor: true }];
   // Keep round calendar ticks while leaving room for the exact endpoints.
-  for (let year = Math.ceil(GRAPH_START_YEAR / step) * step; year < GRAPH_END_YEAR; year += step) {
-    const markX = getGraphYearX(year, trackWidthPx);
+  for (let year = Math.ceil(GRAPH_START_YEAR / step) * step; year < endYear; year += step) {
+    const markX = getGraphYearX(year, trackWidthPx, endYear);
     if (markX - left >= MIN_AXIS_TICK_GAP_PX && right - markX >= MIN_AXIS_TICK_GAP_PX) {
       marks.push({ year, isMajor: year % 10 === 0 });
     }
   }
-  marks.push({ year: GRAPH_END_YEAR, isMajor: true });
+  marks.push({ year: endYear, isMajor: true });
   return marks;
 };
 
@@ -347,10 +350,15 @@ export const computeBranchGraphLayout = (options: {
   filteredComposers: readonly AcademicComposer[];
   expandedMovementIds: ReadonlySet<AcademicMovementId>;
   expandedComposerKeys: ReadonlySet<string>;
-  trackWidthPx: number;
+  baseTrackWidthPx: number;
 }): BranchGraphLayout => {
-  const { movements, filteredComposers, expandedMovementIds, expandedComposerKeys, trackWidthPx } =
-    options;
+  const {
+    movements,
+    filteredComposers,
+    expandedMovementIds,
+    expandedComposerKeys,
+    baseTrackWidthPx,
+  } = options;
 
   const composersByMovement = new Map<AcademicMovementId, AcademicComposer[]>();
   for (const composer of filteredComposers) {
@@ -364,13 +372,52 @@ export const computeBranchGraphLayout = (options: {
     }
   }
 
+  let hasVisibleExpansion = false;
+  let latestYear = Math.max(COLLAPSED_END_YEAR, GRAPH_START_YEAR + END_YEAR_INCREMENT);
+  for (const movement of movements) {
+    latestYear = Math.max(latestYear, movement.startYear);
+    if (!expandedMovementIds.has(movement.id)) {
+      continue;
+    }
+    for (const composer of composersByMovement.get(movement.id) ?? []) {
+      hasVisibleExpansion = true;
+      latestYear = Math.max(
+        latestYear,
+        getEarliestCatalogYear(composer, movement.id) ?? composer.born
+      );
+      if (expandedComposerKeys.has(`${movement.id}:${composer.id}`)) {
+        for (const work of getComposerWorksForMovement(composer, movement.id)) {
+          latestYear = Math.max(latestYear, getWorkTimelineYear(work));
+        }
+      }
+    }
+  }
+
+  const endYear =
+    latestYear <= COLLAPSED_END_YEAR
+      ? COLLAPSED_END_YEAR
+      : Math.max(
+          EXTENDED_END_YEAR,
+          Math.ceil(latestYear / END_YEAR_INCREMENT) * END_YEAR_INCREMENT
+        );
+  const scaledTrackWidth = Math.round(
+    baseTrackWidthPx * (hasVisibleExpansion ? EXPANDED_TRACK_SCALE : 1)
+  );
+  const baselineSpan = Math.max(END_YEAR_INCREMENT, COLLAPSED_END_YEAR - GRAPH_START_YEAR);
+  // Append space on the right without moving dates already on the axis.
+  const trackWidthPx =
+    TRACK_PADDING_LEFT +
+    Math.round(
+      getGraphUsableWidth(scaledTrackWidth) * ((endYear - GRAPH_START_YEAR) / baselineSpan)
+    ) +
+    TRACK_PADDING_RIGHT;
+
   const movementsByLane = new Map<AcademicBranchLaneId, AcademicMovement[]>();
   for (const lane of ACADEMIC_BRANCH_LANES) {
     movementsByLane.set(lane.id, []);
   }
   for (const movement of movements) {
-    const isOutsideRange =
-      movement.endYear < GRAPH_START_YEAR || movement.startYear > GRAPH_END_YEAR;
+    const isOutsideRange = movement.endYear < GRAPH_START_YEAR || movement.startYear > endYear;
     if (isOutsideRange && !CATALOG_WORKS.some((work) => workBelongsToMovement(work, movement.id))) {
       continue;
     }
@@ -396,7 +443,7 @@ export const computeBranchGraphLayout = (options: {
 
     const laneMovements = (movementsByLane.get(lane.id) ?? [])
       .slice()
-      .sort((a, b) => getMovementPlotYear(a) - getMovementPlotYear(b));
+      .sort((a, b) => getMovementPlotYear(a, endYear) - getMovementPlotYear(b, endYear));
 
     const laneTop = currentTop;
     const nodeY = laneTop + LANE_TOP_PADDING;
@@ -410,7 +457,7 @@ export const computeBranchGraphLayout = (options: {
     }> = [];
 
     for (const movement of laneMovements) {
-      const nodeX = getGraphYearX(getMovementPlotYear(movement), trackWidthPx);
+      const nodeX = getGraphYearX(getMovementPlotYear(movement, endYear), trackWidthPx, endYear);
       const availableRow = lastXByRow.findIndex((lastX) => nodeX - lastX >= MIN_MOVEMENT_GAP_PX);
       const row = availableRow === -1 ? lastXByRow.length : availableRow;
       lastXByRow[row] = nodeX;
@@ -456,7 +503,7 @@ export const computeBranchGraphLayout = (options: {
           const works = getComposerWorksForMovement(composer, item.movement.id);
           const earliestWorkYear =
             getEarliestCatalogYear(composer, item.movement.id) ?? composer.born;
-          const composerX = getGraphYearX(earliestWorkYear, trackWidthPx);
+          const composerX = getGraphYearX(earliestWorkYear, trackWidthPx, endYear);
           const composerY = nextExpansionY + Math.round(COMPOSER_ROW_HEIGHT / 2);
           nextExpansionY += COMPOSER_ROW_HEIGHT;
 
@@ -465,7 +512,7 @@ export const computeBranchGraphLayout = (options: {
 
           if (isComposerExpanded) {
             for (const work of works) {
-              const workX = getGraphYearX(getWorkTimelineYear(work), trackWidthPx);
+              const workX = getGraphYearX(getWorkTimelineYear(work), trackWidthPx, endYear);
               const workY = nextExpansionY + Math.round(WORK_ROW_HEIGHT / 2);
               nextExpansionY += WORK_ROW_HEIGHT;
 
@@ -507,7 +554,7 @@ export const computeBranchGraphLayout = (options: {
         composers: item.composers,
         isExpanded: item.isExpanded,
         isMatched: item.composers.length > 0,
-        isStartYearOffset: getMovementPlotYear(item.movement) !== item.movement.startYear,
+        isStartYearOffset: getMovementPlotYear(item.movement, endYear) !== item.movement.startYear,
         x: item.x,
         y: item.y,
         accentColor: lane.accentColor,
@@ -574,6 +621,8 @@ export const computeBranchGraphLayout = (options: {
     centerAxisTop,
     centerAxisHeight: CENTER_AXIS_HEIGHT,
     totalHeight: currentTop,
+    endYear,
+    trackWidthPx,
     movementNodes,
     edges,
   };
