@@ -4,6 +4,7 @@ import {
   type AcademicBranchLane,
   type AcademicBranchLaneId,
   type AcademicComposer,
+  academicComposers,
   type AcademicMovement,
   type AcademicMovementId,
   type AcademicWork,
@@ -16,8 +17,16 @@ import { type GraphPoint, routeMovementShaft } from './movementLinkRouting';
 
 export const GRAPH_LABEL_WIDTH = 176;
 export const GRAPH_BASE_TRACK_WIDTH = 1280;
-const GRAPH_START_YEAR = 1780;
-const GRAPH_END_YEAR = 2026;
+const CATALOG_YEAR_PADDING = 10;
+const EMPTY_CATALOG_YEAR = 1900;
+const CATALOG_WORKS = academicComposers.flatMap(({ works }) => works);
+const catalogYears = CATALOG_WORKS.map(getWorkTimelineYear);
+const GRAPH_START_YEAR =
+  (catalogYears.length === 0 ? EMPTY_CATALOG_YEAR : Math.min(...catalogYears)) -
+  CATALOG_YEAR_PADDING;
+const GRAPH_END_YEAR =
+  (catalogYears.length === 0 ? EMPTY_CATALOG_YEAR : Math.max(...catalogYears)) +
+  CATALOG_YEAR_PADDING;
 const AXIS_STEP_CANDIDATES = [1, 2, 5, 10, 20, 50] as const;
 const MIN_AXIS_TICK_GAP_PX = 44; // Minimum spacing so 4-digit year labels never collide.
 
@@ -83,6 +92,7 @@ export type BranchMovementNode = {
   composers: AcademicComposer[];
   isExpanded: boolean;
   isMatched: boolean;
+  startsOutsideRange: boolean;
   x: number;
   y: number;
   accentColor: string;
@@ -132,10 +142,17 @@ export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
     AXIS_STEP_CANDIDATES.find((candidate) => candidate * pixelsPerYear >= MIN_AXIS_TICK_GAP_PX) ??
     50;
 
-  const marks: GraphAxisMark[] = [];
-  for (let year = GRAPH_START_YEAR; year <= GRAPH_END_YEAR; year += step) {
-    marks.push({ year, isMajor: year % 10 === 0 });
+  const left = getGraphYearX(GRAPH_START_YEAR, trackWidthPx);
+  const right = getGraphYearX(GRAPH_END_YEAR, trackWidthPx);
+  const marks: GraphAxisMark[] = [{ year: GRAPH_START_YEAR, isMajor: true }];
+  // Keep round calendar ticks while leaving room for the exact endpoints.
+  for (let year = Math.ceil(GRAPH_START_YEAR / step) * step; year < GRAPH_END_YEAR; year += step) {
+    const markX = getGraphYearX(year, trackWidthPx);
+    if (markX - left >= MIN_AXIS_TICK_GAP_PX && right - markX >= MIN_AXIS_TICK_GAP_PX) {
+      marks.push({ year, isMajor: year % 10 === 0 });
+    }
   }
+  marks.push({ year: GRAPH_END_YEAR, isMajor: true });
   return marks;
 };
 
@@ -343,6 +360,11 @@ export const computeBranchGraphLayout = (options: {
     movementsByLane.set(lane.id, []);
   }
   for (const movement of movements) {
+    const isOutsideRange =
+      movement.endYear < GRAPH_START_YEAR || movement.startYear > GRAPH_END_YEAR;
+    if (isOutsideRange && !CATALOG_WORKS.some((work) => workBelongsToMovement(work, movement.id))) {
+      continue;
+    }
     const laneId = MOVEMENT_BRANCH_LANE[movement.id];
     const bucket = movementsByLane.get(laneId);
     if (bucket !== undefined) {
@@ -476,6 +498,8 @@ export const computeBranchGraphLayout = (options: {
         composers: item.composers,
         isExpanded: item.isExpanded,
         isMatched: item.composers.length > 0,
+        startsOutsideRange:
+          item.movement.startYear < GRAPH_START_YEAR || item.movement.startYear > GRAPH_END_YEAR,
         x: item.x,
         y: item.y,
         accentColor: lane.accentColor,

@@ -41,6 +41,9 @@ const BranchGraphNodes = ({
 }: BranchGraphNodesProps) => (
   <>
     {movementNodes.map((node) => {
+      const clippedDate = node.startsOutsideRange
+        ? ` · Started in ${node.movement.startYear}, outside this view`
+        : '';
       const isDimmed =
         node.isMatched && hoveredMovementId !== null && !connectedMovementIds.has(node.movement.id);
       if (!node.isMatched) {
@@ -85,7 +88,7 @@ const BranchGraphNodes = ({
               }}
               aria-expanded={node.isExpanded}
               aria-label={`${node.movement.name} (${formatCount(node.composers.length, 'composer')})`}
-              data-tooltip={`${node.movement.name} (${node.movement.period}) · ${formatCount(node.composers.length, 'composer')} — Click to ${node.isExpanded ? 'collapse' : 'branch composers'}`}
+              data-tooltip={`${node.movement.name} (${node.movement.period})${clippedDate} · ${formatCount(node.composers.length, 'composer')} — Click to ${node.isExpanded ? 'collapse' : 'branch composers'}`}
             >
               <span
                 className={styles.commitCircle}
