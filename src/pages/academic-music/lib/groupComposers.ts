@@ -1,8 +1,9 @@
-import type {
-  AcademicComposer,
-  AcademicCountry,
-  AcademicMovement,
-  AcademicMovementId,
+import {
+  type AcademicComposer,
+  type AcademicCountry,
+  type AcademicMovement,
+  type AcademicMovementId,
+  workBelongsToMovement,
 } from '@/entities/academic-movements';
 
 import type {
@@ -57,15 +58,21 @@ export const buildGroupedComposerSections = (
           id: movement.id,
           label: movement.name,
           movement,
-          composers: composers.filter((composer) => composer.movementIds.includes(movement.id)),
+          composers: composers.filter(
+            (composer) =>
+              composer.movementIds.includes(movement.id) &&
+              composer.works.some((work) => workBelongsToMovement(work, movement.id))
+          ),
         }))
         .filter((section) => section.composers.length > 0);
 
     case 'movement-country':
       return getSortedMovements(movements, selectedMovementId)
         .map((movement) => {
-          const movementComposers = composers.filter((composer) =>
-            composer.movementIds.includes(movement.id)
+          const movementComposers = composers.filter(
+            (composer) =>
+              composer.movementIds.includes(movement.id) &&
+              composer.works.some((work) => workBelongsToMovement(work, movement.id))
           );
           const subgroups: GroupedComposerSubgroup[] = groupComposersByCountry(
             movementComposers
@@ -94,8 +101,10 @@ export const buildGroupedComposerSections = (
               id: `${country}:${movement.id}`,
               label: movement.name,
               movement,
-              composers: countryComposers.filter((composer) =>
-                composer.movementIds.includes(movement.id)
+              composers: countryComposers.filter(
+                (composer) =>
+                  composer.movementIds.includes(movement.id) &&
+                  composer.works.some((work) => workBelongsToMovement(work, movement.id))
               ),
             }))
             .filter((subgroup) => subgroup.composers.length > 0);
