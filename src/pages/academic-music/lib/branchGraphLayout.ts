@@ -12,6 +12,8 @@ import {
   workBelongsToMovement,
 } from '@/entities/academic-movements';
 
+import { type GraphPoint, routeMovementShaft } from './movementLinkRouting';
+
 export const GRAPH_LABEL_WIDTH = 176;
 export const GRAPH_BASE_TRACK_WIDTH = 1280;
 const GRAPH_START_YEAR = 1780;
@@ -41,7 +43,6 @@ const LINK_ARROW_LENGTH = 9;
 const LINK_ARROW_HALF_WIDTH = 3.5;
 const LINK_APPROACH_LENGTH = 20; // Includes the straight shaft leading into the arrowhead.
 const LINK_PORT_ANGLES = [0, -25, 25, -50, 50, -75, 75].map((degrees) => (degrees * Math.PI) / 180);
-const LINK_NODE_CLEARANCE = 27; // Keeps unrelated paths clear of both the circle and its arrows.
 const MIN_LINK_CONTROL_GAP = 2;
 const NODE_INTERIOR_INSET = 3;
 const TREE_BRANCH_WIDTH = 40;
@@ -139,8 +140,8 @@ export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
 };
 
 const getLinkPort = (
-  source: BranchPoint,
-  target: BranchPoint,
+  source: GraphPoint,
+  target: GraphPoint,
   occupiedPorts: ReadonlySet<number>
 ): number => {
   const gap = target.x - source.x;
@@ -162,7 +163,12 @@ const getLinkPort = (
   );
 };
 
-const buildMovementLink = (source: BranchPoint, target: BranchPoint, angle: number) => {
+const buildMovementLink = (
+  source: BranchMovementNode,
+  target: BranchMovementNode,
+  angle: number,
+  movementNodes: readonly BranchMovementNode[]
+) => {
   const directionX = Math.cos(angle);
   const directionY = -Math.sin(angle);
   const tipX = target.x - directionX * MOVEMENT_NODE_RADIUS;
@@ -184,53 +190,36 @@ const buildMovementLink = (source: BranchPoint, target: BranchPoint, angle: numb
   const sideX = directionY * LINK_ARROW_HALF_WIDTH;
   const sideY = directionX * LINK_ARROW_HALF_WIDTH;
   return {
-    path:
-      `M ${startX} ${source.y} C ${startControlX} ${source.y} ${endControlX} ${endControlY} ` +
-      `${approachX} ${approachY} L ${baseX} ${baseY}`,
+    path: routeMovementShaft(
+      [
+        { x: startX, y: source.y },
+        { x: startControlX, y: source.y },
+        { x: endControlX, y: endControlY },
+        { x: approachX, y: approachY },
+      ],
+      { x: baseX, y: baseY },
+      movementNodes.filter((node) => node !== source && node !== target)
+    ),
     arrowPath:
       `M ${tipX} ${tipY} L ${baseX - sideX} ${baseY + sideY} ` +
       `L ${baseX + sideX} ${baseY - sideY} Z`,
-    left: Math.min(startX, approachX),
-    right: tipX,
-    top: Math.min(source.y, endControlY, approachY, tipY),
-    bottom: Math.max(source.y, endControlY, approachY, tipY),
   };
 };
 
-const buildMovementLinkClip = (
-  route: ReturnType<typeof buildMovementLink>,
-  source: BranchMovementNode,
-  target: BranchMovementNode,
-  nodes: readonly BranchMovementNode[],
-  width: number,
-  height: number
-): string => {
-  const clearance = LINK_NODE_CLEARANCE;
-  const gaps = nodes.filter(
-    (node) =>
-      node !== source &&
-      node !== target &&
-      node.x >= route.left - clearance &&
-      node.x <= route.right + clearance &&
-      node.y >= route.top - clearance &&
-      node.y <= route.bottom + clearance
+// The shaft starts under its own circle. Hide that part even when the circle is dimmed.
+const buildMovementLinkClip = (source: GraphPoint, width: number, height: number): string => {
+  const radius = MOVEMENT_NODE_RADIUS;
+  return (
+    `M 0 0 H ${width} V ${height} H 0 Z ` +
+    `M ${source.x - radius} ${source.y} a ${radius} ${radius} 0 1 0 ${radius * 2} 0 ` +
+    `a ${radius} ${radius} 0 1 0 ${-radius * 2} 0 Z`
   );
-  const circleHole = ({ x, y }: BranchPoint, radius: number): string =>
-    `M ${x - radius} ${y} a ${radius} ${radius} 0 1 0 ${radius * 2} 0 ` +
-    `a ${radius} ${radius} 0 1 0 ${-radius * 2} 0 Z`;
-  const holes = [
-    circleHole(source, MOVEMENT_NODE_RADIUS),
-    ...gaps.map((node) => circleHole(node, clearance)),
-  ];
-  return [`M 0 0 H ${width} V ${height} H 0 Z`, ...holes].join(' ');
 };
 
-type BranchPoint = { x: number; y: number };
-
 const getSpineTangent = (
-  previous: BranchPoint | undefined,
-  current: BranchPoint,
-  next: BranchPoint | undefined
+  previous: GraphPoint | undefined,
+  current: GraphPoint,
+  next: GraphPoint | undefined
 ): number => {
   const before = previous === undefined ? 0 : (current.x - previous.x) / (current.y - previous.y);
   const after = next === undefined ? 0 : (next.x - current.x) / (next.y - current.y);
@@ -245,8 +234,8 @@ const getSpineTangent = (
 };
 
 export const buildTreeBranchPath = (
-  origin: BranchPoint,
-  children: readonly BranchPoint[]
+  origin: GraphPoint,
+  children: readonly GraphPoint[]
 ): string => {
   const last = children.at(-1);
   if (last === undefined) {
@@ -535,21 +524,14 @@ export const computeBranchGraphLayout = (options: {
     for (const source of sources) {
       const angle = getLinkPort(source, target, occupiedPorts);
       occupiedPorts.add(angle);
-      const route = buildMovementLink(source, target, angle);
+      const route = buildMovementLink(source, target, angle, movementNodes);
       edges.push({
         key: `${source.movement.id}->${target.movement.id}`,
         from: source.movement.id,
         to: target.movement.id,
         path: route.path,
         arrowPath: route.arrowPath,
-        clipPath: buildMovementLinkClip(
-          route,
-          source,
-          target,
-          movementNodes,
-          trackWidthPx,
-          currentTop
-        ),
+        clipPath: buildMovementLinkClip(source, trackWidthPx, currentTop),
         accentColor: target.accentColor,
       });
     }
