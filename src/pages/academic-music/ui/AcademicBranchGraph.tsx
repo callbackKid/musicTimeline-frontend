@@ -19,6 +19,7 @@ import {
   GRAPH_BASE_TRACK_WIDTH,
   GRAPH_LABEL_WIDTH,
 } from '../lib/branchGraphLayout';
+import { useAcademicMobile } from '../lib/useAcademicMobile';
 import BranchGraphNodes from './BranchGraphNodes';
 
 import styles from './AcademicBranchGraph.module.css';
@@ -34,6 +35,8 @@ const AcademicBranchGraph = ({
   filteredComposers,
   onSelectComposer,
 }: AcademicBranchGraphProps) => {
+  const isMobile = useAcademicMobile();
+  const labelWidth = isMobile ? 124 : GRAPH_LABEL_WIDTH;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [expandedMovementIds, setExpandedMovementIds] = useState<ReadonlySet<AcademicMovementId>>(
     () => new Set()
@@ -67,12 +70,12 @@ const AcademicBranchGraph = ({
     minZoom: 1,
     maxZoom: 6,
     step: 0.25,
-    stickyLeftWidth: GRAPH_LABEL_WIDTH,
+    stickyLeftWidth: labelWidth,
   });
 
-  const baseTrackWidth = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - GRAPH_LABEL_WIDTH);
+  const baseTrackWidth = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
   const trackWidthPx = Math.round(baseTrackWidth * zoom);
-  const boardWidthPx = GRAPH_LABEL_WIDTH + trackWidthPx;
+  const boardWidthPx = labelWidth + trackWidthPx;
 
   const axisMarks = useMemo(() => getGraphAxisMarks(trackWidthPx), [trackWidthPx]);
 
@@ -134,8 +137,8 @@ const AcademicBranchGraph = ({
         className={styles.graphToolbar}
       >
         <Text variant="muted" className={styles.graphHint}>
-          Click a movement node to branch composers · Click a composer to branch works · Click a
-          work to listen
+          Scroll sideways for later years · Click a movement node to branch composers · Click a
+          composer to branch works · Click a work to listen
         </Text>
         <Flex align="center" gap={10}>
           {hasExpandedNodes && (
@@ -161,7 +164,10 @@ const AcademicBranchGraph = ({
           className={styles.graphBoard}
           style={{ width: `max(100%, ${boardWidthPx}px)`, height: `${layout.totalHeight}px` }}
         >
-          <div className={styles.laneColumn} style={{ height: `${layout.totalHeight}px` }}>
+          <div
+            className={styles.laneColumn}
+            style={{ height: `${layout.totalHeight}px`, width: labelWidth }}
+          >
             {layout.lanes.map(({ lane, top, height }) => (
               <div
                 key={lane.id}

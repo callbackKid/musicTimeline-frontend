@@ -12,6 +12,7 @@ import {
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
+import { useAcademicMobile } from '../lib/useAcademicMobile';
 import {
   BASE_TRACK_WIDTH,
   computeWorkPinLayout,
@@ -39,13 +40,15 @@ const AcademicTimelineBoard = ({
   filteredWorksCount,
   onSelectComposer,
 }: AcademicTimelineBoardProps) => {
+  const isMobile = useAcademicMobile();
+  const labelWidth = isMobile ? 124 : STICKY_LABEL_WIDTH;
   const timelineScrollerRef = useRef<HTMLDivElement>(null);
   const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
     scrollerRef: timelineScrollerRef,
     minZoom: 1,
     maxZoom: 4,
     step: 0.25,
-    stickyLeftWidth: STICKY_LABEL_WIDTH,
+    stickyLeftWidth: labelWidth,
   });
 
   const timelineMarks = useMemo(
@@ -57,7 +60,7 @@ const AcademicTimelineBoard = ({
   );
 
   const trackWidthPx = Math.round(BASE_TRACK_WIDTH * zoom);
-  const zoomedBoardWidth = STICKY_LABEL_WIDTH + trackWidthPx;
+  const zoomedBoardWidth = labelWidth + trackWidthPx;
 
   const renderComposerRow = (composer: AcademicComposer, movement?: AcademicMovement) => {
     const rowMovement = movement ?? getMovementById(composer.primaryMovementId);
