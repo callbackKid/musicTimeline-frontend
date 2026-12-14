@@ -6,11 +6,12 @@ export const load = (key: string): string | null => {
   }
 };
 
-export const save = (key: string, value: string): void => {
+export const save = (key: string, value: string): boolean => {
   try {
     window.localStorage.setItem(key, value);
+    return true;
   } catch {
-    // Ignore write failures in private mode or when storage is full.
+    return false;
   }
 };
 

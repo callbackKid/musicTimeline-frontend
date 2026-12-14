@@ -107,6 +107,19 @@ const parseStoredLinks = (): CustomLinksMap => {
 };
 
 let currentLinks: CustomLinksMap = parseStoredLinks();
+const pendingEntries = new Map<string, CustomLinkEntry | undefined>();
+
+const readLatestEntries = (): Map<string, CustomLinkEntry> => {
+  const latest = new Map(Object.entries(parseStoredLinks()));
+  for (const [key, entry] of pendingEntries) {
+    if (entry === undefined) {
+      latest.delete(key);
+    } else {
+      latest.set(key, entry);
+    }
+  }
+  return latest;
+};
 const listeners = new Set<() => void>();
 
 const emitChange = () => {
@@ -114,6 +127,17 @@ const emitChange = () => {
     listener();
   }
 };
+
+const syncStoredLinks = (event: StorageEvent): void => {
+  if (event.key === null || event.key === STORAGE_KEY) {
+    currentLinks = Object.fromEntries(readLatestEntries());
+    emitChange();
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', syncStoredLinks);
+}
 
 const subscribe = (listener: () => void): (() => void) => {
   listeners.add(listener);
@@ -126,19 +150,24 @@ const getSnapshot = (): CustomLinksMap => currentLinks;
 
 const updateCustomLinks = (updated: CustomLinksMap): void => {
   currentLinks = updated;
-  save(STORAGE_KEY, JSON.stringify(updated));
+  if (save(STORAGE_KEY, JSON.stringify(updated))) {
+    pendingEntries.clear();
+  }
   emitChange();
 };
 
 export const migrateCustomLinkKeys = (aliases: ReadonlyMap<string, string>): void => {
   let hasChanges = false;
-  const migratedEntries = new Map<string, CustomLinkEntry>(Object.entries(currentLinks));
+  const migratedEntries = readLatestEntries();
   for (const [legacyKey, currentKey] of aliases) {
     const legacyEntry = migratedEntries.get(legacyKey);
     if (legacyEntry === undefined) {
       continue;
     }
-    migratedEntries.set(currentKey, { ...legacyEntry, ...migratedEntries.get(currentKey) });
+    const migratedEntry = { ...legacyEntry, ...migratedEntries.get(currentKey) };
+    migratedEntries.set(currentKey, migratedEntry);
+    pendingEntries.set(currentKey, migratedEntry);
+    pendingEntries.set(legacyKey, undefined);
     migratedEntries.delete(legacyKey);
     hasChanges = true;
   }
@@ -153,7 +182,7 @@ export const useCustomLink = (itemKey: string): CustomLinkEntry | undefined => {
 };
 
 export const saveCustomLinks = (itemKey: string, next: CustomLinkEntry): void => {
-  const nextEntries = new Map<string, CustomLinkEntry>(Object.entries(currentLinks));
+  const nextEntries = readLatestEntries();
   const entry: CustomLinkEntry = {};
   if (next.youtubeUrl !== undefined && next.youtubeUrl.length > 0) {
     entry.youtubeUrl = next.youtubeUrl;
@@ -163,8 +192,10 @@ export const saveCustomLinks = (itemKey: string, next: CustomLinkEntry): void =>
   }
   if (entry.youtubeUrl === undefined && entry.spotifyUrl === undefined) {
     nextEntries.delete(itemKey);
+    pendingEntries.set(itemKey, undefined);
   } else {
     nextEntries.set(itemKey, entry);
+    pendingEntries.set(itemKey, entry);
   }
   updateCustomLinks(Object.fromEntries(nextEntries));
 };
