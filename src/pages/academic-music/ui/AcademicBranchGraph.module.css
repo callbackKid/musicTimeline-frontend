@@ -125,16 +125,17 @@
   padding: 0 4px;
   background: var(--bg-paper);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--ink-primary);
   white-space: nowrap;
 }
 
 .axisYearTickMinor {
-  font-size: 9.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
 }
 
 .edgesSvg {

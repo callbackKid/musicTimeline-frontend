@@ -75,10 +75,11 @@
   padding-left: 5px;
   border-left: 1px solid var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
 }
 
 .decadeMark:first-child {
