@@ -171,7 +171,7 @@
   color: var(--ink-muted);
 }
 
-.discographyItem {
+.body .discographyItem {
   width: 100%;
   display: flex;
   align-items: baseline;
@@ -186,12 +186,12 @@
     background-color 120ms ease;
 }
 
-.discographyItem:hover {
+.body .discographyItem:hover {
   border-color: var(--border-strong);
   background: var(--bg-subtle);
 }
 
-.discographyItemActive {
+.body .discographyItemActive {
   border-color: var(--accent-obi);
   background: var(--accent-obi-soft);
 }
@@ -222,7 +222,7 @@
   gap: 8px;
 }
 
-.relatedCard {
+.body .relatedCard {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -236,7 +236,7 @@
     background-color 120ms ease;
 }
 
-.relatedCard:hover {
+.body .relatedCard:hover {
   border-color: var(--accent-indigo);
   background: var(--bg-hover);
 }
