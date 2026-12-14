@@ -48,7 +48,11 @@ const AppSidebar = ({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    sidebar.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
+    const focusFrame = window.requestAnimationFrame(() => {
+      sidebar
+        .querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+        ?.focus({ preventScroll: true });
+    });
 
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.defaultPrevented) {
@@ -82,6 +86,7 @@ const AppSidebar = ({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.cancelAnimationFrame(focusFrame);
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
