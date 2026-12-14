@@ -125,7 +125,7 @@ const AcademicBranchGraph = ({
     setExpandedComposerKeys(new Set());
   };
 
-  const hasExpandedNodes = expandedMovementIds.size > 0;
+  const expandedCount = layout.movementNodes.filter((node) => node.isExpanded).length;
 
   return (
     <div className={styles.graphShell}>
@@ -141,9 +141,9 @@ const AcademicBranchGraph = ({
           composer to branch works · Click a work to listen
         </Text>
         <Flex align="center" gap={10}>
-          {hasExpandedNodes && (
+          {expandedCount > 0 && (
             <AppButton size="small" onClick={handleCollapseAll}>
-              Collapse all ({expandedMovementIds.size})
+              Collapse all ({expandedCount})
             </AppButton>
           )}
           <TimelineZoomControls

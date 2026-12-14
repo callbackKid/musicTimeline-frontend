@@ -365,3 +365,20 @@
   font-style: italic;
   color: var(--ink-primary);
 }
+
+.contextNode {
+  pointer-events: none;
+}
+
+.contextCircle {
+  width: 26px;
+  height: 26px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}

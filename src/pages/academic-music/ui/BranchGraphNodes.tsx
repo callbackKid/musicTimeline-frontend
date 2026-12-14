@@ -38,8 +38,25 @@ const BranchGraphNodes = ({
   <>
     {movementNodes.map((node) => {
       const isDimmed =
-        !node.isMatched ||
-        (hoveredMovementId !== null && !connectedMovementIds.has(node.movement.id));
+        node.isMatched && hoveredMovementId !== null && !connectedMovementIds.has(node.movement.id);
+      if (!node.isMatched) {
+        return (
+          <div
+            key={node.movement.id}
+            className={joinClasses(styles.movementNodeWrap, styles.contextNode)}
+            style={{ left: `${node.x}px`, top: `${node.y}px` }}
+            aria-label={`${node.movement.name} (no matching composers)`}
+            role="img"
+          >
+            <span className={styles.contextCircle} aria-hidden="true">
+              0
+            </span>
+            <span className={styles.movementCaption}>
+              {shortenMovementLabel(node.movement.name)}
+            </span>
+          </div>
+        );
+      }
       return (
         <div key={node.movement.id}>
           <div
