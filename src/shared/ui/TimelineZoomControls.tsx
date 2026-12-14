@@ -51,7 +51,8 @@ const TimelineZoomControls = ({
         onChange={onZoomChange}
         tooltip={{ formatter: (value) => `${Math.round((value ?? 1) * 100)}%` }}
         className={styles.slider ?? ''}
-        aria-label="Timeline horizontal zoom"
+        ariaLabelForHandle="Timeline horizontal zoom"
+        ariaValueTextFormatterForHandle={(value) => `${Math.round(value * 100)}%`}
       />
       <AppButton
         size="small"
