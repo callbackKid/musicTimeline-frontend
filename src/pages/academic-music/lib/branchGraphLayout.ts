@@ -129,7 +129,7 @@ const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): str
     return `M ${x1} ${y1} L ${x2} ${y2}`;
   }
   const horizontalDelta = x2 - x1;
-  const controlOffset = Math.max(34, Math.min(110, Math.abs(horizontalDelta) * 0.45));
+  const controlOffset = Math.min(110, horizontalDelta * 0.45);
   const controlX1 = x1 + controlOffset;
   const controlX2 = x2 - controlOffset;
   return `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
@@ -372,11 +372,9 @@ export const computeBranchGraphLayout = (options: {
     ) {
       continue;
     }
-    const startX = source.x + MOVEMENT_NODE_RADIUS;
-    const endX = target.x - MOVEMENT_NODE_RADIUS - 4;
-    if (endX <= startX) {
-      continue;
-    }
+    const distance = target.x - source.x;
+    const startX = source.x + Math.min(MOVEMENT_NODE_RADIUS, distance / 3);
+    const endX = target.x - Math.min(MOVEMENT_NODE_RADIUS + 4, distance / 3);
     edges.push({
       key: `${edge.from}->${edge.to}`,
       from: edge.from,
