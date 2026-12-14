@@ -26,6 +26,19 @@ export type TimelineUrlValidationOptions = {
   validMovements: readonly string[];
 };
 
+export const TIMELINE_QUERY_KEYS = [
+  'group',
+  'layout',
+  'q',
+  'genre',
+  'instrument',
+  'label',
+  'artist',
+  'movement',
+  'from',
+  'to',
+] as const;
+
 const VALID_GROUP_BY_SET = new Set<string>(ALL_GROUP_BY_CRITERIA);
 const VALID_ORIENTATION_SET = new Set<string>(ALL_LAYOUT_ORIENTATIONS);
 const VALID_GENRE_SET = new Set<string>(ALL_GENRES);
@@ -103,8 +116,11 @@ export const parseTimelineUrlState = (
   };
 };
 
-export const serializeTimelineUrlState = (state: TimelineUrlState): string => {
-  const params = new URLSearchParams();
+export const serializeTimelineUrlState = (state: TimelineUrlState, searchString = ''): string => {
+  const params = new URLSearchParams(searchString);
+  for (const key of TIMELINE_QUERY_KEYS) {
+    params.delete(key);
+  }
 
   if (state.groupBy !== 'chronological') {
     params.set('group', state.groupBy);

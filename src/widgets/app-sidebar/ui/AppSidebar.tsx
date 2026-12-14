@@ -22,8 +22,8 @@ type AppSidebarProps = {
 };
 
 const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
-  { id: 'jazz', label: 'Jazz', period: '1955–1981' },
   { id: 'academic', label: 'Academic', period: '1890–2023' },
+  { id: 'jazz', label: 'Jazz', period: '1955–1981' },
 ];
 
 const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
@@ -59,10 +59,10 @@ const AppSidebar = ({
         nextTab = activeTab === 'jazz' ? 'academic' : 'jazz';
         break;
       case 'Home':
-        nextTab = 'jazz';
+        nextTab = 'academic';
         break;
       case 'End':
-        nextTab = 'academic';
+        nextTab = 'jazz';
         break;
       default:
         return;

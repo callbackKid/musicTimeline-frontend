@@ -67,7 +67,10 @@ export const useTimelineState = () => {
   const yearRefs = useRef<Map<number, HTMLElement>>(new Map());
 
   useEffect(() => {
-    const nextSearch = serializeTimelineUrlState({ groupBy, orientation, filters });
+    const nextSearch = serializeTimelineUrlState(
+      { groupBy, orientation, filters },
+      window.location.search
+    );
     const nextUrl = `${window.location.pathname}${nextSearch}${window.location.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl !== currentUrl) {

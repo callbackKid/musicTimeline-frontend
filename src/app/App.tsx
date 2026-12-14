@@ -1,6 +1,7 @@
 import { ConfigProvider, Flex } from 'antd';
 import { Activity, lazy, Suspense, useCallback, useId, useLayoutEffect, useState } from 'react';
 
+import { TIMELINE_QUERY_KEYS } from '@/features/timeline-filters';
 import { TimelinePage } from '@/pages/timeline';
 import { load, save } from '@/shared/lib/storage';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
@@ -31,9 +32,17 @@ const AcademicMusicPage = lazy(async () => {
   return { default: AcademicMusicPage };
 });
 
+const hasJazzFilters = (params: URLSearchParams): boolean =>
+  TIMELINE_QUERY_KEYS.some((key) => params.has(key));
+
 const readInitialTab = (): ArchiveTab => {
   const params = new URLSearchParams(window.location.search);
-  return params.get('tab') === 'academic' ? 'academic' : 'jazz';
+  const tab = params.get('tab');
+  if (tab === 'jazz' || tab === 'academic') {
+    return tab;
+  }
+  // Older shared jazz links contain filter parameters without a tab parameter.
+  return hasJazzFilters(params) ? 'jazz' : 'academic';
 };
 
 const readInitialSidebarExpanded = (): boolean => {
@@ -68,8 +77,8 @@ const App = () => {
 
   useLayoutEffect(() => {
     const url = new URL(window.location.href);
-    if (activeTab === 'academic') {
-      url.searchParams.set('tab', 'academic');
+    if (activeTab === 'jazz' || hasJazzFilters(url.searchParams)) {
+      url.searchParams.set('tab', activeTab);
     } else {
       url.searchParams.delete('tab');
     }
