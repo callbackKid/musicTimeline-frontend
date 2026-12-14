@@ -44,11 +44,11 @@ const LINK_PORT_ANGLES = [0, -25, 25, -50, 50, -75, 75].map((degrees) => (degree
 const LINK_NODE_CLEARANCE = 27; // Keeps unrelated paths clear of both the circle and its arrows.
 const MIN_LINK_CONTROL_GAP = 2;
 const NODE_INTERIOR_INSET = 3;
-const TREE_BRANCH_WIDTH = 36;
-const TREE_BRANCH_DROP = 22;
-const TREE_BRANCH_CONTROL_X = 15;
-const TREE_SPINE_TAIL_X = 8;
-const TREE_SPINE_TAIL_Y = 8;
+const TREE_BRANCH_WIDTH = 40;
+const TREE_BRANCH_DROP = 18;
+const TREE_CARD_BOTTOM_CLEARANCE = 14;
+const TREE_MAX_SPINE_DRIFT = 18;
+const TREE_BRANCH_CONTROL_X = 18;
 
 export type BranchWorkNode = {
   key: string;
@@ -257,12 +257,18 @@ export const buildTreeBranchPath = (
     x: child.x - TREE_BRANCH_WIDTH,
     y: child.y - TREE_BRANCH_DROP,
   }));
-  const points = [origin, ...joints];
-  if (children.length > 1) {
-    points.push({
-      x: last.x - TREE_BRANCH_WIDTH + TREE_SPINE_TAIL_X,
-      y: last.y + TREE_SPINE_TAIL_Y,
-    });
+  const points = [origin];
+  for (const [index, joint] of joints.entries()) {
+    points.push(joint);
+    const nextJoint = joints[index + 1];
+    if (nextJoint === undefined) {
+      break;
+    }
+    // Reserve space beside this card before turning toward the next author's date.
+    const rise = TREE_BRANCH_DROP + TREE_CARD_BOTTOM_CLEARANCE;
+    const nextSlope = (nextJoint.x - joint.x) / (nextJoint.y - joint.y);
+    const drift = Math.min(TREE_MAX_SPINE_DRIFT, Math.max(-TREE_MAX_SPINE_DRIFT, nextSlope * rise));
+    points.push({ x: joint.x + drift, y: joint.y + rise });
   }
   const tangents = points.map((point, index) =>
     getSpineTangent(points[index - 1], point, points[index + 1])
@@ -274,10 +280,19 @@ export const buildTreeBranchPath = (
     const endControlX = end.x - (tangents[index + 1] ?? 0) * rise;
     return `C ${startControlX} ${start.y + rise} ${endControlX} ${end.y - rise} ${end.x} ${end.y}`;
   });
-  const offshoots = children.map((child, index) => {
+
+  const finalJoint = joints.at(-1) ?? origin;
+  const finalRise = TREE_BRANCH_DROP / 3;
+  const finalControlX = finalJoint.x + (tangents.at(-1) ?? 0) * finalRise;
+  // The main line becomes the last branch; there is no loose end below it.
+  curve.push(
+    `C ${finalControlX} ${finalJoint.y + finalRise} ` +
+      `${last.x - TREE_BRANCH_CONTROL_X} ${last.y} ${last.x} ${last.y}`
+  );
+  const offshoots = children.slice(0, -1).map((child, index) => {
     const joint = joints[index] ?? origin;
     return (
-      `M ${joint.x} ${joint.y} C ${joint.x + TREE_BRANCH_CONTROL_X} ${joint.y} ` +
+      `M ${joint.x} ${joint.y} C ${joint.x + TREE_BRANCH_CONTROL_X} ${joint.y + 4} ` +
       `${child.x - TREE_BRANCH_CONTROL_X} ${child.y} ${child.x} ${child.y}`
     );
   });
