@@ -123,7 +123,7 @@ const BranchGraphNodes = ({
                   }
                   data-tooltip={
                     composerNode.works.length === 0
-                      ? `Open dossier for ${composerNode.composer.name}`
+                      ? `Open dossier for ${composerNode.composer.name}; plotted at birth year (no works listed for this movement)`
                       : `${composerNode.composer.name} (${composerNode.composer.country}) · ${formatCount(composerNode.works.length, 'work')} — Click to ${composerNode.isExpanded ? 'collapse' : 'branch works'}`
                   }
                 >

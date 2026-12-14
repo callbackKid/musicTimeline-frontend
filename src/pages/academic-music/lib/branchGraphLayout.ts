@@ -140,7 +140,10 @@ const getComposerWorksForMovement = (
 ): AcademicWork[] => {
   return composer.works
     .filter((work) => workBelongsToMovement(work, movementId))
-    .sort((a, b) => a.year - b.year);
+    .sort((a, b) => {
+      const yearDifference = a.year - b.year;
+      return yearDifference !== 0 ? yearDifference : a.id.localeCompare(b.id);
+    });
 };
 
 export const computeBranchGraphLayout = (options: {
@@ -214,9 +217,19 @@ export const computeBranchGraphLayout = (options: {
       const movementComposers = (composersByMovement.get(movement.id) ?? [])
         .slice()
         .sort((a, b) => {
-          const firstYearA = getComposerWorksForMovement(a, movement.id)[0]?.year ?? a.born;
-          const firstYearB = getComposerWorksForMovement(b, movement.id)[0]?.year ?? b.born;
-          return firstYearA - firstYearB;
+          const firstYearA = getComposerWorksForMovement(a, movement.id)[0]?.year;
+          const firstYearB = getComposerWorksForMovement(b, movement.id)[0]?.year;
+          if (firstYearA !== firstYearB) {
+            if (firstYearA === undefined) {
+              return 1;
+            }
+            if (firstYearB === undefined) {
+              return -1;
+            }
+            return firstYearA - firstYearB;
+          }
+          const nameDifference = a.name.localeCompare(b.name);
+          return nameDifference !== 0 ? nameDifference : a.id.localeCompare(b.id);
         });
       const isExpanded = expandedMovementIds.has(movement.id) && movementComposers.length > 0;
 
