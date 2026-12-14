@@ -176,6 +176,12 @@
   opacity: 0.14;
 }
 
+.composerBranchEdge,
+.workBranchEdge {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .composerBranchEdge {
   fill: none;
   stroke-width: 2;

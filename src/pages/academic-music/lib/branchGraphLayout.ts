@@ -40,6 +40,11 @@ const MOVEMENT_NODE_RADIUS = 13;
 const LINK_ARROW_LENGTH = 9;
 const LINK_ARROW_HALF_WIDTH = 3.5;
 const MIN_CURVE_GAP = 6;
+const TREE_BRANCH_WIDTH = 36;
+const TREE_BRANCH_DROP = 22;
+const TREE_BRANCH_CONTROL_X = 15;
+const TREE_SPINE_TAIL_X = 8;
+const TREE_SPINE_TAIL_Y = 8;
 
 export type BranchWorkNode = {
   key: string;
@@ -170,18 +175,63 @@ const buildMovementLink = (
   };
 };
 
-// Stems and branches connect rows without displacing their date anchors.
+type BranchPoint = { x: number; y: number };
+
+const getSpineTangent = (
+  previous: BranchPoint | undefined,
+  current: BranchPoint,
+  next: BranchPoint | undefined
+): number => {
+  const before = previous === undefined ? 0 : (current.x - previous.x) / (current.y - previous.y);
+  const after = next === undefined ? 0 : (next.x - current.x) / (next.y - current.y);
+  if (previous === undefined) {
+    return after;
+  }
+  if (next === undefined) {
+    return before;
+  }
+  // A shared tangent keeps the joins smooth without overshooting the adjacent dates.
+  return before * after > 0 ? (2 * before * after) / (before + after) : 0;
+};
+
 export const buildTreeBranchPath = (
-  origin: { x: number; y: number },
-  children: readonly { x: number; y: number }[]
+  origin: BranchPoint,
+  children: readonly BranchPoint[]
 ): string => {
-  if (children.length === 0) {
+  const last = children.at(-1);
+  if (last === undefined) {
     return '';
   }
-  const trunkX = Math.min(origin.x, ...children.map((child) => child.x)) - MOVEMENT_NODE_RADIUS - 6;
-  const trunkEnd = Math.max(origin.y, ...children.map((child) => child.y));
-  const trunk = `M ${origin.x} ${origin.y} H ${trunkX} V ${trunkEnd}`;
-  return [trunk, ...children.map((child) => `M ${trunkX} ${child.y} H ${child.x}`)].join(' ');
+
+  const joints = children.map((child) => ({
+    x: child.x - TREE_BRANCH_WIDTH,
+    y: child.y - TREE_BRANCH_DROP,
+  }));
+  const points = [origin, ...joints];
+  if (children.length > 1) {
+    points.push({
+      x: last.x - TREE_BRANCH_WIDTH + TREE_SPINE_TAIL_X,
+      y: last.y + TREE_SPINE_TAIL_Y,
+    });
+  }
+  const tangents = points.map((point, index) =>
+    getSpineTangent(points[index - 1], point, points[index + 1])
+  );
+  const curve = points.slice(1).map((end, index) => {
+    const start = points[index] ?? origin;
+    const rise = (end.y - start.y) / 3;
+    const startControlX = start.x + (tangents[index] ?? 0) * rise;
+    const endControlX = end.x - (tangents[index + 1] ?? 0) * rise;
+    return `C ${startControlX} ${start.y + rise} ${endControlX} ${end.y - rise} ${end.x} ${end.y}`;
+  });
+  const offshoots = children.map((child, index) => {
+    const joint = joints[index] ?? origin;
+    return (
+      `M ${joint.x} ${joint.y} C ${joint.x + TREE_BRANCH_CONTROL_X} ${joint.y} ` +
+      `${child.x - TREE_BRANCH_CONTROL_X} ${child.y} ${child.x} ${child.y}`
+    );
+  });
+  return [`M ${origin.x} ${origin.y}`, ...curve, ...offshoots].join(' ');
 };
 
 const getComposerWorksForMovement = (
