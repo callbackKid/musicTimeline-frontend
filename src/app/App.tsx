@@ -4,6 +4,7 @@ import {
   lazy,
   Suspense,
   useCallback,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -36,6 +37,7 @@ import styles from './App.module.css';
 
 const SIDEBAR_STORAGE_KEY = 'music-timeline:sidebar-open';
 const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
+const ACADEMIC_QUERY_PREFIX = 'academic-';
 
 const isMobileViewport = (): boolean => window.matchMedia(MOBILE_MEDIA_QUERY).matches;
 
@@ -60,7 +62,28 @@ const readInitialTab = (): ArchiveTab => {
     return tab;
   }
   // Older shared jazz links contain filter parameters without a tab parameter.
+  if (Array.from(params.keys()).some((key) => key.startsWith(ACADEMIC_QUERY_PREFIX))) {
+    return 'academic';
+  }
   return hasJazzFilters(params) ? 'jazz' : 'academic';
+};
+
+const getArchiveUrl = (tab: ArchiveTab): URL => {
+  const url = new URL(window.location.href);
+  if (tab === 'jazz') {
+    for (const key of Array.from(url.searchParams.keys())) {
+      if (key.startsWith(ACADEMIC_QUERY_PREFIX)) {
+        url.searchParams.delete(key);
+      }
+    }
+    url.searchParams.set('tab', tab);
+  } else {
+    for (const key of TIMELINE_QUERY_KEYS) {
+      url.searchParams.delete(key);
+    }
+    url.searchParams.delete('tab');
+  }
+  return url;
 };
 
 const readInitialSidebarExpanded = (): boolean => {
@@ -84,6 +107,10 @@ const App = () => {
   const isMobile = useSyncExternalStore(subscribeToViewport, isMobileViewport);
   const [activeTab, setActiveTab] = useState<ArchiveTab>(() => readInitialTab());
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([activeTab]));
+  const [historyRevisions, setHistoryRevisions] = useState<Record<ArchiveTab, number>>({
+    academic: 0,
+    jazz: 0,
+  });
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(readInitialSidebarExpanded);
   const isSidebarModal = isMobile && isSidebarExpanded;
   const [jazzFiltersContainer, setJazzFiltersContainer] = useState<HTMLDivElement | null>(null);
@@ -97,23 +124,39 @@ const App = () => {
   }, [theme]);
 
   useLayoutEffect(() => {
-    const url = new URL(window.location.href);
-    if (activeTab === 'jazz' || hasJazzFilters(url.searchParams)) {
-      url.searchParams.set('tab', activeTab);
-    } else {
-      url.searchParams.delete('tab');
-    }
+    const url = getArchiveUrl(activeTab);
     if (url.href !== window.location.href) {
       window.history.replaceState(null, '', url);
     }
   }, [activeTab]);
 
-  const handleTabChange = useCallback((nextTab: ArchiveTab) => {
+  const showTab = useCallback((nextTab: ArchiveTab) => {
     setActiveTab(nextTab);
     setVisitedTabs((previous) =>
       previous.has(nextTab) ? previous : new Set([...previous, nextTab])
     );
   }, []);
+
+  useEffect(() => {
+    const restoreArchive = () => {
+      const nextTab = readInitialTab();
+      // Restore the URL snapshot rather than reusing the retained Activity state.
+      setHistoryRevisions((previous) => ({ ...previous, [nextTab]: previous[nextTab] + 1 }));
+      showTab(nextTab);
+    };
+    window.addEventListener('popstate', restoreArchive);
+    return () => window.removeEventListener('popstate', restoreArchive);
+  }, [showTab]);
+
+  const handleTabChange = useCallback(
+    (nextTab: ArchiveTab) => {
+      if (nextTab !== activeTab) {
+        window.history.pushState(null, '', getArchiveUrl(nextTab));
+        showTab(nextTab);
+      }
+    },
+    [activeTab, showTab]
+  );
 
   const setSidebarOpen = useCallback((nextOpen: boolean) => {
     setIsSidebarExpanded(nextOpen);
@@ -222,6 +265,7 @@ const App = () => {
                 {visitedTabs.has('jazz') && (
                   <Activity mode={activeTab === 'jazz' ? 'visible' : 'hidden'}>
                     <TimelinePage
+                      key={historyRevisions.jazz}
                       filtersContainer={jazzFiltersContainer}
                       headerContainer={jazzHeaderContainer}
                     />
@@ -246,7 +290,10 @@ const App = () => {
                           </Flex>
                         }
                       >
-                        <AcademicMusicPage filtersContainer={academicFiltersContainer} />
+                        <AcademicMusicPage
+                          key={historyRevisions.academic}
+                          filtersContainer={academicFiltersContainer}
+                        />
                       </Suspense>
                     </ErrorBoundary>
                   </Activity>

@@ -67,6 +67,10 @@ export const useTimelineState = () => {
   const yearRefs = useRef<Map<number, HTMLElement>>(new Map());
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('tab') !== 'jazz') {
+      return;
+    }
+
     const nextSearch = serializeTimelineUrlState(
       { groupBy, orientation, filters },
       window.location.search
