@@ -117,7 +117,7 @@ export const filterAcademicComposers = (
         (work) =>
           (options.selectedMovementId === null ||
             workBelongsToMovement(work, options.selectedMovementId)) &&
-          [work.title, work.genre, work.note].some(
+          [work.title, work.genre, work.note, work.leadInstrument].some(
             (value) => value !== undefined && normalizeSearchText(value).includes(normalizedSearch)
           )
       );

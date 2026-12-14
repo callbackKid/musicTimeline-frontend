@@ -70,7 +70,7 @@ const AcademicCriteriaBar = ({
             type="search"
             allowClear
             prefix={<IconSearch className={styles.searchIcon} />}
-            placeholder="Composer, work, genre, or connection…"
+            placeholder="Composer, work, genre, instrument, or connection…"
             value={search}
             onChange={(event) => {
               onSearchChange(event.target.value);

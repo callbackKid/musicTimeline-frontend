@@ -128,6 +128,9 @@ const AcademicDetailDrawer = ({
                         <Text variant="title" className={styles.workTitle}>
                           {work.title}
                         </Text>
+                        <Text variant="secondary">
+                          Lead instrument or forces · {work.leadInstrument}
+                        </Text>
                         <Flex align="center" gap={6} wrap="wrap">
                           <Text variant="secondary" className={styles.workMovement}>
                             {movementNames.join(' · ')}
