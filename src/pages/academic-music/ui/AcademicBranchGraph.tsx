@@ -1,5 +1,5 @@
 import { Flex } from 'antd';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type {
   AcademicComposer,
@@ -14,12 +14,11 @@ import {
   buildGitBranchPath,
   computeBranchGraphLayout,
   getConnectedMovementIds,
+  getGraphAxisMarks,
   getGraphYearX,
   GRAPH_BASE_TRACK_WIDTH,
-  GRAPH_DECADE_MARKS,
   GRAPH_LABEL_WIDTH,
 } from '../lib/branchGraphLayout';
-import { HALF_DECADE_MARKS, HALF_DECADE_ZOOM_THRESHOLD } from '../lib/workPinLayout';
 import BranchGraphNodes from './BranchGraphNodes';
 
 import styles from './AcademicBranchGraph.module.css';
@@ -43,25 +42,39 @@ const AcademicBranchGraph = ({
     () => new Set()
   );
   const [hoveredMovementId, setHoveredMovementId] = useState<AcademicMovementId | null>(null);
+  const [scrollerWidth, setScrollerWidth] = useState(0);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (scroller === null) {
+      return undefined;
+    }
+
+    const updateWidth = () => {
+      setScrollerWidth(scroller.clientWidth);
+    };
+    updateWidth();
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(scroller);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
     scrollerRef,
     minZoom: 1,
-    maxZoom: 3,
+    maxZoom: 6,
     step: 0.25,
     stickyLeftWidth: GRAPH_LABEL_WIDTH,
   });
 
-  const trackWidthPx = Math.round(GRAPH_BASE_TRACK_WIDTH * zoom);
+  const baseTrackWidth = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - GRAPH_LABEL_WIDTH);
+  const trackWidthPx = Math.round(baseTrackWidth * zoom);
   const boardWidthPx = GRAPH_LABEL_WIDTH + trackWidthPx;
 
-  const axisMarks = useMemo(
-    () =>
-      zoom >= HALF_DECADE_ZOOM_THRESHOLD
-        ? [...GRAPH_DECADE_MARKS, ...HALF_DECADE_MARKS].sort((a, b) => a - b)
-        : [...GRAPH_DECADE_MARKS],
-    [zoom]
-  );
+  const axisMarks = useMemo(() => getGraphAxisMarks(trackWidthPx), [trackWidthPx]);
 
   const layout = useMemo(
     () =>
@@ -173,10 +186,9 @@ const AcademicBranchGraph = ({
                 top: `${layout.centerAxisTop}px`,
                 height: `${layout.centerAxisHeight}px`,
               }}
+              aria-hidden="true"
             >
-              <Text variant="mono" className={styles.axisCornerText}>
-                TIMELINE
-              </Text>
+              <span className={styles.centerAxisLine} />
             </div>
           </div>
 
@@ -198,11 +210,14 @@ const AcademicBranchGraph = ({
               </div>
             ))}
 
-            {axisMarks.map((mark) => (
+            {axisMarks.map(({ year, isMajor }) => (
               <span
-                key={mark}
-                className={styles.verticalGridLine}
-                style={{ left: `${getGraphYearX(mark, trackWidthPx)}px` }}
+                key={year}
+                className={joinClasses(
+                  styles.verticalGridLine,
+                  !isMajor && styles.verticalGridLineMinor
+                )}
+                style={{ left: `${getGraphYearX(year, trackWidthPx)}px` }}
                 aria-hidden="true"
               />
             ))}
@@ -216,13 +231,13 @@ const AcademicBranchGraph = ({
               aria-label="Chronological axis"
             >
               <span className={styles.centerAxisLine} aria-hidden="true" />
-              {axisMarks.map((mark) => (
+              {axisMarks.map(({ year, isMajor }) => (
                 <span
-                  key={mark}
-                  className={styles.axisYearTick}
-                  style={{ left: `${getGraphYearX(mark, trackWidthPx)}px` }}
+                  key={year}
+                  className={joinClasses(styles.axisYearTick, !isMajor && styles.axisYearTickMinor)}
+                  style={{ left: `${getGraphYearX(year, trackWidthPx)}px` }}
                 >
-                  {mark}
+                  {year}
                 </span>
               ))}
             </div>

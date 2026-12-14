@@ -2,6 +2,7 @@ import { Flex, Layout } from 'antd';
 import { createPortal } from 'react-dom';
 
 import { academicComposers, academicMovements } from '@/entities/academic-movements';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
 import { useAcademicMusicState } from '../model/useAcademicMusicState';
@@ -110,7 +111,14 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
           filtersContainer
         )}
 
-      <Layout.Content className={styles.stage}>{renderContent()}</Layout.Content>
+      <Layout.Content
+        className={joinClasses(
+          styles.stage,
+          viewMode === 'graph' && filteredComposers.length > 0 && styles.stageFullBleed
+        )}
+      >
+        {renderContent()}
+      </Layout.Content>
 
       <AcademicDetailDrawer
         composer={selectedComposer}

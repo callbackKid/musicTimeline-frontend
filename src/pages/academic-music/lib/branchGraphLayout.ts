@@ -13,11 +13,15 @@ import {
 
 export const GRAPH_LABEL_WIDTH = 176;
 export const GRAPH_BASE_TRACK_WIDTH = 1280;
-export const GRAPH_START_YEAR = 1880;
-export const GRAPH_END_YEAR = 2026;
-export const GRAPH_DECADE_MARKS = [
-  1880, 1890, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020,
-] as const;
+const GRAPH_START_YEAR = 1880;
+const GRAPH_END_YEAR = 2026;
+const AXIS_STEP_CANDIDATES = [1, 2, 5, 10] as const;
+const MIN_AXIS_TICK_GAP_PX = 44; // Minimum spacing so 4-digit year labels never collide.
+
+export type GraphAxisMark = {
+  year: number;
+  isMajor: boolean;
+};
 
 const TRACK_PADDING_LEFT = 56;
 const TRACK_PADDING_RIGHT = 120;
@@ -97,11 +101,28 @@ export type BranchGraphLayout = {
   edges: BranchEdgeLayout[];
 };
 
+const getGraphUsableWidth = (trackWidthPx: number): number =>
+  Math.max(300, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
+
 export const getGraphYearX = (year: number, trackWidthPx: number): number => {
-  const usableWidth = Math.max(300, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
+  const usableWidth = getGraphUsableWidth(trackWidthPx);
   const clamped = Math.min(Math.max(year, GRAPH_START_YEAR), GRAPH_END_YEAR);
   const ratio = (clamped - GRAPH_START_YEAR) / (GRAPH_END_YEAR - GRAPH_START_YEAR);
   return Math.round(TRACK_PADDING_LEFT + ratio * usableWidth);
+};
+
+export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
+  const usableWidth = getGraphUsableWidth(trackWidthPx);
+  const pixelsPerYear = usableWidth / (GRAPH_END_YEAR - GRAPH_START_YEAR);
+  const step =
+    AXIS_STEP_CANDIDATES.find((candidate) => candidate * pixelsPerYear >= MIN_AXIS_TICK_GAP_PX) ??
+    10;
+
+  const marks: GraphAxisMark[] = [];
+  for (let year = GRAPH_START_YEAR; year <= GRAPH_END_YEAR; year += step) {
+    marks.push({ year, isMajor: year % 10 === 0 });
+  }
+  return marks;
 };
 
 export const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): string => {

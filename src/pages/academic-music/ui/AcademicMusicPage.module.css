@@ -11,6 +11,10 @@
   padding: 12px 16px 28px;
 }
 
+.stageFullBleed {
+  padding: 12px 0 28px;
+}
+
 .emptyState {
   max-width: 480px;
   margin: 56px auto;
@@ -44,5 +48,9 @@
 @media (max-width: 760px) {
   .stage {
     padding: 14px 16px 32px;
+  }
+
+  .stageFullBleed {
+    padding: 14px 0 32px;
   }
 }
