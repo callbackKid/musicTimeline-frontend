@@ -1,4 +1,5 @@
 import { Flex } from 'antd';
+import type { KeyboardEvent } from 'react';
 
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
@@ -24,6 +25,33 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
     { id: 'artist', label: 'Artist', selectedCount: filters.artistIds.length },
     { id: 'movement', label: 'Scene / Movement', selectedCount: filters.movements.length },
   ];
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = filterTabs.findIndex((tab) => tab.id === activeTab);
+    let nextIndex: number;
+    switch (event.key) {
+      case 'ArrowLeft':
+        nextIndex = (currentIndex + filterTabs.length - 1) % filterTabs.length;
+        break;
+      case 'ArrowRight':
+        nextIndex = (currentIndex + 1) % filterTabs.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = filterTabs.length - 1;
+        break;
+      default:
+        return;
+    }
+    const nextTab = filterTabs[nextIndex];
+    if (nextTab !== undefined) {
+      event.preventDefault();
+      onActiveTabChange(nextTab.id);
+      document.getElementById(`jazz-filter-tab-${nextTab.id}`)?.focus();
+    }
+  };
 
   return (
     <Flex vertical gap={12} className={styles.rowTabs}>
@@ -59,6 +87,7 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
           wrap="wrap"
           role="tablist"
           aria-label="Choose filter criterion"
+          onKeyDown={handleKeyDown}
         >
           {filterTabs.map((tab) => {
             const isSelected = activeTab === tab.id;
@@ -66,7 +95,10 @@ const FilterByRow = ({ activeTab, onActiveTabChange, filters, onEraSelect }: Fil
               <AppButton
                 key={tab.id}
                 variant="tab"
+                id={`jazz-filter-tab-${tab.id}`}
                 role="tab"
+                tabIndex={isSelected ? 0 : -1}
+                aria-controls="jazz-filter-panel"
                 aria-selected={isSelected}
                 className={joinClasses(
                   styles.criterionTab,

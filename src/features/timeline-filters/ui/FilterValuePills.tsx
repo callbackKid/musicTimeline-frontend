@@ -54,7 +54,8 @@ const FilterValuePills = ({
     wrap="wrap"
     className={styles.valuePills}
     role="tabpanel"
-    aria-label={`Select ${activeTab} values`}
+    id="jazz-filter-panel"
+    aria-labelledby={`jazz-filter-tab-${activeTab}`}
   >
     {activeTab === 'genre' &&
       ALL_GENRES.map((genre) => {
