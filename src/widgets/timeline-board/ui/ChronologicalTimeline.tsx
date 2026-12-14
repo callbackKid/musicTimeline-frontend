@@ -57,6 +57,7 @@ const ChronologicalTimeline = ({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
     scrollerRef,
+    isScrollerMounted: orientation === 'horizontal',
     minZoom: 0.75,
     maxZoom: 2,
     step: 0.25,

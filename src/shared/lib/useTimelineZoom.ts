@@ -6,6 +6,7 @@ type UseTimelineZoomOptions = {
   maxZoom?: number;
   step?: number;
   stickyLeftWidth?: number;
+  isScrollerMounted?: boolean;
 };
 
 type PendingAnchor = {
@@ -24,6 +25,7 @@ export const useTimelineZoom = ({
   maxZoom = 4,
   step = 0.25,
   stickyLeftWidth = 0,
+  isScrollerMounted = true,
 }: UseTimelineZoomOptions) => {
   const [zoom, setZoomState] = useState(1);
   const pendingAnchorRef = useRef<PendingAnchor | null>(null);
@@ -73,7 +75,7 @@ export const useTimelineZoom = ({
 
   useEffect(() => {
     const scroller = scrollerRef.current;
-    if (scroller === null) {
+    if (!isScrollerMounted || scroller === null) {
       return undefined;
     }
 
@@ -90,7 +92,7 @@ export const useTimelineZoom = ({
     return () => {
       scroller.removeEventListener('wheel', handleWheel);
     };
-  }, [applyZoom, scrollerRef]);
+  }, [applyZoom, isScrollerMounted, scrollerRef]);
 
   const zoomIn = useCallback(() => {
     applyZoom(zoomRef.current + step);
