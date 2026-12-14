@@ -29,7 +29,6 @@ const GRAPH_END_YEAR =
   CATALOG_YEAR_PADDING;
 const MOVEMENT_EDGE_YEARS: Partial<Record<AcademicMovementId, number>> = {
   'late-romanticism': GRAPH_START_YEAR,
-  'new-complexity': GRAPH_END_YEAR,
 };
 const AXIS_STEP_CANDIDATES = [1, 2, 5, 10, 20, 50] as const;
 const MIN_AXIS_TICK_GAP_PX = 44; // Minimum spacing so 4-digit year labels never collide.
