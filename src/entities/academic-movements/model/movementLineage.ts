@@ -1,6 +1,7 @@
 import type { AcademicMovementId } from './types';
 
-export type AcademicBranchLaneId = 'serial' | 'timbral' | 'core' | 'russian-folk' | 'experimental';
+export type AcademicBranchLaneId =
+  'serial' | 'complexity' | 'timbral' | 'core' | 'folk' | 'soviet' | 'experimental' | 'minimal';
 
 export type AcademicBranchLane = {
   id: AcademicBranchLaneId;
@@ -18,10 +19,17 @@ export type AcademicMovementEdge = {
 export const ACADEMIC_BRANCH_LANES: readonly AcademicBranchLane[] = [
   {
     id: 'serial',
-    label: 'Serial & Complexity',
+    label: 'Serial',
     accentColor: 'var(--genre-free)',
     accentSoftBg: 'var(--genre-free-bg)',
     accentBorder: 'var(--genre-free-border)',
+  },
+  {
+    id: 'complexity',
+    label: 'Complexity',
+    accentColor: 'var(--genre-spiritual)',
+    accentSoftBg: 'var(--genre-spiritual-bg)',
+    accentBorder: 'var(--genre-spiritual-border)',
   },
   {
     id: 'timbral',
@@ -38,15 +46,29 @@ export const ACADEMIC_BRANCH_LANES: readonly AcademicBranchLane[] = [
     accentBorder: 'var(--genre-bebop-border)',
   },
   {
-    id: 'russian-folk',
-    label: 'Folk & Soviet',
+    id: 'folk',
+    label: 'Folk',
+    accentColor: 'var(--genre-post-bop)',
+    accentSoftBg: 'var(--genre-post-bop-bg)',
+    accentBorder: 'var(--genre-post-bop-border)',
+  },
+  {
+    id: 'soviet',
+    label: 'Soviet',
     accentColor: 'var(--genre-hard-bop)',
     accentSoftBg: 'var(--genre-hard-bop-bg)',
     accentBorder: 'var(--genre-hard-bop-border)',
   },
   {
     id: 'experimental',
-    label: 'Experimental & Minimal',
+    label: 'Experimental',
+    accentColor: 'var(--genre-funk)',
+    accentSoftBg: 'var(--genre-funk-bg)',
+    accentBorder: 'var(--genre-funk-border)',
+  },
+  {
+    id: 'minimal',
+    label: 'Minimal',
     accentColor: 'var(--genre-fusion)',
     accentSoftBg: 'var(--genre-fusion-bg)',
     accentBorder: 'var(--genre-fusion-border)',
@@ -72,18 +94,18 @@ export const MOVEMENT_BRANCH_LANE: Record<AcademicMovementId, AcademicBranchLane
   'second-viennese-school': 'serial',
   'twelve-tone-composition': 'serial',
   'postwar-serialism': 'serial',
-  'new-complexity': 'serial',
-  'folk-influenced-modernism': 'russian-folk',
-  primitivism: 'russian-folk',
-  'early-soviet-avant-garde': 'russian-folk',
-  'soviet-classical-music': 'russian-folk',
-  'postwar-soviet-modernism': 'russian-folk',
-  'musical-collage-and-polystylism': 'russian-folk',
+  'new-complexity': 'complexity',
+  'folk-influenced-modernism': 'folk',
+  primitivism: 'folk',
+  'early-soviet-avant-garde': 'soviet',
+  'soviet-classical-music': 'soviet',
+  'postwar-soviet-modernism': 'soviet',
+  'musical-collage-and-polystylism': 'soviet',
   'jazz-in-classical-music': 'experimental',
-  'spiritual-music-and-tintinnabuli': 'experimental',
+  'spiritual-music-and-tintinnabuli': 'minimal',
   'aleatoric-and-experimental': 'experimental',
   'third-stream': 'experimental',
-  'minimalism-and-postminimalism': 'experimental',
+  'minimalism-and-postminimalism': 'minimal',
   'multimedia-and-performance-art': 'experimental',
 };
 
