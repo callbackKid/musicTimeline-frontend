@@ -89,6 +89,12 @@ const AcademicCriteriaBar = ({
             </AppButton>
           )}
         </Flex>
+        {search.trim().length > 0 && (
+          <Text variant="muted" paragraph>
+            Search matches profiles, works and historical connections. The work count covers the
+            listed composers, not just works that match the search.
+          </Text>
+        )}
       </Flex>
 
       <Flex vertical gap={12} className={styles.sectionBlock}>
