@@ -21,6 +21,7 @@
   position: relative;
   display: flex;
   min-width: 100%;
+  transition-property: none;
 }
 
 .laneColumn {
@@ -68,6 +69,7 @@
 .canvasTrack {
   position: relative;
   flex: 1;
+  transition-property: none;
 }
 
 .laneTrackBand {

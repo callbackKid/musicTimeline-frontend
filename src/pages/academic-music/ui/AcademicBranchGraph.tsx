@@ -20,9 +20,12 @@ import {
   GRAPH_LABEL_WIDTH,
 } from '../lib/branchGraphLayout';
 import { useAcademicMobile } from '../lib/useAcademicMobile';
+import { useBranchMovementScrollAnchor } from '../lib/useBranchMovementScrollAnchor';
 import BranchGraphNodes from './BranchGraphNodes';
 
 import styles from './AcademicBranchGraph.module.css';
+
+const EXPANDED_TRACK_SCALE = 1.5;
 
 type AcademicBranchGraphProps = {
   movements: readonly AcademicMovement[];
@@ -76,8 +79,13 @@ const AcademicBranchGraph = ({
   });
 
   const baseTrackWidth = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
-  const trackWidthPx = Math.round(baseTrackWidth * zoom);
-  const boardWidthPx = labelWidth + trackWidthPx;
+  const hasVisibleExpansion = movements.some(
+    ({ id }) =>
+      expandedMovementIds.has(id) &&
+      filteredComposers.some(({ movementIds }) => movementIds.includes(id))
+  );
+  const trackScale = hasVisibleExpansion ? EXPANDED_TRACK_SCALE : 1;
+  const trackWidthPx = Math.round(baseTrackWidth * zoom * trackScale);
 
   const axisMarks = useMemo(() => getGraphAxisMarks(trackWidthPx), [trackWidthPx]);
 
@@ -111,12 +119,15 @@ const AcademicBranchGraph = ({
     }
   }, [isMobile, labelWidth, layout.movementNodes, scrollerWidth]);
 
+  const rememberMovementAnchor = useBranchMovementScrollAnchor(scrollerRef, layout.movementNodes);
+
   const connectedMovementIds = useMemo(
     () => getConnectedMovementIds(hoveredMovementId, layout.edges),
     [hoveredMovementId, layout.edges]
   );
 
   const toggleMovement = (movementId: AcademicMovementId) => {
+    rememberMovementAnchor(movementId);
     setExpandedMovementIds((previous) => {
       const next = new Set(previous);
       if (next.has(movementId)) {
@@ -158,8 +169,8 @@ const AcademicBranchGraph = ({
       >
         <Text variant="muted" className={styles.graphHint}>
           Scroll sideways for more years · Published dates are marked; other dates are from the
-          catalog · Composers are ordered by their earliest listed work in each movement · Click a
-          movement node to expand · Click a composer to branch works · Click a work to listen
+          catalog · Composers are ordered by their earliest listed work in each movement · Open a
+          movement to widen the graph · Click a composer to branch works · Click a work to listen
         </Text>
         <Flex align="center" gap={10}>
           {expandedCount > 0 && (
@@ -183,7 +194,7 @@ const AcademicBranchGraph = ({
       <div className={styles.graphScroller} ref={scrollerRef}>
         <div
           className={styles.graphBoard}
-          style={{ width: `max(100%, ${boardWidthPx}px)`, height: `${layout.totalHeight}px` }}
+          style={{ width: `${labelWidth + trackWidthPx}px`, height: `${layout.totalHeight}px` }}
         >
           <div
             className={styles.laneColumn}
