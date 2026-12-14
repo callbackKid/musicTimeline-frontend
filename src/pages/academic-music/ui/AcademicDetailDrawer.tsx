@@ -6,6 +6,7 @@ import {
   formatLifespan,
   getMovementById,
   getRelatedComposersByMovement,
+  getWorkTimelineDateLabel,
 } from '@/entities/academic-movements';
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
@@ -122,7 +123,7 @@ const AcademicDetailDrawer = ({
                       )}
                     >
                       <Text variant="mono" className={styles.workYear}>
-                        {work.dateLabel ?? work.year}
+                        {getWorkTimelineDateLabel(work)}
                       </Text>
                       <Flex vertical gap={4} className={styles.workInfo}>
                         <Text variant="title" className={styles.workTitle}>

@@ -1,4 +1,8 @@
-import type { AcademicComposer, AcademicMovementId } from '@/entities/academic-movements';
+import {
+  type AcademicComposer,
+  type AcademicMovementId,
+  getWorkTimelineDateLabel,
+} from '@/entities/academic-movements';
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
@@ -165,8 +169,8 @@ const BranchGraphNodes = ({
                   onClick={() => {
                     onSelectComposer(workNode.composer, workNode.work.id);
                   }}
-                  aria-label={`${workNode.composer.name} — ${workNode.work.title} (${workNode.work.dateLabel ?? workNode.work.year})`}
-                  data-tooltip={`${workNode.work.dateLabel ?? workNode.work.year} · ${workNode.work.title} — Click to open & listen`}
+                  aria-label={`${workNode.composer.name} — ${workNode.work.title} (${getWorkTimelineDateLabel(workNode.work)})`}
+                  data-tooltip={`${getWorkTimelineDateLabel(workNode.work)} · ${workNode.work.title} — Click to open & listen`}
                 >
                   <span
                     className={styles.workDot}
@@ -174,7 +178,7 @@ const BranchGraphNodes = ({
                     aria-hidden="true"
                   />
                   <Text variant="mono" className={styles.workYear}>
-                    {workNode.work.dateLabel ?? workNode.work.year}
+                    {getWorkTimelineDateLabel(workNode.work)}
                   </Text>
                   <Text variant="inherit" className={styles.workTitle}>
                     {workNode.work.title}

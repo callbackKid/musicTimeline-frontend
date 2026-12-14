@@ -5,6 +5,8 @@ export {
   getMovementById,
   getMovementsForCountry,
   getRelatedComposersByMovement,
+  getWorkTimelineDateLabel,
+  getWorkTimelineYear,
   workBelongsToMovement,
 } from './lib/catalog';
 export { academicConnections } from './model/academicConnections';

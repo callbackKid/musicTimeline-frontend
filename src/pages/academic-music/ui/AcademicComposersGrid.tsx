@@ -6,6 +6,7 @@ import {
   type AcademicMovement,
   formatLifespan,
   getMovementById,
+  getWorkTimelineDateLabel,
   workBelongsToMovement,
 } from '@/entities/academic-movements';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
@@ -84,7 +85,7 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
                     }}
                   >
                     <Text variant="mono" className={styles.cardWorkYear}>
-                      {work.dateLabel ?? work.year}
+                      {getWorkTimelineDateLabel(work)}
                     </Text>
                     <Text variant="inherit" className={styles.cardWorkTitle}>
                       {work.title}

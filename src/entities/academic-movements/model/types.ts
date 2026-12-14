@@ -14,6 +14,7 @@ export type AcademicWork = {
   id: string;
   title: string;
   year: number;
+  publicationYear?: number;
   movementId: AcademicMovementId;
   leadInstrument: string;
   relatedMovementIds?: AcademicMovementId[];

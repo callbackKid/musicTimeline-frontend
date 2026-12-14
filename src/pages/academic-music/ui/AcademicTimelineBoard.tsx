@@ -7,6 +7,8 @@ import {
   type AcademicMovement,
   formatLifespan,
   getMovementById,
+  getWorkTimelineDateLabel,
+  getWorkTimelineYear,
   workBelongsToMovement,
 } from '@/entities/academic-movements';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
@@ -74,7 +76,7 @@ const AcademicTimelineBoard = ({
     const shortLabels = works.map((work) => shortenWorkLabel(work.title));
     const { topPositionsPx, rowHeightPx } = computeWorkPinLayout(
       works.map((work, index) => ({
-        year: work.year,
+        year: getWorkTimelineYear(work),
         label: shortLabels[index] ?? work.title,
       })),
       trackWidthPx
@@ -121,7 +123,7 @@ const AcademicTimelineBoard = ({
 
           {works.map((work, workIndex) => {
             const workMovement = getMovementById(work.movementId);
-            const workLeftPct = getAcademicYearPercent(work.year);
+            const workLeftPct = getAcademicYearPercent(getWorkTimelineYear(work));
             const pinAnchor = getPinAnchor(workLeftPct);
             const pinTopPx = topPositionsPx[workIndex] ?? Math.round(rowHeightPx / 2);
             const shortLabel = shortLabels[workIndex] ?? shortenWorkLabel(work.title);
@@ -143,8 +145,8 @@ const AcademicTimelineBoard = ({
                   borderColor: workMovement.accentColor,
                 }}
                 onClick={() => onSelectComposer(composer, work.id)}
-                aria-label={`${composer.name} — ${work.title} (${work.dateLabel ?? work.year})`}
-                data-tooltip={`${work.dateLabel ?? work.year} · ${work.title} — Click to open & listen`}
+                aria-label={`${composer.name} — ${work.title} (${getWorkTimelineDateLabel(work)})`}
+                data-tooltip={`${getWorkTimelineDateLabel(work)} · ${work.title} — Click to open & listen`}
               >
                 <span
                   className={styles.workPinDot}
@@ -152,7 +154,7 @@ const AcademicTimelineBoard = ({
                   aria-hidden="true"
                 />
                 <Text variant="mono" className={styles.workPinYear}>
-                  {work.dateLabel ?? work.year}
+                  {getWorkTimelineDateLabel(work)}
                 </Text>
                 <Text variant="inherit" className={styles.workPinText}>
                   {shortLabel}
@@ -175,8 +177,8 @@ const AcademicTimelineBoard = ({
         className={styles.timelineToolbar}
       >
         <Text variant="muted" className={styles.timelineHint}>
-          Pinch or Ctrl + scroll over the timeline to stretch years wider · Click any piece to
-          listen
+          Pinch or Ctrl + scroll over the timeline to stretch years wider · Published dates are
+          marked; other dates are from the catalog. Click any piece to listen
         </Text>
         <TimelineZoomControls
           zoom={zoom}

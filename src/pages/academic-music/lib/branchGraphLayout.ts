@@ -7,6 +7,7 @@ import {
   type AcademicMovement,
   type AcademicMovementId,
   type AcademicWork,
+  getWorkTimelineYear,
   MOVEMENT_BRANCH_LANE,
   workBelongsToMovement,
 } from '@/entities/academic-movements';
@@ -155,7 +156,7 @@ const getComposerWorksForMovement = (
   return composer.works
     .filter((work) => workBelongsToMovement(work, movementId))
     .sort((a, b) => {
-      const yearDifference = a.year - b.year;
+      const yearDifference = getWorkTimelineYear(a) - getWorkTimelineYear(b);
       return yearDifference !== 0 ? yearDifference : a.id.localeCompare(b.id);
     });
 };
@@ -231,8 +232,10 @@ export const computeBranchGraphLayout = (options: {
       const movementComposers = (composersByMovement.get(movement.id) ?? [])
         .slice()
         .sort((a, b) => {
-          const firstYearA = getComposerWorksForMovement(a, movement.id)[0]?.year;
-          const firstYearB = getComposerWorksForMovement(b, movement.id)[0]?.year;
+          const firstWorkA = getComposerWorksForMovement(a, movement.id)[0];
+          const firstWorkB = getComposerWorksForMovement(b, movement.id)[0];
+          const firstYearA = firstWorkA === undefined ? undefined : getWorkTimelineYear(firstWorkA);
+          const firstYearB = firstWorkB === undefined ? undefined : getWorkTimelineYear(firstWorkB);
           if (firstYearA !== firstYearB) {
             if (firstYearA === undefined) {
               return 1;
@@ -267,7 +270,9 @@ export const computeBranchGraphLayout = (options: {
         for (const composer of item.composers) {
           const composerKey = `${item.movement.id}:${composer.id}`;
           const works = getComposerWorksForMovement(composer, item.movement.id);
-          const earliestWorkYear = works[0]?.year ?? composer.born;
+          const firstWork = works[0];
+          const earliestWorkYear =
+            firstWork === undefined ? composer.born : getWorkTimelineYear(firstWork);
           const composerX = getGraphYearX(earliestWorkYear, trackWidthPx);
           const composerY = nextExpansionY + Math.round(COMPOSER_ROW_HEIGHT / 2);
           nextExpansionY += COMPOSER_ROW_HEIGHT;
@@ -277,7 +282,7 @@ export const computeBranchGraphLayout = (options: {
 
           if (isComposerExpanded) {
             for (const work of works) {
-              const workX = getGraphYearX(work.year, trackWidthPx);
+              const workX = getGraphYearX(getWorkTimelineYear(work), trackWidthPx);
               const workY = nextExpansionY + Math.round(WORK_ROW_HEIGHT / 2);
               nextExpansionY += WORK_ROW_HEIGHT;
 

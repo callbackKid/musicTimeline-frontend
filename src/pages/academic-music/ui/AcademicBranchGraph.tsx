@@ -137,9 +137,9 @@ const AcademicBranchGraph = ({
         className={styles.graphToolbar}
       >
         <Text variant="muted" className={styles.graphHint}>
-          Scroll sideways for later years · Composers are ordered by their earliest listed work in
-          each movement · Click a movement node to expand · Click a composer to branch works · Click
-          a work to listen
+          Scroll sideways for later years · Published dates are marked; other dates are from the
+          catalog · Composers are ordered by their earliest listed work in each movement · Click a
+          movement node to expand · Click a composer to branch works · Click a work to listen
         </Text>
         <Flex align="center" gap={10}>
           {expandedCount > 0 && (

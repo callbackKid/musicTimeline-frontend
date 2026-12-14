@@ -62,6 +62,14 @@ export const getCountriesForMovement = (
 export const formatLifespan = (born: number, died?: number): string =>
   died !== undefined ? `${born}–${died}` : `b. ${born}`;
 
+export const getWorkTimelineYear = (work: AcademicWork): number =>
+  work.publicationYear ?? work.year;
+
+export const getWorkTimelineDateLabel = (work: AcademicWork): string =>
+  work.publicationYear === undefined
+    ? (work.dateLabel ?? String(work.year))
+    : `pub. ${work.publicationYear}`;
+
 export const workBelongsToMovement = (
   work: AcademicWork,
   movementId: AcademicMovementId
