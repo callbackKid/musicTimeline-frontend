@@ -161,6 +161,7 @@
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.5;
+  stroke-linecap: round;
   transition: stroke-width 140ms ease;
 }
 

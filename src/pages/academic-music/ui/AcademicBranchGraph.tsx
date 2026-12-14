@@ -1,5 +1,5 @@
 import { Flex } from 'antd';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import type {
   AcademicComposer,
@@ -36,6 +36,7 @@ const AcademicBranchGraph = ({
   onSelectComposer,
 }: AcademicBranchGraphProps) => {
   const isMobile = useAcademicMobile();
+  const edgeClipPrefix = useId();
   const labelWidth = isMobile ? 124 : GRAPH_LABEL_WIDTH;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const hasSetInitialScroll = useRef(false);
@@ -274,7 +275,14 @@ const AcademicBranchGraph = ({
               height={layout.totalHeight}
               aria-hidden="true"
             >
-              {layout.edges.map((edge) => {
+              <defs>
+                {layout.edges.map((edge, index) => (
+                  <clipPath key={edge.key} id={`${edgeClipPrefix}-${index}`}>
+                    <path d={edge.clipPath} clipRule="evenodd" />
+                  </clipPath>
+                ))}
+              </defs>
+              {layout.edges.map((edge, index) => {
                 const isHighlighted =
                   hoveredMovementId !== null &&
                   (edge.from === hoveredMovementId || edge.to === hoveredMovementId);
@@ -289,7 +297,11 @@ const AcademicBranchGraph = ({
                     )}
                     style={isHighlighted ? { color: edge.accentColor } : undefined}
                   >
-                    <path d={edge.path} className={styles.movementEdge} />
+                    <path
+                      d={edge.path}
+                      className={styles.movementEdge}
+                      clipPath={`url(#${edgeClipPrefix}-${index})`}
+                    />
                     <path d={edge.arrowPath} className={styles.arrowFill} />
                   </g>
                 );

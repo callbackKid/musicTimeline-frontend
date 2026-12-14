@@ -39,7 +39,11 @@ const EXPANSION_BOTTOM_GAP = 14;
 const MOVEMENT_NODE_RADIUS = 13;
 const LINK_ARROW_LENGTH = 9;
 const LINK_ARROW_HALF_WIDTH = 3.5;
-const MIN_CURVE_GAP = 6;
+const LINK_APPROACH_LENGTH = 20; // Includes the straight shaft leading into the arrowhead.
+const LINK_PORT_ANGLES = [0, -25, 25, -50, 50, -75, 75].map((degrees) => (degrees * Math.PI) / 180);
+const LINK_NODE_CLEARANCE = 27; // Keeps unrelated paths clear of both the circle and its arrows.
+const MIN_LINK_CONTROL_GAP = 2;
+const NODE_INTERIOR_INSET = 3;
 const TREE_BRANCH_WIDTH = 36;
 const TREE_BRANCH_DROP = 22;
 const TREE_BRANCH_CONTROL_X = 15;
@@ -97,6 +101,7 @@ export type BranchEdgeLayout = {
   to: AcademicMovementId;
   path: string;
   arrowPath: string;
+  clipPath: string;
   accentColor: string;
 };
 
@@ -133,46 +138,91 @@ export const getGraphAxisMarks = (trackWidthPx: number): GraphAxisMark[] => {
   return marks;
 };
 
-const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): string => {
-  if (Math.abs(y1 - y2) < 1) {
-    return `M ${x1} ${y1} L ${x2} ${y2}`;
-  }
-  const horizontalDelta = x2 - x1;
-  const controlOffset = Math.min(110, horizontalDelta * 0.45);
-  const controlX1 = x1 + controlOffset;
-  const controlX2 = x2 - controlOffset;
-  return `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
+const getLinkPort = (
+  source: BranchPoint,
+  target: BranchPoint,
+  occupiedPorts: ReadonlySet<number>
+): number => {
+  const gap = target.x - source.x;
+  const rise = source.y - target.y;
+  const preferredAngle = Math.atan2(rise, gap) / 2;
+  const horizontalRoom = gap + MOVEMENT_NODE_RADIUS - NODE_INTERIOR_INSET;
+  const approachRadius = MOVEMENT_NODE_RADIUS + LINK_APPROACH_LENGTH;
+  const availablePorts = LINK_PORT_ANGLES.filter((angle) => !occupiedPorts.has(angle)).sort(
+    (first, second) => Math.abs(first - preferredAngle) - Math.abs(second - preferredAngle)
+  );
+  return (
+    availablePorts.find(
+      (angle) =>
+        Math.cos(angle) * approachRadius + MIN_LINK_CONTROL_GAP <= horizontalRoom &&
+        (rise === 0 || Math.abs(angle) <= Math.PI / 4 || Math.sign(angle) === Math.sign(rise))
+    ) ??
+    availablePorts[0] ??
+    preferredAngle
+  );
 };
 
-const buildMovementLink = (
-  source: { x: number; y: number },
-  target: { x: number; y: number }
-): { path: string; arrowPath: string } => {
-  const dx = target.x - source.x;
-  const dy = target.y - source.y;
-  const useCurve = dx >= MOVEMENT_NODE_RADIUS * 2 + MIN_CURVE_GAP;
-  const distance = Math.hypot(dx, dy);
-  // When the years are close, approach the circles diagonally instead of bending backward.
-  const directionX = useCurve || distance === 0 ? 1 : dx / distance;
-  const directionY = useCurve || distance === 0 ? 0 : dy / distance;
-  const startX = source.x + directionX * MOVEMENT_NODE_RADIUS;
-  const startY = source.y + directionY * MOVEMENT_NODE_RADIUS;
+const buildMovementLink = (source: BranchPoint, target: BranchPoint, angle: number) => {
+  const directionX = Math.cos(angle);
+  const directionY = -Math.sin(angle);
   const tipX = target.x - directionX * MOVEMENT_NODE_RADIUS;
   const tipY = target.y - directionY * MOVEMENT_NODE_RADIUS;
-  const length = Math.min(LINK_ARROW_LENGTH, Math.hypot(tipX - startX, tipY - startY) / 2);
-  const halfWidth = (length / LINK_ARROW_LENGTH) * LINK_ARROW_HALF_WIDTH;
-  const baseX = tipX - directionX * length;
-  const baseY = tipY - directionY * length;
-  const sideX = directionY * halfWidth;
-  const sideY = directionX * halfWidth;
+  const approachX = tipX - directionX * LINK_APPROACH_LENGTH;
+  const approachY = tipY - directionY * LINK_APPROACH_LENGTH;
+  // Close dates can use the inside-left of the source circle without moving its year anchor.
+  const startX = Math.max(
+    source.x - MOVEMENT_NODE_RADIUS + NODE_INTERIOR_INSET,
+    Math.min(source.x, approachX - MIN_LINK_CONTROL_GAP)
+  );
+  const horizontalGap = Math.max(0, approachX - startX);
+  const startControlX = startX + Math.min(90, horizontalGap * 0.45);
+  const endControlLength = Math.min(26, horizontalGap / (2 * directionX));
+  const endControlX = approachX - directionX * endControlLength;
+  const endControlY = approachY - directionY * endControlLength;
+  const baseX = tipX - directionX * LINK_ARROW_LENGTH;
+  const baseY = tipY - directionY * LINK_ARROW_LENGTH;
+  const sideX = directionY * LINK_ARROW_HALF_WIDTH;
+  const sideY = directionX * LINK_ARROW_HALF_WIDTH;
   return {
-    path: useCurve
-      ? buildGitBranchPath(startX, startY, tipX, tipY)
-      : `M ${startX} ${startY} L ${tipX} ${tipY}`,
+    path:
+      `M ${startX} ${source.y} C ${startControlX} ${source.y} ${endControlX} ${endControlY} ` +
+      `${approachX} ${approachY} L ${baseX} ${baseY}`,
     arrowPath:
       `M ${tipX} ${tipY} L ${baseX - sideX} ${baseY + sideY} ` +
       `L ${baseX + sideX} ${baseY - sideY} Z`,
+    left: Math.min(startX, approachX),
+    right: tipX,
+    top: Math.min(source.y, endControlY, approachY, tipY),
+    bottom: Math.max(source.y, endControlY, approachY, tipY),
   };
+};
+
+const buildMovementLinkClip = (
+  route: ReturnType<typeof buildMovementLink>,
+  source: BranchMovementNode,
+  target: BranchMovementNode,
+  nodes: readonly BranchMovementNode[],
+  width: number,
+  height: number
+): string => {
+  const clearance = LINK_NODE_CLEARANCE;
+  const gaps = nodes.filter(
+    (node) =>
+      node !== source &&
+      node !== target &&
+      node.x >= route.left - clearance &&
+      node.x <= route.right + clearance &&
+      node.y >= route.top - clearance &&
+      node.y <= route.bottom + clearance
+  );
+  const circleHole = ({ x, y }: BranchPoint, radius: number): string =>
+    `M ${x - radius} ${y} a ${radius} ${radius} 0 1 0 ${radius * 2} 0 ` +
+    `a ${radius} ${radius} 0 1 0 ${-radius * 2} 0 Z`;
+  const holes = [
+    circleHole(source, MOVEMENT_NODE_RADIUS),
+    ...gaps.map((node) => circleHole(node, clearance)),
+  ];
+  return [`M 0 0 H ${width} V ${height} H 0 Z`, ...holes].join(' ');
 };
 
 type BranchPoint = { x: number; y: number };
@@ -446,7 +496,7 @@ export const computeBranchGraphLayout = (options: {
     }
   }
 
-  const edges: BranchEdgeLayout[] = [];
+  const incomingLinks = new Map<BranchMovementNode, BranchMovementNode[]>();
   for (const edge of ACADEMIC_MOVEMENT_EDGES) {
     const source = movementNodeById.get(edge.from);
     const target = movementNodeById.get(edge.to);
@@ -457,15 +507,37 @@ export const computeBranchGraphLayout = (options: {
     ) {
       continue;
     }
-    const { path, arrowPath } = buildMovementLink(source, target);
-    edges.push({
-      key: `${edge.from}->${edge.to}`,
-      from: edge.from,
-      to: edge.to,
-      path,
-      arrowPath,
-      accentColor: target.accentColor,
-    });
+    const sources = incomingLinks.get(target) ?? [];
+    sources.push(source);
+    incomingLinks.set(target, sources);
+  }
+
+  const edges: BranchEdgeLayout[] = [];
+  for (const [target, sources] of incomingLinks) {
+    const occupiedPorts = new Set<number>();
+    // Short links have the least room to turn and get first pick of the incoming ports.
+    sources.sort((first, second) => second.x - first.x);
+    for (const source of sources) {
+      const angle = getLinkPort(source, target, occupiedPorts);
+      occupiedPorts.add(angle);
+      const route = buildMovementLink(source, target, angle);
+      edges.push({
+        key: `${source.movement.id}->${target.movement.id}`,
+        from: source.movement.id,
+        to: target.movement.id,
+        path: route.path,
+        arrowPath: route.arrowPath,
+        clipPath: buildMovementLinkClip(
+          route,
+          source,
+          target,
+          movementNodes,
+          trackWidthPx,
+          currentTop
+        ),
+        accentColor: target.accentColor,
+      });
+    }
   }
 
   return {
