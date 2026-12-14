@@ -37,6 +37,9 @@ const WORK_ROW_HEIGHT = 34;
 const EXPANSION_TOP_GAP = 32;
 const EXPANSION_BOTTOM_GAP = 14;
 const MOVEMENT_NODE_RADIUS = 13;
+const LINK_ARROW_LENGTH = 9;
+const LINK_ARROW_HALF_WIDTH = 3.5;
+const MIN_CURVE_GAP = 6;
 
 export type BranchWorkNode = {
   key: string;
@@ -88,6 +91,7 @@ export type BranchEdgeLayout = {
   from: AcademicMovementId;
   to: AcademicMovementId;
   path: string;
+  arrowPath: string;
   accentColor: string;
 };
 
@@ -133,6 +137,37 @@ const buildGitBranchPath = (x1: number, y1: number, x2: number, y2: number): str
   const controlX1 = x1 + controlOffset;
   const controlX2 = x2 - controlOffset;
   return `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
+};
+
+const buildMovementLink = (
+  source: { x: number; y: number },
+  target: { x: number; y: number }
+): { path: string; arrowPath: string } => {
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const useCurve = dx >= MOVEMENT_NODE_RADIUS * 2 + MIN_CURVE_GAP;
+  const distance = Math.hypot(dx, dy);
+  // When the years are close, approach the circles diagonally instead of bending backward.
+  const directionX = useCurve || distance === 0 ? 1 : dx / distance;
+  const directionY = useCurve || distance === 0 ? 0 : dy / distance;
+  const startX = source.x + directionX * MOVEMENT_NODE_RADIUS;
+  const startY = source.y + directionY * MOVEMENT_NODE_RADIUS;
+  const tipX = target.x - directionX * MOVEMENT_NODE_RADIUS;
+  const tipY = target.y - directionY * MOVEMENT_NODE_RADIUS;
+  const length = Math.min(LINK_ARROW_LENGTH, Math.hypot(tipX - startX, tipY - startY) / 2);
+  const halfWidth = (length / LINK_ARROW_LENGTH) * LINK_ARROW_HALF_WIDTH;
+  const baseX = tipX - directionX * length;
+  const baseY = tipY - directionY * length;
+  const sideX = directionY * halfWidth;
+  const sideY = directionX * halfWidth;
+  return {
+    path: useCurve
+      ? buildGitBranchPath(startX, startY, tipX, tipY)
+      : `M ${startX} ${startY} L ${tipX} ${tipY}`,
+    arrowPath:
+      `M ${tipX} ${tipY} L ${baseX - sideX} ${baseY + sideY} ` +
+      `L ${baseX + sideX} ${baseY - sideY} Z`,
+  };
 };
 
 // Stems and branches connect rows without displacing their date anchors.
@@ -372,14 +407,13 @@ export const computeBranchGraphLayout = (options: {
     ) {
       continue;
     }
-    const distance = target.x - source.x;
-    const startX = source.x + Math.min(MOVEMENT_NODE_RADIUS, distance / 3);
-    const endX = target.x - Math.min(MOVEMENT_NODE_RADIUS + 4, distance / 3);
+    const { path, arrowPath } = buildMovementLink(source, target);
     edges.push({
       key: `${edge.from}->${edge.to}`,
       from: edge.from,
       to: edge.to,
-      path: buildGitBranchPath(startX, source.y, endX, target.y),
+      path,
+      arrowPath,
       accentColor: target.accentColor,
     });
   }

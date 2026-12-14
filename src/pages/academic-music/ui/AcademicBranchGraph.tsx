@@ -274,37 +274,24 @@ const AcademicBranchGraph = ({
               height={layout.totalHeight}
               aria-hidden="true"
             >
-              <defs>
-                <marker
-                  id="git-branch-arrow"
-                  viewBox="0 0 10 10"
-                  refX="8"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" className={styles.arrowFill} />
-                </marker>
-              </defs>
-
               {layout.edges.map((edge) => {
                 const isHighlighted =
                   hoveredMovementId !== null &&
                   (edge.from === hoveredMovementId || edge.to === hoveredMovementId);
                 const isDimmed = hoveredMovementId !== null && !isHighlighted;
                 return (
-                  <path
+                  <g
                     key={edge.key}
-                    d={edge.path}
                     className={joinClasses(
-                      styles.movementEdge,
+                      styles.movementConnection,
                       isHighlighted && styles.movementEdgeHighlighted,
                       isDimmed && styles.movementEdgeDimmed
                     )}
-                    style={isHighlighted ? { stroke: edge.accentColor } : undefined}
-                    markerEnd="url(#git-branch-arrow)"
-                  />
+                    style={isHighlighted ? { color: edge.accentColor } : undefined}
+                  >
+                    <path d={edge.path} className={styles.movementEdge} />
+                    <path d={edge.arrowPath} className={styles.arrowFill} />
+                  </g>
                 );
               })}
 

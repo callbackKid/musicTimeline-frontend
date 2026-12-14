@@ -147,22 +147,28 @@
 }
 
 .arrowFill {
-  fill: var(--ink-muted);
+  fill: currentcolor;
+}
+
+.movementConnection {
+  color: var(--ink-muted);
+  opacity: 0.45;
+  transition: opacity 140ms ease;
 }
 
 .movementEdge {
   fill: none;
-  stroke: var(--ink-muted);
+  stroke: currentcolor;
   stroke-width: 1.5;
-  opacity: 0.45;
-  transition:
-    opacity 140ms ease,
-    stroke-width 140ms ease;
+  transition: stroke-width 140ms ease;
 }
 
 .movementEdgeHighlighted {
-  stroke-width: 2.5;
   opacity: 1;
+}
+
+.movementEdgeHighlighted .movementEdge {
+  stroke-width: 2.5;
 }
 
 .movementEdgeDimmed {
