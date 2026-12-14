@@ -1,5 +1,5 @@
 import { Flex } from 'antd';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import type {
   AcademicComposer,
@@ -38,6 +38,7 @@ const AcademicBranchGraph = ({
   const isMobile = useAcademicMobile();
   const labelWidth = isMobile ? 124 : GRAPH_LABEL_WIDTH;
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const hasSetInitialScroll = useRef(false);
   const [expandedMovementIds, setExpandedMovementIds] = useState<ReadonlySet<AcademicMovementId>>(
     () => new Set()
   );
@@ -91,6 +92,24 @@ const AcademicBranchGraph = ({
     [movements, filteredComposers, expandedMovementIds, expandedComposerKeys, trackWidthPx]
   );
 
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current;
+    if (hasSetInitialScroll.current || scroller === null || scrollerWidth === 0) {
+      return;
+    }
+    hasSetInitialScroll.current = true;
+    if (!isMobile) {
+      return;
+    }
+    const firstMatchX = Math.min(
+      ...layout.movementNodes.filter((node) => node.isMatched).map((node) => node.x)
+    );
+    if (Number.isFinite(firstMatchX)) {
+      // Keep historical context available to the left without starting the phone view in its gaps.
+      scroller.scrollLeft = Math.max(0, firstMatchX - (scrollerWidth - labelWidth) / 3);
+    }
+  }, [isMobile, labelWidth, layout.movementNodes, scrollerWidth]);
+
   const connectedMovementIds = useMemo(
     () => getConnectedMovementIds(hoveredMovementId, layout.edges),
     [hoveredMovementId, layout.edges]
@@ -137,7 +156,7 @@ const AcademicBranchGraph = ({
         className={styles.graphToolbar}
       >
         <Text variant="muted" className={styles.graphHint}>
-          Scroll sideways for later years · Published dates are marked; other dates are from the
+          Scroll sideways for more years · Published dates are marked; other dates are from the
           catalog · Composers are ordered by their earliest listed work in each movement · Click a
           movement node to expand · Click a composer to branch works · Click a work to listen
         </Text>
