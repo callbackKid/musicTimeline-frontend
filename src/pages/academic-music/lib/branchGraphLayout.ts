@@ -161,6 +161,22 @@ const getComposerWorksForMovement = (
     });
 };
 
+const getEarliestCatalogYear = (
+  composer: AcademicComposer,
+  movementId: AcademicMovementId
+): number | undefined => {
+  let earliestYear: number | undefined;
+  for (const work of composer.works) {
+    if (
+      workBelongsToMovement(work, movementId) &&
+      (earliestYear === undefined || work.year < earliestYear)
+    ) {
+      earliestYear = work.year;
+    }
+  }
+  return earliestYear;
+};
+
 export const computeBranchGraphLayout = (options: {
   movements: readonly AcademicMovement[];
   filteredComposers: readonly AcademicComposer[];
@@ -232,10 +248,8 @@ export const computeBranchGraphLayout = (options: {
       const movementComposers = (composersByMovement.get(movement.id) ?? [])
         .slice()
         .sort((a, b) => {
-          const firstWorkA = getComposerWorksForMovement(a, movement.id)[0];
-          const firstWorkB = getComposerWorksForMovement(b, movement.id)[0];
-          const firstYearA = firstWorkA === undefined ? undefined : getWorkTimelineYear(firstWorkA);
-          const firstYearB = firstWorkB === undefined ? undefined : getWorkTimelineYear(firstWorkB);
+          const firstYearA = getEarliestCatalogYear(a, movement.id);
+          const firstYearB = getEarliestCatalogYear(b, movement.id);
           if (firstYearA !== firstYearB) {
             if (firstYearA === undefined) {
               return 1;
@@ -270,9 +284,8 @@ export const computeBranchGraphLayout = (options: {
         for (const composer of item.composers) {
           const composerKey = `${item.movement.id}:${composer.id}`;
           const works = getComposerWorksForMovement(composer, item.movement.id);
-          const firstWork = works[0];
           const earliestWorkYear =
-            firstWork === undefined ? composer.born : getWorkTimelineYear(firstWork);
+            getEarliestCatalogYear(composer, item.movement.id) ?? composer.born;
           const composerX = getGraphYearX(earliestWorkYear, trackWidthPx);
           const composerY = nextExpansionY + Math.round(COMPOSER_ROW_HEIGHT / 2);
           nextExpansionY += COMPOSER_ROW_HEIGHT;
