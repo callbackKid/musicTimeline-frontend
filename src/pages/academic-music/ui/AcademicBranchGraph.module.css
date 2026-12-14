@@ -263,7 +263,7 @@
   gap: 3px;
 }
 
-.composerNodeWrap .composerNode {
+.canvasTrack .composerNodeWrap .composerNode {
   height: auto;
   display: inline-flex;
   align-items: center;
@@ -276,9 +276,9 @@
   box-shadow: var(--shadow-card);
 }
 
-.composerNodeWrap .composerNode:hover,
-.composerNodeWrap .composerNodeExpanded {
-  background: var(--bg-same-artist);
+.canvasTrack .composerNodeWrap .composerNode:hover,
+.canvasTrack .composerNodeWrap .composerNodeExpanded {
+  background: linear-gradient(var(--bg-same-artist), var(--bg-same-artist)), var(--bg-surface);
 }
 
 .composerDot {
@@ -341,7 +341,7 @@
 }
 
 .canvasTrack .workNode:hover {
-  background: var(--bg-same-artist);
+  background: linear-gradient(var(--bg-same-artist), var(--bg-same-artist)), var(--bg-surface);
   border-color: var(--ink-primary);
   z-index: 16;
 }
