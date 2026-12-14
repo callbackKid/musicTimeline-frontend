@@ -16,6 +16,9 @@ type BranchGraphNodesProps = {
   onSelectComposer: (composer: AcademicComposer, workId?: string | null) => void;
 };
 
+const formatCount = (count: number, noun: string): string =>
+  `${count} ${noun}${count === 1 ? '' : 's'}`;
+
 const shortenMovementLabel = (name: string): string => {
   if (name.length <= 24) {
     return name;
@@ -60,8 +63,8 @@ const BranchGraphNodes = ({
                 onToggleMovement(node.movement.id);
               }}
               aria-expanded={node.isExpanded}
-              aria-label={`${node.movement.name} (${node.composers.length} composers)`}
-              data-tooltip={`${node.movement.name} (${node.movement.period}) · ${node.composers.length} composers — Click to ${node.isExpanded ? 'collapse' : 'branch composers'}`}
+              aria-label={`${node.movement.name} (${formatCount(node.composers.length, 'composer')})`}
+              data-tooltip={`${node.movement.name} (${node.movement.period}) · ${formatCount(node.composers.length, 'composer')} — Click to ${node.isExpanded ? 'collapse' : 'branch composers'}`}
             >
               <span
                 className={styles.commitCircle}
@@ -104,7 +107,7 @@ const BranchGraphNodes = ({
                   data-tooltip={
                     composerNode.works.length === 0
                       ? `Open dossier for ${composerNode.composer.name}`
-                      : `${composerNode.composer.name} (${composerNode.composer.country}) · ${composerNode.works.length} works — Click to ${composerNode.isExpanded ? 'collapse' : 'branch works'}`
+                      : `${composerNode.composer.name} (${composerNode.composer.country}) · ${formatCount(composerNode.works.length, 'work')} — Click to ${composerNode.isExpanded ? 'collapse' : 'branch works'}`
                   }
                 >
                   <span
