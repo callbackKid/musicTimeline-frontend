@@ -14,7 +14,8 @@
 }
 
 .timelineScroller {
-  overflow-x: auto;
+  max-height: calc(100dvh - var(--header-height, 44px) - 110px);
+  overflow: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
