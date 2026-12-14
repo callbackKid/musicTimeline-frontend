@@ -307,7 +307,7 @@ const SwimlaneTimeline = ({
                     .join(' ');
 
                   return (
-                    <Flex vertical key={year} className={cellClasses}>
+                    <div key={year} className={cellClasses}>
                       {items.map((entry) => (
                         <AlbumCard
                           key={entry.key}
@@ -328,7 +328,7 @@ const SwimlaneTimeline = ({
                           onFilterInstrument={onFilterInstrument}
                         />
                       ))}
-                    </Flex>
+                    </div>
                   );
                 })}
               </div>
