@@ -827,6 +827,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         id: 'schoenberg-quartet-1',
         title: 'String Quartet No. 1 in D minor, Op. 7',
         year: 1905,
+        publicationYear: 1907,
+        // First edition in the publisher catalogue: https://www.schoenbergmusic.com/catalog/opus-1-10/opus-7
+        reference: 'Publisher catalogue, Op. 7: first edition by Dreililien, 1907.',
         movementId: 'second-viennese-school',
         leadInstrument: 'String quartet',
         youtubeUrl: 'https://www.youtube.com/watch?v=SmDlGYj0y1Y',
@@ -4359,6 +4362,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         id: 'takemitsu-november-steps',
         title: 'November Steps',
         year: 1967,
+        publicationYear: 1967,
+        // Peters full score, c1967: https://ci.nii.ac.jp/ncid/BA23397530
         movementId: 'postwar-avant-garde-and-sonorism',
         leadInstrument: 'Biwa and shakuhachi',
         note: 'Biwa and shakuhachi play alongside a Western orchestra, with a substantial duet for the soloists.',
