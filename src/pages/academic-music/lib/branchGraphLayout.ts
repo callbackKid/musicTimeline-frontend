@@ -320,11 +320,18 @@ export const computeBranchGraphLayout = (options: {
   for (const edge of ACADEMIC_MOVEMENT_EDGES) {
     const source = movementNodeById.get(edge.from);
     const target = movementNodeById.get(edge.to);
-    if (source === undefined || target === undefined) {
+    if (
+      source === undefined ||
+      target === undefined ||
+      source.movement.startYear >= target.movement.startYear
+    ) {
       continue;
     }
     const startX = source.x + MOVEMENT_NODE_RADIUS;
     const endX = target.x - MOVEMENT_NODE_RADIUS - 4;
+    if (endX <= startX) {
+      continue;
+    }
     edges.push({
       key: `${edge.from}->${edge.to}`,
       from: edge.from,
@@ -345,14 +352,15 @@ export const computeBranchGraphLayout = (options: {
 };
 
 export const getConnectedMovementIds = (
-  targetId: AcademicMovementId | null
+  targetId: AcademicMovementId | null,
+  edges: readonly BranchEdgeLayout[]
 ): ReadonlySet<AcademicMovementId> => {
   const connected = new Set<AcademicMovementId>();
   if (targetId === null) {
     return connected;
   }
   connected.add(targetId);
-  for (const edge of ACADEMIC_MOVEMENT_EDGES) {
+  for (const edge of edges) {
     if (edge.from === targetId) {
       connected.add(edge.to);
     }

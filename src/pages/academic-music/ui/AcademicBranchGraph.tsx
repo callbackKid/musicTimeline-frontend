@@ -92,8 +92,8 @@ const AcademicBranchGraph = ({
   );
 
   const connectedMovementIds = useMemo(
-    () => getConnectedMovementIds(hoveredMovementId),
-    [hoveredMovementId]
+    () => getConnectedMovementIds(hoveredMovementId, layout.edges),
+    [hoveredMovementId, layout.edges]
   );
 
   const toggleMovement = (movementId: AcademicMovementId) => {
