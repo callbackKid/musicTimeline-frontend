@@ -1,4 +1,3 @@
-import { Flex } from 'antd';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import type {
@@ -8,7 +7,6 @@ import type {
 } from '@/entities/academic-movements';
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
-import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
 import {
   buildTreeBranchPath,
@@ -21,7 +19,9 @@ import {
 } from '../lib/branchGraphLayout';
 import { useAcademicMobile } from '../lib/useAcademicMobile';
 import { useBranchMovementScrollAnchor } from '../lib/useBranchMovementScrollAnchor';
+import { useBranchVerticalZoom } from '../lib/useBranchVerticalZoom';
 import BranchGraphNodes from './BranchGraphNodes';
+import BranchGraphToolbar from './BranchGraphToolbar';
 
 import styles from './AcademicBranchGraph.module.css';
 
@@ -68,16 +68,17 @@ const AcademicBranchGraph = ({
     };
   }, []);
 
-  const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
+  const verticalZoom = useBranchVerticalZoom(scrollerRef);
+  const horizontalZoom = useTimelineZoom({
     scrollerRef,
     minZoom: 1,
     maxZoom: 6,
     step: 0.25,
     stickyLeftWidth: labelWidth,
+    onBothAxesPinch: verticalZoom.applyPinch,
   });
 
-  const baseTrackWidth = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
-  const baseTrackWidthPx = Math.round(baseTrackWidth * zoom);
+  const baseTrackWidthPx = Math.max(GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
 
   const layout = useMemo(
     () =>
@@ -87,8 +88,18 @@ const AcademicBranchGraph = ({
         expandedMovementIds,
         expandedComposerKeys,
         baseTrackWidthPx,
+        horizontalZoom: horizontalZoom.zoom,
+        verticalZoom: verticalZoom.zoom,
       }),
-    [movements, filteredComposers, expandedMovementIds, expandedComposerKeys, baseTrackWidthPx]
+    [
+      movements,
+      filteredComposers,
+      expandedMovementIds,
+      expandedComposerKeys,
+      baseTrackWidthPx,
+      horizontalZoom.zoom,
+      verticalZoom.zoom,
+    ]
   );
 
   const { endYear, trackWidthPx } = layout;
@@ -156,36 +167,12 @@ const AcademicBranchGraph = ({
 
   return (
     <div className={styles.graphShell}>
-      <Flex
-        align="center"
-        justify="space-between"
-        gap={12}
-        wrap="wrap"
-        className={styles.graphToolbar}
-      >
-        <Text variant="muted" className={styles.graphHint}>
-          Scroll sideways for more years · Published dates are marked; other dates are from the
-          catalog · Composers are ordered by their earliest listed work in each movement · Open a
-          movement to widen the graph · Click a composer to branch works · Click a work to listen
-        </Text>
-        <Flex align="center" gap={10}>
-          {expandedCount > 0 && (
-            <AppButton size="small" onClick={handleCollapseAll}>
-              Collapse all ({expandedCount})
-            </AppButton>
-          )}
-          <TimelineZoomControls
-            zoom={zoom}
-            minZoom={minZoom}
-            maxZoom={maxZoom}
-            step={step}
-            onZoomChange={setZoom}
-            onZoomIn={zoomIn}
-            onZoomOut={zoomOut}
-            onResetZoom={resetZoom}
-          />
-        </Flex>
-      </Flex>
+      <BranchGraphToolbar
+        horizontalZoom={horizontalZoom}
+        verticalZoom={verticalZoom}
+        expandedCount={expandedCount}
+        onCollapseAll={handleCollapseAll}
+      />
 
       <div className={styles.graphScroller} ref={scrollerRef}>
         <div

@@ -7,6 +7,7 @@ type UseTimelineZoomOptions = {
   step?: number;
   stickyLeftWidth?: number;
   isScrollerMounted?: boolean;
+  onBothAxesPinch?: (factor: number, clientY: number) => void;
 };
 
 type PendingAnchor = {
@@ -26,6 +27,7 @@ export const useTimelineZoom = ({
   step = 0.25,
   stickyLeftWidth = 0,
   isScrollerMounted = true,
+  onBothAxesPinch,
 }: UseTimelineZoomOptions) => {
   const [zoom, setZoomState] = useState(1);
   const pendingAnchorRef = useRef<PendingAnchor | null>(null);
@@ -51,7 +53,10 @@ export const useTimelineZoom = ({
             ? clientX - rect.left
             : stickyLeftWidth + (scroller.clientWidth - stickyLeftWidth) / 2;
         const viewportOffsetX = Math.max(0, rawOffset - stickyLeftWidth);
-        pendingAnchorRef.current = { previousZoom, viewportOffsetX };
+        pendingAnchorRef.current = {
+          previousZoom: pendingAnchorRef.current?.previousZoom ?? previousZoom,
+          viewportOffsetX,
+        };
       }
 
       zoomRef.current = clamped;
@@ -79,20 +84,67 @@ export const useTimelineZoom = ({
       return undefined;
     }
 
+    let safariScale: number | null = null;
+    const applyPinch = (
+      factor: number,
+      event: { clientX: number; clientY: number; shiftKey: boolean }
+    ) => {
+      applyZoom(zoomRef.current * factor, event.clientX);
+      if (event.shiftKey) {
+        onBothAxesPinch?.(factor, event.clientY);
+      }
+    };
+
+    const handleGesture = (event: Event) => {
+      if (
+        !('scale' in event) ||
+        typeof event.scale !== 'number' ||
+        !Number.isFinite(event.scale) ||
+        event.scale <= 0 ||
+        !('clientX' in event) ||
+        typeof event.clientX !== 'number' ||
+        !('clientY' in event) ||
+        typeof event.clientY !== 'number' ||
+        !('shiftKey' in event) ||
+        typeof event.shiftKey !== 'boolean'
+      ) {
+        return;
+      }
+      event.preventDefault();
+      if (event.type !== 'gesturestart' && safariScale !== null) {
+        applyPinch(event.scale / safariScale, {
+          clientX: event.clientX,
+          clientY: event.clientY,
+          shiftKey: event.shiftKey,
+        });
+      }
+      safariScale = event.type === 'gestureend' ? null : event.scale;
+    };
+
     const handleWheel = (event: WheelEvent) => {
       if (!event.ctrlKey && !event.metaKey) {
         return;
       }
       event.preventDefault();
-      const deltaFactor = Math.exp(-event.deltaY * WHEEL_ZOOM_SENSITIVITY);
-      applyZoom(zoomRef.current * deltaFactor, event.clientX);
+      if (safariScale === null) {
+        applyPinch(Math.exp(-event.deltaY * WHEEL_ZOOM_SENSITIVITY), event);
+      }
     };
 
     scroller.addEventListener('wheel', handleWheel, { passive: false });
+    const gestureEvents = ['gesturestart', 'gesturechange', 'gestureend'];
+    if (onBothAxesPinch !== undefined) {
+      for (const type of gestureEvents) {
+        scroller.addEventListener(type, handleGesture, { passive: false });
+      }
+    }
     return () => {
       scroller.removeEventListener('wheel', handleWheel);
+      for (const type of gestureEvents) {
+        scroller.removeEventListener(type, handleGesture);
+      }
     };
-  }, [applyZoom, isScrollerMounted, scrollerRef]);
+  }, [applyZoom, isScrollerMounted, onBothAxesPinch, scrollerRef]);
 
   const zoomIn = useCallback(() => {
     applyZoom(zoomRef.current + step);

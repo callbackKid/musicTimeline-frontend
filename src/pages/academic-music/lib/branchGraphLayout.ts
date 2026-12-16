@@ -351,6 +351,8 @@ export const computeBranchGraphLayout = (options: {
   expandedMovementIds: ReadonlySet<AcademicMovementId>;
   expandedComposerKeys: ReadonlySet<string>;
   baseTrackWidthPx: number;
+  horizontalZoom?: number;
+  verticalZoom?: number;
 }): BranchGraphLayout => {
   const {
     movements,
@@ -358,8 +360,13 @@ export const computeBranchGraphLayout = (options: {
     expandedMovementIds,
     expandedComposerKeys,
     baseTrackWidthPx,
+    horizontalZoom = 1,
+    verticalZoom = 1,
   } = options;
 
+  const movementRowHeight = MOVEMENT_ROW_HEIGHT * verticalZoom;
+  const composerRowHeight = COMPOSER_ROW_HEIGHT * verticalZoom;
+  const workRowHeight = WORK_ROW_HEIGHT * verticalZoom;
   const composersByMovement = new Map<AcademicMovementId, AcademicComposer[]>();
   for (const composer of filteredComposers) {
     for (const movementId of composer.movementIds) {
@@ -400,17 +407,18 @@ export const computeBranchGraphLayout = (options: {
           EXTENDED_END_YEAR,
           Math.ceil(latestYear / END_YEAR_INCREMENT) * END_YEAR_INCREMENT
         );
-  const scaledTrackWidth = Math.round(
-    baseTrackWidthPx * (hasVisibleExpansion ? EXPANDED_TRACK_SCALE : 1)
-  );
+  const expansionScale = hasVisibleExpansion ? EXPANDED_TRACK_SCALE : 1;
   const baselineSpan = Math.max(END_YEAR_INCREMENT, COLLAPSED_END_YEAR - GRAPH_START_YEAR);
   // Append space on the right without moving dates already on the axis.
-  const trackWidthPx =
+  const getTrackWidth = (zoom: number) =>
     TRACK_PADDING_LEFT +
     Math.round(
-      getGraphUsableWidth(scaledTrackWidth) * ((endYear - GRAPH_START_YEAR) / baselineSpan)
+      getGraphUsableWidth(Math.round(baseTrackWidthPx * zoom * expansionScale)) *
+        ((endYear - GRAPH_START_YEAR) / baselineSpan)
     ) +
     TRACK_PADDING_RIGHT;
+  const trackWidthPx = getTrackWidth(horizontalZoom);
+  const rowPlacementWidth = getTrackWidth(1);
 
   const movementsByLane = new Map<AcademicBranchLaneId, AcademicMovement[]>();
   for (const lane of ACADEMIC_BRANCH_LANES) {
@@ -446,7 +454,7 @@ export const computeBranchGraphLayout = (options: {
       .sort((a, b) => getMovementPlotYear(a, endYear) - getMovementPlotYear(b, endYear));
 
     const laneTop = currentTop;
-    const nodeY = laneTop + LANE_TOP_PADDING;
+    const nodeY = laneTop + LANE_TOP_PADDING * verticalZoom;
     const lastXByRow: number[] = [];
     const placedMovements: Array<{
       movement: AcademicMovement;
@@ -457,10 +465,15 @@ export const computeBranchGraphLayout = (options: {
     }> = [];
 
     for (const movement of laneMovements) {
-      const nodeX = getGraphYearX(getMovementPlotYear(movement, endYear), trackWidthPx, endYear);
-      const availableRow = lastXByRow.findIndex((lastX) => nodeX - lastX >= MIN_MOVEMENT_GAP_PX);
+      const year = getMovementPlotYear(movement, endYear);
+      const nodeX = getGraphYearX(year, trackWidthPx, endYear);
+      // Horizontal zoom must not move nodes to different rows.
+      const placementX = getGraphYearX(year, rowPlacementWidth, endYear);
+      const availableRow = lastXByRow.findIndex(
+        (lastX) => placementX - lastX >= MIN_MOVEMENT_GAP_PX
+      );
       const row = availableRow === -1 ? lastXByRow.length : availableRow;
-      lastXByRow[row] = nodeX;
+      lastXByRow[row] = placementX;
 
       const movementComposers = (composersByMovement.get(movement.id) ?? [])
         .slice()
@@ -484,15 +497,15 @@ export const computeBranchGraphLayout = (options: {
       placedMovements.push({
         movement,
         x: nodeX,
-        y: nodeY + row * MOVEMENT_ROW_HEIGHT,
+        y: nodeY + row * movementRowHeight,
         composers: movementComposers,
         isExpanded,
       });
     }
 
-    const lastMovementY = nodeY + Math.max(0, lastXByRow.length - 1) * MOVEMENT_ROW_HEIGHT;
-    let expansionBottomY = lastMovementY + LANE_BOTTOM_PADDING;
-    let nextExpansionY = lastMovementY + EXPANSION_TOP_GAP;
+    const lastMovementY = nodeY + Math.max(0, lastXByRow.length - 1) * movementRowHeight;
+    let expansionBottomY = lastMovementY + LANE_BOTTOM_PADDING * verticalZoom;
+    let nextExpansionY = lastMovementY + EXPANSION_TOP_GAP * verticalZoom;
 
     for (const item of placedMovements) {
       const composerNodes: BranchComposerNode[] = [];
@@ -504,8 +517,8 @@ export const computeBranchGraphLayout = (options: {
           const earliestWorkYear =
             getEarliestCatalogYear(composer, item.movement.id) ?? composer.born;
           const composerX = getGraphYearX(earliestWorkYear, trackWidthPx, endYear);
-          const composerY = nextExpansionY + Math.round(COMPOSER_ROW_HEIGHT / 2);
-          nextExpansionY += COMPOSER_ROW_HEIGHT;
+          const composerY = nextExpansionY + Math.round(composerRowHeight / 2);
+          nextExpansionY += composerRowHeight;
 
           const isComposerExpanded = expandedComposerKeys.has(composerKey);
           const workNodes: BranchWorkNode[] = [];
@@ -513,8 +526,8 @@ export const computeBranchGraphLayout = (options: {
           if (isComposerExpanded) {
             for (const work of works) {
               const workX = getGraphYearX(getWorkTimelineYear(work), trackWidthPx, endYear);
-              const workY = nextExpansionY + Math.round(WORK_ROW_HEIGHT / 2);
-              nextExpansionY += WORK_ROW_HEIGHT;
+              const workY = nextExpansionY + Math.round(workRowHeight / 2);
+              nextExpansionY += workRowHeight;
 
               workNodes.push({
                 key: `${composerKey}:${work.id}`,
@@ -545,7 +558,10 @@ export const computeBranchGraphLayout = (options: {
           });
         }
 
-        expansionBottomY = Math.max(expansionBottomY, nextExpansionY + EXPANSION_BOTTOM_GAP);
+        expansionBottomY = Math.max(
+          expansionBottomY,
+          nextExpansionY + EXPANSION_BOTTOM_GAP * verticalZoom
+        );
       }
 
       const movementNode: BranchMovementNode = {
