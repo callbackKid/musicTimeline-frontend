@@ -96,6 +96,7 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
                     itemLabel={`${composer.name} — ${work.title}`}
                     catalogYoutubeUrl={work.youtubeUrl}
                     catalogSpotifyUrl={work.spotifyUrl}
+                    searchQuery={`${composer.name} ${work.title}`}
                     compact
                   />
                 </Flex>

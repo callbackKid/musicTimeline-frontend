@@ -19,6 +19,7 @@ type DirectLinkControlsProps = {
   itemLabel: string;
   catalogYoutubeUrl?: string | undefined;
   catalogSpotifyUrl?: string | undefined;
+  searchQuery?: string;
   tone?: 'surface' | 'obi';
   compact?: boolean;
 };
@@ -28,6 +29,7 @@ const DirectLinkControls = ({
   itemLabel,
   catalogYoutubeUrl,
   catalogSpotifyUrl,
+  searchQuery,
   tone = 'surface',
   compact = false,
 }: DirectLinkControlsProps) => {
@@ -41,6 +43,17 @@ const DirectLinkControls = ({
   const effectiveSpotify = custom?.spotifyUrl ?? catalogSpotifyUrl;
   const hasYoutube = effectiveYoutube !== undefined && effectiveYoutube.length > 0;
   const hasSpotify = effectiveSpotify !== undefined && effectiveSpotify.length > 0;
+  const encodedQuery = searchQuery !== undefined ? encodeURIComponent(searchQuery.trim()) : '';
+  const youtubeSearchHref =
+    encodedQuery !== ''
+      ? `https://www.youtube.com/results?search_query=${encodedQuery}`
+      : undefined;
+  const spotifySearchHref =
+    encodedQuery !== '' ? `https://open.spotify.com/search/${encodedQuery}` : undefined;
+  const youtubeHref = hasYoutube ? effectiveYoutube : youtubeSearchHref;
+  const spotifyHref = hasSpotify ? effectiveSpotify : spotifySearchHref;
+  const youtubeAction = hasYoutube ? 'Open on YouTube' : 'Search on YouTube';
+  const spotifyAction = hasSpotify ? 'Open on Spotify' : 'Search on Spotify';
   const hasCustomOverride = custom?.youtubeUrl !== undefined || custom?.spotifyUrl !== undefined;
 
   const openEditor = () => {
@@ -150,26 +163,26 @@ const DirectLinkControls = ({
   if (compact) {
     return (
       <Flex align="center" gap={4} className={styles.compactRow}>
-        {hasYoutube && (
+        {youtubeHref !== undefined && (
           <Typography.Link
-            href={effectiveYoutube}
+            href={youtubeHref}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.compactLink ?? ''}
-            aria-label={`Open ${itemLabel} on YouTube`}
-            data-tooltip="Open on YouTube"
+            aria-label={`${hasYoutube ? 'Open' : 'Search for'} ${itemLabel} on YouTube`}
+            data-tooltip={youtubeAction}
           >
             <IconYoutube className={styles.compactIcon} />
           </Typography.Link>
         )}
-        {hasSpotify && (
+        {spotifyHref !== undefined && (
           <Typography.Link
-            href={effectiveSpotify}
+            href={spotifyHref}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.compactLink ?? ''}
-            aria-label={`Open ${itemLabel} on Spotify`}
-            data-tooltip="Open on Spotify"
+            aria-label={`${hasSpotify ? 'Open' : 'Search for'} ${itemLabel} on Spotify`}
+            data-tooltip={spotifyAction}
           >
             <IconSpotify className={styles.compactIcon} />
           </Typography.Link>
@@ -180,28 +193,28 @@ const DirectLinkControls = ({
 
   return (
     <Flex align="center" gap={8} wrap="wrap" className={styles.row}>
-      {hasYoutube && (
+      {youtubeHref !== undefined && (
         <Typography.Link
-          href={effectiveYoutube}
+          href={youtubeHref}
           target="_blank"
           rel="noopener noreferrer"
           className={linkClass}
-          data-tooltip="Open recording on YouTube"
+          data-tooltip={youtubeAction}
         >
           <IconYoutube className={styles.icon} />
-          <Text variant="inherit">YouTube</Text>
+          <Text variant="inherit">{hasYoutube ? 'YouTube' : 'YouTube search'}</Text>
         </Typography.Link>
       )}
-      {hasSpotify && (
+      {spotifyHref !== undefined && (
         <Typography.Link
-          href={effectiveSpotify}
+          href={spotifyHref}
           target="_blank"
           rel="noopener noreferrer"
           className={linkClass}
-          data-tooltip="Open on Spotify"
+          data-tooltip={spotifyAction}
         >
           <IconSpotify className={styles.icon} />
-          <Text variant="inherit">Spotify</Text>
+          <Text variant="inherit">{hasSpotify ? 'Spotify' : 'Spotify search'}</Text>
         </Typography.Link>
       )}
       <Popover
