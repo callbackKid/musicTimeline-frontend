@@ -1699,6 +1699,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1926,
         movementId: 'early-soviet-avant-garde',
         leadInstrument: 'Piano',
+        youtubeUrl: 'https://www.youtube.com/watch?v=8pRSIfyD6zw',
+        spotifyUrl: 'https://open.spotify.com/track/4EXBOTJ78rf646HA3I8ZFg',
       },
       {
         id: 'deshevov-ice-and-steel',
@@ -1873,6 +1875,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1915,
         movementId: 'early-soviet-avant-garde',
         leadInstrument: 'Piano',
+        youtubeUrl: 'https://www.youtube.com/watch?v=EaaF6N8LVzg',
+        spotifyUrl: 'https://open.spotify.com/album/2H048Tz3GeEjByLL2Qw9qn',
       },
       {
         id: 'lourie-concerto-spirituale',
@@ -2178,6 +2182,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         leadInstrument: 'Operatic voices',
         genre: 'Opera',
         note: 'Composed to a text by Gertrude Stein and first staged in 1934.',
+        youtubeUrl:
+          'https://www.youtube.com/playlist?list=OLAK5uy_mo0gjAKT2lHXn5SIe0xBhCte3ILNIYM3Y',
+        spotifyUrl: 'https://open.spotify.com/album/3AI7FPBIUMojfxrXom8kwn',
       },
     ],
   },
@@ -3290,6 +3297,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Vocal music',
         note: 'Nyman documents a performance combining Song Books with the Concert for Piano and Orchestra.',
         reference: 'Nyman, Experimental Music, ill. 18',
+        youtubeUrl: 'https://www.youtube.com/watch?v=iHhCsuIqgL0',
+        spotifyUrl: 'https://open.spotify.com/album/0ExGzhEziF01fcuZK3iCG7',
       },
       {
         id: 'cage-two',
@@ -3328,6 +3337,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         dateLabel: 'early 1950s',
         note: 'Griffiths dates the study to the early 1950s. Its exact year is uncertain.',
         reference: 'Griffiths, Modern Music and After, ex. 16',
+        youtubeUrl: 'https://www.youtube.com/watch?v=aV77GnRhRls',
+        spotifyUrl: 'https://open.spotify.com/track/0kVuiviNYEx0kQ2ugQsFWe',
       },
     ],
   },
@@ -3623,6 +3634,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'musique-concrete-and-early-electronic',
         leadInstrument: 'Flute and electronic tape',
         note: 'Pioneering work for live flute and magnetic tape, revised in 1958 at the Studio di Fonologia in Milan.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=T28rO9kcNqY',
+        spotifyUrl: 'https://open.spotify.com/track/5SdB4ln7TFg2m9rVi1HXvO',
       },
       {
         id: 'maderna-serenata-2',
@@ -3802,6 +3815,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano étude',
         note: 'Schott dates the étude to 1998. Griffiths lists 1997.',
         reference: 'Griffiths, Modern Music and After, ex. 86',
+        youtubeUrl: 'https://www.youtube.com/watch?v=PejzVPLEcPo',
+        spotifyUrl: 'https://open.spotify.com/track/6DKTiv81QzLj13sqeZH8M3',
       },
     ],
   },
@@ -4019,6 +4034,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano duo',
         note: 'Part of the first book of Structures for two pianos, written in 1951–52.',
         reference: 'Griffiths, Modern Music and After, ex. 10',
+        youtubeUrl: 'https://www.youtube.com/watch?v=EmErwN02fX0&t=216s',
+        spotifyUrl: 'https://open.spotify.com/album/0fWd9NLATHU2Hd3l1u8Y9c',
       },
       {
         id: 'boulez-le-marteau-sans-maitre',
@@ -4275,6 +4292,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano and ensemble',
         note: 'Written in 1987–88 for piano and spatially separated groups.',
         reference: 'Griffiths, Modern Music and After, ex. 64b',
+        youtubeUrl: 'https://www.youtube.com/watch?v=t1ERpCU6qe4',
+        spotifyUrl: 'https://open.spotify.com/album/4msUxYAKQOCXqiIStbrz5C',
       },
     ],
   },
@@ -4479,6 +4498,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Wind quintet',
         note: 'Written in 1955–56. The five wind players negotiate different measures of musical time.',
         reference: 'Griffiths, Modern Music and After, ex. 23',
+        youtubeUrl: 'https://www.youtube.com/watch?v=k-pKk79Bv4Q',
+        spotifyUrl: 'https://open.spotify.com/track/0pg8F0OrXZ5YuKdaImeBwh',
       },
       {
         id: 'stockhausen-kontakte',
@@ -4842,6 +4863,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Instrumental theatre',
         note: 'Two cellists compete while a percussionist acts as umpire.',
         reference: 'Griffiths, Modern Music and After, ex. 40',
+        youtubeUrl: 'https://www.youtube.com/watch?v=uXZb2OKGCtM',
+        spotifyUrl: 'https://open.spotify.com/album/0lYUkrOg4TiShNCJHUay8e',
       },
     ],
   },
@@ -5018,6 +5041,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'postwar-soviet-modernism',
         leadInstrument: 'String quartet',
         youtubeUrl: 'https://www.youtube.com/watch?v=GiLMSi0qXNk',
+        spotifyUrl: 'https://open.spotify.com/album/1rHq6yydlrXUx1pP2VKxhW',
       },
       {
         id: 'schnittke-quartet-3',
@@ -5564,6 +5588,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Process music',
         note: 'One performer taps an amplified tabletop, combining two rhythmic units.',
         reference: 'Nyman, Experimental Music, ill. 54',
+        youtubeUrl: 'https://www.youtube.com/watch?v=dS-bJWB-5lY',
+        spotifyUrl: 'https://open.spotify.com/album/1h5u0DIh0oeXGCTHd3CCBQ',
       },
       {
         id: 'glass-music-in-fifths',
@@ -5717,6 +5743,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1984,
         movementId: 'aleatoric-and-experimental',
         leadInstrument: 'Recorded maritime sounds and improvising soloists',
+        youtubeUrl:
+          'https://www.youtube.com/playlist?list=OLAK5uy_ku2O8z-EQmrqD24wwG_sQt39EnaWK71zg',
+        spotifyUrl: 'https://open.spotify.com/album/5LUR7Z5B0YicEPg74f5WPD',
       },
     ],
   },
@@ -5742,6 +5771,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Process music',
         note: 'An additive melody tests the players’ ability to stay together.',
         reference: 'Nyman, Experimental Music, ill. 60',
+        youtubeUrl: 'https://www.youtube.com/watch?v=NJ-ZVkVvgrI',
+        spotifyUrl: 'https://open.spotify.com/track/2Mi4qhScrxd0RaW4g1DAIh',
       },
       {
         id: 'rzewski-coming-together',
@@ -5864,6 +5895,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'minimalism-and-postminimalism',
         leadInstrument: 'Instrumental ensemble with flexible scoring',
         youtubeUrl: 'https://www.youtube.com/watch?v=jrQkIxccJnE',
+        spotifyUrl: 'https://open.spotify.com/track/5mVqAm3GsHGppNTs8h6II7',
       },
       {
         id: 'andriessen-de-staat',
@@ -5930,6 +5962,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Concerto',
         note: 'Oboe, orchestra, women’s voices, and loudspeakers. Griffiths illustrates the opening oboe solo.',
         reference: 'Griffiths, Modern Music and After, ex. 44',
+        youtubeUrl: 'https://www.youtube.com/watch?v=BlLFVwTKMhQ',
+        spotifyUrl: 'https://open.spotify.com/album/42vJObO1wNOgY3olXswcq2',
       },
       {
         id: 'holliger-scardanelli-zyklus',
@@ -6009,6 +6043,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'minimalism-and-postminimalism',
         leadInstrument: 'Flexible group of like instruments, often four pianos',
         youtubeUrl: 'https://www.youtube.com/watch?v=47NKCiv6hYo',
+        spotifyUrl: 'https://open.spotify.com/album/1qIsAGM9bHgmAExWTEE7Yf',
       },
       {
         id: 'eastman-holy-presence-joan-darc',
