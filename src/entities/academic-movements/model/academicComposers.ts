@@ -2037,6 +2037,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         leadInstrument: 'Four quarter-tone pianos',
         relatedMovementIds: ['microtonal-music'],
         note: 'Quarter-tone symphony for four pianos (composed 1929–1930, revised 1936).',
+        youtubeUrl: 'https://www.youtube.com/watch?v=eAS5hWrZBjE',
       },
       {
         id: 'wyschnegradsky-24-preludes',
@@ -4600,6 +4601,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1964,
         movementId: 'postwar-soviet-modernism',
         leadInstrument: 'Soprano voice and chamber ensemble',
+        youtubeUrl: 'https://www.youtube.com/watch?v=UjO4B73xZTw',
+        spotifyUrl: 'https://open.spotify.com/album/4pWtPOO1xoV2ti7JiHPYnU',
       },
       {
         id: 'denisov-alto-sax-sonata',
@@ -5986,6 +5989,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Opera',
         note: 'Written in 1997–98, after Robert Walser.',
         reference: 'Griffiths, Modern Music and After, ex. 90',
+        youtubeUrl:
+          'https://www.youtube.com/playlist?list=OLAK5uy_mUt0h3g_T1QEKKnmCPBxvpnO7VdGnueR4',
+        spotifyUrl: 'https://open.spotify.com/album/1S8Fvws6EjlsMRpKjaMaaw',
       },
     ],
   },
@@ -6978,6 +6984,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 2007,
         movementId: 'minimalism-and-postminimalism',
         leadInstrument: 'Four voices doubling on percussion',
+        youtubeUrl:
+          'https://www.youtube.com/playlist?list=OLAK5uy_mHcLAK_0V7guWWCE2oh6A0OuJKifPm5_8',
+        spotifyUrl: 'https://open.spotify.com/album/1HHNOGFwxVA91OzJJjfdb1',
       },
     ],
   },
@@ -7008,6 +7017,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Written in 1985–87. IRCAM’s 4X computer transformed recorded panpipe sounds for performance with the instrumental ensemble.',
         reference:
           'Griffiths, Modern Music and After, ex. 76 · George Benjamin, Antara programme note (Faber Music)',
+        youtubeUrl: 'https://www.youtube.com/watch?v=MmtK-t2G6NI',
+        spotifyUrl: 'https://open.spotify.com/track/3HmoCTArOG9kLvdvIq65oe',
       },
       {
         id: 'benjamin-viola-viola',
@@ -7161,6 +7172,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1999,
         movementId: 'postwar-soviet-modernism',
         leadInstrument: 'Violin and piano',
+        youtubeUrl:
+          'https://www.youtube.com/playlist?list=OLAK5uy_ki1I3bLkn8xTZ5a4HXXmBoWvBtup6OCkU',
+        spotifyUrl: 'https://open.spotify.com/album/5dZzMX13rxgGEzZy8VI1WW',
       },
       {
         id: 'auerbach-little-mermaid',
