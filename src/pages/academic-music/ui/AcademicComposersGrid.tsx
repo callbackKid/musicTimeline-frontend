@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import {
   type AcademicComposer,
   type AcademicMovement,
+  type AcademicMovementId,
   formatLifespan,
   getMovementById,
   getWorkTimelineDateLabel,
@@ -25,7 +26,11 @@ const CARD_BODY_STYLE: CSSProperties = {
 
 type AcademicComposersGridProps = {
   sections: GroupedComposerSection[];
-  onSelectComposer: (composer: AcademicComposer, workId?: string | null) => void;
+  onSelectComposer: (
+    composer: AcademicComposer,
+    workId?: string | null,
+    movementId?: AcademicMovementId
+  ) => void;
 };
 
 const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposersGridProps) => {
@@ -48,7 +53,7 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
               variant="unstyled"
               className={styles.cardTrigger}
               onClick={() => {
-                onSelectComposer(composer);
+                onSelectComposer(composer, null, movement?.id);
               }}
               aria-label={`Inspect ${composer.name}`}
             >
@@ -81,7 +86,7 @@ const AcademicComposersGrid = ({ sections, onSelectComposer }: AcademicComposers
                     variant="unstyled"
                     className={styles.cardWorkTrigger}
                     onClick={() => {
-                      onSelectComposer(composer, work.id);
+                      onSelectComposer(composer, work.id, movement?.id);
                     }}
                   >
                     <Text variant="mono" className={styles.cardWorkYear}>

@@ -14,6 +14,7 @@ import {
 
 import { TIMELINE_QUERY_KEYS } from '@/features/timeline-filters';
 import { TimelinePage } from '@/pages/timeline';
+import { isAcademicDetailPath } from '@/shared/lib/archivePaths';
 import { load, save } from '@/shared/lib/storage';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
 import { AppButton, Text, TooltipLayer } from '@/shared/ui';
@@ -56,6 +57,9 @@ const hasJazzFilters = (params: URLSearchParams): boolean =>
   TIMELINE_QUERY_KEYS.some((key) => params.has(key));
 
 const readInitialTab = (): ArchiveTab => {
+  if (isAcademicDetailPath(window.location.pathname)) {
+    return 'academic';
+  }
   const params = new URLSearchParams(window.location.search);
   const tab = params.get('tab');
   if (tab === 'jazz' || tab === 'academic') {
@@ -68,9 +72,12 @@ const readInitialTab = (): ArchiveTab => {
   return hasJazzFilters(params) ? 'jazz' : 'academic';
 };
 
-const getArchiveUrl = (tab: ArchiveTab): URL => {
+const getArchiveUrl = (tab: ArchiveTab, academicPath?: string): URL => {
   const url = new URL(window.location.href);
   if (tab === 'jazz') {
+    if (isAcademicDetailPath(url.pathname)) {
+      url.pathname = '/';
+    }
     for (const key of Array.from(url.searchParams.keys())) {
       if (key.startsWith(ACADEMIC_QUERY_PREFIX)) {
         url.searchParams.delete(key);
@@ -78,6 +85,9 @@ const getArchiveUrl = (tab: ArchiveTab): URL => {
     }
     url.searchParams.set('tab', tab);
   } else {
+    if (academicPath !== undefined) {
+      url.pathname = academicPath;
+    }
     for (const key of TIMELINE_QUERY_KEYS) {
       url.searchParams.delete(key);
     }
@@ -106,6 +116,7 @@ const App = () => {
   const sidebarToggleRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
   const isMobile = useSyncExternalStore(subscribeToViewport, isMobileViewport);
   const [activeTab, setActiveTab] = useState<ArchiveTab>(() => readInitialTab());
+  const lastAcademicPath = useRef('/');
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([activeTab]));
   const [historyRevisions, setHistoryRevisions] = useState<Record<ArchiveTab, number>>({
     academic: 0,
@@ -151,7 +162,11 @@ const App = () => {
   const handleTabChange = useCallback(
     (nextTab: ArchiveTab) => {
       if (nextTab !== activeTab) {
-        window.history.pushState(null, '', getArchiveUrl(nextTab));
+        if (activeTab === 'academic') {
+          lastAcademicPath.current = window.location.pathname;
+        }
+        const academicPath = nextTab === 'academic' ? lastAcademicPath.current : undefined;
+        window.history.pushState(null, '', getArchiveUrl(nextTab, academicPath));
         showTab(nextTab);
       }
     },

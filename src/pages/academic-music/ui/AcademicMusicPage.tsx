@@ -30,6 +30,8 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
     setSelectedMovementId,
     selectedComposer,
     highlightedWorkId,
+    initialDetail,
+    hasInvalidDetail,
     filteredComposers,
     filteredWorksCount,
     groupedSections,
@@ -68,6 +70,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
               ? academicMovements
               : academicMovements.filter((movement) => movement.id === selectedMovementId)
           }
+          initialDetail={initialDetail}
           filteredComposers={filteredComposers}
           onSelectComposer={handleOpenComposer}
         />
@@ -121,6 +124,11 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
           viewMode === 'graph' && filteredComposers.length > 0 && styles.stageFullBleed
         )}
       >
+        {hasInvalidDetail && (
+          <Text variant="secondary" paragraph role="status">
+            That piece or composer wasn’t found. You can still browse the Academic archive below.
+          </Text>
+        )}
         {renderContent()}
       </Layout.Content>
 
@@ -130,6 +138,7 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
         allComposers={academicComposers}
         onClose={handleCloseDrawer}
         onSelectComposer={(composer) => handleOpenComposer(composer)}
+        onSelectWork={(composer, work) => handleOpenComposer(composer, work.id, work.movementId)}
         onFilterByMovement={handleFilterByMovement}
       />
     </Layout>

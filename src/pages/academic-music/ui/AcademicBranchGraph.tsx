@@ -8,6 +8,7 @@ import type {
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 
+import type { AcademicDetail } from '../lib/academicDetailPath';
 import {
   buildTreeBranchPath,
   computeBranchGraphLayout,
@@ -28,13 +29,19 @@ import styles from './AcademicBranchGraph.module.css';
 type AcademicBranchGraphProps = {
   movements: readonly AcademicMovement[];
   filteredComposers: readonly AcademicComposer[];
-  onSelectComposer: (composer: AcademicComposer, workId?: string | null) => void;
+  initialDetail: AcademicDetail | null;
+  onSelectComposer: (
+    composer: AcademicComposer,
+    workId?: string | null,
+    movementId?: AcademicMovementId
+  ) => void;
 };
 
 const AcademicBranchGraph = ({
   movements,
   filteredComposers,
   onSelectComposer,
+  initialDetail,
 }: AcademicBranchGraphProps) => {
   const isMobile = useAcademicMobile();
   const edgeClipPrefix = useId();
@@ -42,10 +49,15 @@ const AcademicBranchGraph = ({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const hasSetInitialScroll = useRef(false);
   const [expandedMovementIds, setExpandedMovementIds] = useState<ReadonlySet<AcademicMovementId>>(
-    () => new Set()
+    () => new Set(initialDetail === null ? [] : [initialDetail.movementId])
   );
   const [expandedComposerKeys, setExpandedComposerKeys] = useState<ReadonlySet<string>>(
-    () => new Set()
+    () =>
+      new Set(
+        initialDetail === null || initialDetail.work === null
+          ? []
+          : [`${initialDetail.movementId}:${initialDetail.composer.id}`]
+      )
   );
   const [hoveredMovementId, setHoveredMovementId] = useState<AcademicMovementId | null>(null);
   const [scrollerWidth, setScrollerWidth] = useState(0);

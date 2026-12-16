@@ -1,8 +1,10 @@
 import { Drawer, Flex } from 'antd';
+import { useEffect, useRef } from 'react';
 
 import {
   type AcademicComposer,
   type AcademicMovementId,
+  type AcademicWork,
   formatLifespan,
   getMovementById,
   getRelatedComposersByMovement,
@@ -12,6 +14,7 @@ import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
 
 import AcademicHistoricalConnections from './AcademicHistoricalConnections';
+import AcademicWorkPermalink from './AcademicWorkPermalink';
 
 import styles from './AcademicDetailDrawer.module.css';
 
@@ -21,6 +24,7 @@ type AcademicDetailDrawerProps = {
   allComposers: readonly AcademicComposer[];
   onClose: () => void;
   onSelectComposer: (composer: AcademicComposer) => void;
+  onSelectWork: (composer: AcademicComposer, work: AcademicWork) => void;
   onFilterByMovement: (movementId: AcademicMovementId) => void;
 };
 
@@ -30,8 +34,17 @@ const AcademicDetailDrawer = ({
   allComposers,
   onClose,
   onSelectComposer,
+  onSelectWork,
   onFilterByMovement,
 }: AcademicDetailDrawerProps) => {
+  const highlightedWork = useRef<HTMLDivElement>(null);
+  const revealHighlightedWork = () =>
+    highlightedWork.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+
+  useEffect(() => {
+    revealHighlightedWork();
+  }, [composer, highlightedWorkId]);
+
   const primaryMovement = composer !== null ? getMovementById(composer.primaryMovementId) : null;
   const composerMovements =
     composer !== null ? composer.movementIds.map((id) => getMovementById(id)) : [];
@@ -44,6 +57,11 @@ const AcademicDetailDrawer = ({
     <Drawer
       open={composer !== null}
       onClose={onClose}
+      afterOpenChange={(isOpen) => {
+        if (isOpen) {
+          revealHighlightedWork();
+        }
+      }}
       placement="right"
       closable={false}
       aria-label={composer !== null ? `${composer.name} composer dossier` : 'Composer dossier'}
@@ -115,6 +133,7 @@ const AcademicDetailDrawer = ({
                   return (
                     <Flex
                       key={work.id}
+                      ref={isHighlighted ? highlightedWork : undefined}
                       align="flex-start"
                       gap={12}
                       className={joinClasses(
@@ -126,9 +145,11 @@ const AcademicDetailDrawer = ({
                         {getWorkTimelineDateLabel(work)}
                       </Text>
                       <Flex vertical gap={4} className={styles.workInfo}>
-                        <Text variant="title" className={styles.workTitle}>
-                          {work.title}
-                        </Text>
+                        <AcademicWorkPermalink
+                          composer={composer}
+                          work={work}
+                          onSelectWork={() => onSelectWork(composer, work)}
+                        />
                         <Text variant="secondary">
                           Lead instrument or forces · {work.leadInstrument}
                         </Text>

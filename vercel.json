@@ -21,5 +21,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/academic/:detail*",
+      "destination": "/index.html"
+    }
   ]
 }

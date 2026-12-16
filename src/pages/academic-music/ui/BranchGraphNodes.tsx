@@ -17,7 +17,11 @@ type BranchGraphNodesProps = {
   onHoverMovement: (movementId: AcademicMovementId | null) => void;
   onToggleMovement: (movementId: AcademicMovementId) => void;
   onToggleComposer: (composerKey: string) => void;
-  onSelectComposer: (composer: AcademicComposer, workId?: string | null) => void;
+  onSelectComposer: (
+    composer: AcademicComposer,
+    workId?: string | null,
+    movementId?: AcademicMovementId
+  ) => void;
 };
 
 const formatCount = (count: number, noun: string): string =>
@@ -120,7 +124,7 @@ const BranchGraphNodes = ({
                   style={{ borderColor: node.accentColor }}
                   onClick={() => {
                     if (composerNode.works.length === 0) {
-                      onSelectComposer(composerNode.composer);
+                      onSelectComposer(composerNode.composer, null, node.movement.id);
                     } else {
                       onToggleComposer(composerNode.key);
                     }
@@ -150,7 +154,7 @@ const BranchGraphNodes = ({
                   variant="unstyled"
                   className={styles.dossierBtn}
                   onClick={() => {
-                    onSelectComposer(composerNode.composer);
+                    onSelectComposer(composerNode.composer, null, node.movement.id);
                   }}
                   aria-label={`Open dossier for ${composerNode.composer.name}`}
                   data-tooltip={`Open ${composerNode.composer.name} dossier`}
@@ -170,7 +174,7 @@ const BranchGraphNodes = ({
                     borderColor: workNode.accentColor,
                   }}
                   onClick={() => {
-                    onSelectComposer(workNode.composer, workNode.work.id);
+                    onSelectComposer(workNode.composer, workNode.work.id, node.movement.id);
                   }}
                   aria-label={`${workNode.composer.name} — ${workNode.work.title} (${getWorkTimelineDateLabel(workNode.work)})`}
                   data-tooltip={`${getWorkTimelineDateLabel(workNode.work)} · ${workNode.work.title} — Click to open & listen`}

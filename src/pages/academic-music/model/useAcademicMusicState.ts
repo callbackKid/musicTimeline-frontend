@@ -11,7 +11,13 @@ import {
   getMovementsForCountry,
   workBelongsToMovement,
 } from '@/entities/academic-movements';
+import { isAcademicDetailPath } from '@/shared/lib/archivePaths';
 
+import {
+  type AcademicDetail,
+  getAcademicDetailPath,
+  resolveAcademicDetail,
+} from '../lib/academicDetailPath';
 import { buildGroupedComposerSections } from '../lib/groupComposers';
 import type { AcademicGrouping, AcademicViewMode, GroupedComposerSection } from './types';
 
@@ -49,8 +55,11 @@ export const useAcademicMusicState = () => {
   const [selectedMovementId, setSelectedMovementId] = useState<AcademicMovementId | null>(
     initial.movement
   );
-  const [selectedComposer, setSelectedComposer] = useState<AcademicComposer | null>(null);
-  const [highlightedWorkId, setHighlightedWorkId] = useState<string | null>(null);
+  const [initialDetail] = useState(() => resolveAcademicDetail(window.location.pathname));
+  const [detail, setDetail] = useState(initialDetail);
+  const [hasInvalidDetail, setHasInvalidDetail] = useState(
+    () => initialDetail === null && isAcademicDetailPath(window.location.pathname)
+  );
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -159,20 +168,40 @@ export const useAcademicMusicState = () => {
     setSelectedMovementId(null);
   };
 
-  const handleOpenComposer = (composer: AcademicComposer, workId: string | null = null) => {
-    setSelectedComposer(academicComposers.find((item) => item.id === composer.id) ?? composer);
-    setHighlightedWorkId(workId);
+  const navigateToDetail = (next: AcademicDetail | null) => {
+    const url = new URL(window.location.href);
+    url.pathname = next === null ? '/' : getAcademicDetailPath(next);
+    if (url.href !== window.location.href) {
+      window.history.pushState(null, '', url);
+    }
+    setDetail(next);
+    setHasInvalidDetail(false);
+  };
+
+  const handleOpenComposer = (
+    composer: AcademicComposer,
+    workId: string | null = null,
+    contextMovementId?: AcademicMovementId
+  ) => {
+    const fullComposer = academicComposers.find(({ id }) => id === composer.id) ?? composer;
+    const work = fullComposer.works.find(({ id }) => id === workId) ?? null;
+    const context = contextMovementId ?? selectedMovementId;
+    const isInContext =
+      context !== null &&
+      (work === null
+        ? fullComposer.movementIds.includes(context)
+        : workBelongsToMovement(work, context));
+    const movementId = isInContext ? context : (work?.movementId ?? fullComposer.primaryMovementId);
+    navigateToDetail({ composer: fullComposer, movementId, work });
   };
 
   const handleCloseDrawer = () => {
-    setSelectedComposer(null);
-    setHighlightedWorkId(null);
+    navigateToDetail(null);
   };
 
   const handleFilterByMovement = (movementId: AcademicMovementId) => {
     handleMovementChange(movementId);
-    setSelectedComposer(null);
-    setHighlightedWorkId(null);
+    navigateToDetail(null);
   };
 
   return {
@@ -188,8 +217,10 @@ export const useAcademicMusicState = () => {
     availableMovements,
     selectedMovementId,
     setSelectedMovementId: handleMovementChange,
-    selectedComposer,
-    highlightedWorkId,
+    selectedComposer: detail?.composer ?? null,
+    highlightedWorkId: detail?.work?.id ?? null,
+    initialDetail,
+    hasInvalidDetail: hasInvalidDetail && detail === null,
     filteredComposers,
     filteredWorksCount,
     groupedSections,

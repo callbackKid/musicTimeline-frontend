@@ -1,5 +1,12 @@
 # Music Timeline Frontend
 
+## Sharing Academic pieces
+
+Open a piece to get a direct URL, or choose **Copy link** next to its title in the composer dossier. For example:
+`/academic/early-modernism/alexander-scriabin/scriabin-prometheus`.
+
+Reloading or opening the link in a new tab restores the dossier and highlights the work. In Branches view it also expands the matching movement and composer. URLs use stable catalog IDs rather than display titles.
+
 ## Infrastructure as code (planned)
 
 The frontend deploys through Vercel. Deployment headers are versioned in [`vercel.json`](vercel.json); Terraform does not manage production today.

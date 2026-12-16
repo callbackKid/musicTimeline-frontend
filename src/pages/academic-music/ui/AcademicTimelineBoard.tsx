@@ -5,6 +5,7 @@ import {
   ACADEMIC_TIMELINE_MARKS,
   type AcademicComposer,
   type AcademicMovement,
+  type AcademicMovementId,
   formatLifespan,
   getMovementById,
   getWorkTimelineDateLabel,
@@ -33,7 +34,11 @@ type AcademicTimelineBoardProps = {
   sections: GroupedComposerSection[];
   filteredComposersCount: number;
   filteredWorksCount: number;
-  onSelectComposer: (composer: AcademicComposer, workId?: string | null) => void;
+  onSelectComposer: (
+    composer: AcademicComposer,
+    workId?: string | null,
+    movementId?: AcademicMovementId
+  ) => void;
 };
 
 const AcademicTimelineBoard = ({
@@ -87,7 +92,7 @@ const AcademicTimelineBoard = ({
         <AppButton
           variant="unstyled"
           className={styles.rowLabelCell}
-          onClick={() => onSelectComposer(composer)}
+          onClick={() => onSelectComposer(composer, null, movement?.id)}
           data-tooltip={`Inspect ${composer.name} (${composer.works.length} works)`}
         >
           <span
@@ -144,7 +149,7 @@ const AcademicTimelineBoard = ({
                   top: `${pinTopPx}px`,
                   borderColor: workMovement.accentColor,
                 }}
-                onClick={() => onSelectComposer(composer, work.id)}
+                onClick={() => onSelectComposer(composer, work.id, movement?.id)}
                 aria-label={`${composer.name} — ${work.title} (${getWorkTimelineDateLabel(work)})`}
                 data-tooltip={`${getWorkTimelineDateLabel(work)} · ${work.title} — Click to open & listen`}
               >
