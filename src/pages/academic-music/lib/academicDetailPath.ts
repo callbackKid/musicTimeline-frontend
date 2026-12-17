@@ -19,23 +19,6 @@ export const getAcademicDetailPath = ({ composer, movementId, work }: AcademicDe
   return ACADEMIC_DETAIL_PREFIX + segments.map(encodeURIComponent).join('/');
 };
 
-const LEGACY_MOVEMENT_ALIASES: Readonly<Record<string, AcademicMovementId>> = {
-  'minimalism-and-postminimalism': 'minimalism',
-  'postwar-avant-garde-and-sonorism': 'postwar-avant-garde',
-  'spiritual-music-and-tintinnabuli': 'spiritual-music',
-};
-
-const resolveMovementId = (slug: string | undefined): AcademicMovementId | undefined => {
-  if (slug === undefined) {
-    return undefined;
-  }
-  const direct = academicMovements.find(({ id }) => id === slug);
-  if (direct !== undefined) {
-    return direct.id;
-  }
-  return LEGACY_MOVEMENT_ALIASES[slug];
-};
-
 export const resolveAcademicDetail = (pathname: string): AcademicDetail | null => {
   if (!isAcademicDetailPath(pathname)) {
     return null;
@@ -49,29 +32,21 @@ export const resolveAcademicDetail = (pathname: string): AcademicDetail | null =
     return null;
   }
 
-  const resolvedMovementId = resolveMovementId(movementSlug);
+  const movement = academicMovements.find(({ id }) => id === movementSlug);
   const composer = academicComposers.find(({ id }) => id === composerSlug);
-  if (resolvedMovementId === undefined || composer === undefined) {
+  if (movement === undefined || composer === undefined) {
     return null;
   }
 
   if (workSlug === undefined) {
-    if (composer.movementIds.includes(resolvedMovementId)) {
-      return { composer, movementId: resolvedMovementId, work: null };
-    }
-    return movementSlug !== resolvedMovementId
-      ? { composer, movementId: composer.primaryMovementId, work: null }
+    return composer.movementIds.includes(movement.id)
+      ? { composer, movementId: movement.id, work: null }
       : null;
   }
 
   const work = composer.works.find(({ id }) => id === workSlug);
-  if (work === undefined) {
+  if (work === undefined || !workBelongsToMovement(work, movement.id)) {
     return null;
   }
-  if (workBelongsToMovement(work, resolvedMovementId)) {
-    return { composer, movementId: resolvedMovementId, work };
-  }
-  return movementSlug !== resolvedMovementId
-    ? { composer, movementId: work.movementId, work }
-    : null;
+  return { composer, movementId: movement.id, work };
 };
