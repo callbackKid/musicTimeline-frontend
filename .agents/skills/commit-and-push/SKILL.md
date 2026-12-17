@@ -1,6 +1,6 @@
 ---
 name: commit-and-push
-description: Commit the changes in Music Timeline with a message written by the commit-message skill, then push the branch to GitHub, without stopping to ask in between. Use only when the owner asks to commit and push, or types /commit-and-push; a request to commit alone does not push.
+description: Run a code review against REVIEW.md and CODE_STYLE.md, commit the changes in Music Timeline with a message written by the commit-message skill, then push the branch to GitHub, without stopping to ask in between. Use only when the owner asks to commit and push, or types /commit-and-push; a request to commit alone does not push.
 ---
 
 Commits the current changes in the repo's style and pushes them. The owner asked for this to run straight through: no "shall I commit?" and no "shall I push?" in between. Stop only for the problems listed below. Run the commands from the repo root.
@@ -17,12 +17,14 @@ git status --short --branch
 - The branch is **behind** `origin` (someone pushed from another machine or from GitHub): stop and say so. Don't pull, rebase or merge on your own; the owner decides.
 - Nothing to commit but commits ahead of `origin`: review the outgoing commits, then go to Push.
 
-## 2. Review
+## 2. Code review
 
-Before staging, read the staged, unstaged and new files in scope. Include the diff of any commits already ahead of the upstream. Use the code-review skill when available and apply the relevant checks in `REVIEW.md` and `CODE_STYLE.md`.
+Before staging, perform a full code review of the staged, unstaged, and untracked files in scope (plus the diff of any commits already ahead of the upstream). Use the `code-review` skill when available and check every relevant item in `REVIEW.md` and `CODE_STYLE.md`:
 
-- Check the actual behavior, especially regressions, security, accessibility and changes that should be split into separate commits.
-- Fix clear blocking issues introduced by the changes when the fix is in scope, then review the fix. If a blocking issue remains, stop before committing or pushing and explain it. Report unrelated existing issues separately.
+- **Diff & behavior**: read the actual diff (`git diff`, `git diff --staged`) for regressions, dead code, naming/style breaks, security (`dangerouslySetInnerHTML`, external links, URL/storage validation), accessibility, and unrelated changes that should be split into separate commits.
+- **Catalog integrity** (when files under `src/entities/*/model/` changed): verify unique IDs (`composer.id`, `work.id`, `album.id`, `legacyKey`), valid `relatedArtistIds` / `composerIds` / movement references, no duplicate movement IDs, every listed `composer.movementIds` backed by at least one work, and chronological lineage edges.
+- **Build check**: confirm `yarn build` succeeds in addition to `yarn verify` when code or catalog files changed.
+- **Fix or block**: fix clear blocking issues introduced by the changes when the fix is in scope, then re-review the fix. If a blocking issue remains, stop before committing or pushing and explain it. Report unrelated existing issues separately.
 - When the review is clear, continue with the authorized commit and push.
 
 ## 3. Commit
@@ -48,4 +50,4 @@ git status --short --branch
 
 ## 5. Report
 
-In a few lines: each commit's short hash and subject, that the push went through, and that the branch now matches `origin`. Show a commit's full message only when it has a body worth reading.
+In a few lines: a brief summary of the code review (clean or what was fixed), each commit's short hash and subject, that the push went through, and that the branch now matches `origin`. Show a commit's full message only when it has a body worth reading.
