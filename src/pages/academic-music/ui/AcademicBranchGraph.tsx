@@ -82,7 +82,7 @@ const AcademicBranchGraph = ({
   const verticalZoom = useBranchVerticalZoom(scrollerRef);
   const horizontalZoom = useTimelineZoom({
     scrollerRef,
-    minZoom: 1,
+    minZoom: 0.25,
     maxZoom: 6,
     step: 0.25,
     stickyLeftWidth: labelWidth,
@@ -196,11 +196,15 @@ const AcademicBranchGraph = ({
           >
             {layout.lanes
               .filter(({ lane }) => lane.id !== 'soviet')
-              .map(({ lane, top, height }) => (
+              .map(({ lane, top, height, nodeY }) => (
                 <div
                   key={lane.id}
                   className={styles.laneLabelCell}
-                  style={{ top: `${top}px`, height: `${height}px` }}
+                  style={{
+                    top: `${top}px`,
+                    height: `${height}px`,
+                    paddingTop: `${Math.max(6, Math.round(nodeY - top - 14))}px`,
+                  }}
                 >
                   <span
                     className={styles.lanePill}

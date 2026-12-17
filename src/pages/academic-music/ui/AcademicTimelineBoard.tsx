@@ -52,7 +52,7 @@ const AcademicTimelineBoard = ({
   const timelineScrollerRef = useRef<HTMLDivElement>(null);
   const { zoom, minZoom, maxZoom, step, setZoom, zoomIn, zoomOut, resetZoom } = useTimelineZoom({
     scrollerRef: timelineScrollerRef,
-    minZoom: 1,
+    minZoom: 0.5,
     maxZoom: 4,
     step: 0.25,
     stickyLeftWidth: labelWidth,

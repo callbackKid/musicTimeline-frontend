@@ -135,7 +135,7 @@ export type BranchGraphLayout = {
 };
 
 const getGraphUsableWidth = (trackWidthPx: number): number =>
-  Math.max(300, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
+  Math.max(200, trackWidthPx - TRACK_PADDING_LEFT - TRACK_PADDING_RIGHT);
 
 const clampGraphYear = (year: number, endYear: number): number =>
   Math.min(Math.max(year, GRAPH_START_YEAR), endYear);

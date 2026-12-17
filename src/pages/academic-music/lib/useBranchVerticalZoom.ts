@@ -1,6 +1,6 @@
 import { type RefObject, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-const MIN_VERTICAL_ZOOM = 1;
+const MIN_VERTICAL_ZOOM = 0.5;
 const MAX_VERTICAL_ZOOM = 3;
 const VERTICAL_ZOOM_STEP = 0.25;
 
