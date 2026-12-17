@@ -83,13 +83,16 @@ export const academicConnections: readonly AcademicConnection[] = [
     title: 'Satie, Les Six, and Thomson',
     composerIds: [
       'erik-satie',
-      'darius-milhaud',
-      'francis-poulenc',
+      'louis-durey',
       'arthur-honegger',
+      'darius-milhaud',
+      'germaine-tailleferre',
+      'francis-poulenc',
+      'georges-auric',
       'virgil-thomson',
     ],
     detail:
-      'Taruskin discusses Satie’s example in relation to Les Six and to Virgil Thomson. Milhaud, Poulenc, and Honegger were members of Les Six. Thomson later brought a related economy of means to Four Saints in Three Acts.',
+      'Taruskin discusses Satie’s example as an associate and aesthetic catalyst for Les Six (Auric, Durey, Honegger, Milhaud, Poulenc, and Tailleferre) and for Virgil Thomson, who brought a related economy of means to Four Saints in Three Acts.',
     reference: 'Taruskin, Music in the Early Twentieth Century, ch. 10',
   },
   {
@@ -297,26 +300,11 @@ export const academicConnections: readonly AcademicConnection[] = [
     reference: 'Taruskin, Music in the Late Twentieth Century, ch. 10',
   },
   {
-    title: 'Postwar opera and society',
-    composerIds: ['benjamin-britten'],
-    detail:
-      'Britten’s Peter Grimes places one singer against a community embodied by the chorus. Both historians make Britten a focal point for the social role of postwar opera.',
-    reference:
-      'Ross, The Rest Is Noise, ch. 12 · Taruskin, Music in the Late Twentieth Century, ch. 5',
-  },
-  {
     title: 'Varèse and electronic media',
     composerIds: ['edgard-varese', 'pierre-schaeffer', 'karlheinz-stockhausen'],
     detail:
       'Varèse’s career spans the percussion ensemble of Ionisation and the tape composition Poème électronique. Schaeffer’s recorded railway sounds and Stockhausen’s synthesized Studie II provide two different studio comparisons.',
     reference: 'Taruskin, Music in the Late Twentieth Century, ch. 4',
-  },
-  {
-    title: 'Sibelius and symphonic continuity',
-    composerIds: ['jean-sibelius'],
-    detail:
-      'Ross devotes a chapter to Sibelius. The Seventh Symphony gives the timeline a compact example of his approach to sustained symphonic form.',
-    reference: 'Ross, The Rest Is Noise, ch. 5',
   },
   {
     title: 'Music for film and the opera house',

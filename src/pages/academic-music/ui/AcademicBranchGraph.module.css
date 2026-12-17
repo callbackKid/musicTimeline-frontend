@@ -167,6 +167,14 @@
   transition: stroke-width 140ms ease;
 }
 
+.movementEdgeOverlap {
+  stroke-dasharray: 5 4;
+}
+
+.movementEdgeReaction {
+  stroke-dasharray: 2 4;
+}
+
 .movementEdgeHighlighted {
   opacity: 1;
 }

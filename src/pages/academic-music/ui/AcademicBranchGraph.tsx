@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import type {
   AcademicComposer,
@@ -10,7 +10,6 @@ import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 
 import type { AcademicDetail } from '../lib/academicDetailPath';
 import {
-  buildTreeBranchPath,
   computeBranchGraphLayout,
   getConnectedMovementIds,
   getGraphAxisMarks,
@@ -21,6 +20,7 @@ import {
 import { useAcademicMobile } from '../lib/useAcademicMobile';
 import { useBranchMovementScrollAnchor } from '../lib/useBranchMovementScrollAnchor';
 import { useBranchVerticalZoom } from '../lib/useBranchVerticalZoom';
+import BranchGraphEdges from './BranchGraphEdges';
 import BranchGraphNodes from './BranchGraphNodes';
 import BranchGraphToolbar from './BranchGraphToolbar';
 
@@ -44,7 +44,6 @@ const AcademicBranchGraph = ({
   initialDetail,
 }: AcademicBranchGraphProps) => {
   const isMobile = useAcademicMobile();
-  const edgeClipPrefix = useId();
   const labelWidth = isMobile ? 124 : GRAPH_LABEL_WIDTH;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const hasSetInitialScroll = useRef(false);
@@ -277,66 +276,13 @@ const AcademicBranchGraph = ({
               ))}
             </div>
 
-            <svg
-              className={styles.edgesSvg}
+            <BranchGraphEdges
+              edges={layout.edges}
+              movementNodes={layout.movementNodes}
+              hoveredMovementId={hoveredMovementId}
               width={trackWidthPx}
               height={layout.totalHeight}
-              aria-hidden="true"
-            >
-              <defs>
-                {layout.edges.map((edge, index) => (
-                  <clipPath key={edge.key} id={`${edgeClipPrefix}-${index}`}>
-                    <path d={edge.clipPath} clipRule="evenodd" />
-                  </clipPath>
-                ))}
-              </defs>
-              {layout.edges.map((edge, index) => {
-                const isHighlighted =
-                  hoveredMovementId !== null &&
-                  (edge.from === hoveredMovementId || edge.to === hoveredMovementId);
-                const isDimmed = hoveredMovementId !== null && !isHighlighted;
-                return (
-                  <g
-                    key={edge.key}
-                    className={joinClasses(
-                      styles.movementConnection,
-                      isHighlighted && styles.movementEdgeHighlighted,
-                      isDimmed && styles.movementEdgeDimmed
-                    )}
-                    style={isHighlighted ? { color: edge.accentColor } : undefined}
-                  >
-                    <path
-                      d={edge.path}
-                      className={styles.movementEdge}
-                      clipPath={`url(#${edgeClipPrefix}-${index})`}
-                    />
-                    <path d={edge.arrowPath} className={styles.arrowFill} />
-                  </g>
-                );
-              })}
-
-              {layout.movementNodes.map((movementNode) =>
-                movementNode.composerNodes.length > 0 ? (
-                  <g key={movementNode.movement.id}>
-                    <path
-                      d={buildTreeBranchPath(movementNode, movementNode.composerNodes)}
-                      className={styles.composerBranchEdge}
-                      style={{ stroke: movementNode.accentColor }}
-                    />
-                    {movementNode.composerNodes
-                      .filter((composer) => composer.workNodes.length > 0)
-                      .map((composer) => (
-                        <path
-                          key={composer.key}
-                          d={buildTreeBranchPath(composer, composer.workNodes)}
-                          className={styles.workBranchEdge}
-                          style={{ stroke: composer.accentColor }}
-                        />
-                      ))}
-                  </g>
-                ) : null
-              )}
-            </svg>
+            />
 
             <BranchGraphNodes
               movementNodes={layout.movementNodes}

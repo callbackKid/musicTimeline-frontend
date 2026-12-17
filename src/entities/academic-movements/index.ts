@@ -18,6 +18,7 @@ export {
   ACADEMIC_MOVEMENT_EDGES,
   type AcademicBranchLane,
   type AcademicBranchLaneId,
+  type AcademicMovementEdgeKind,
   MOVEMENT_BRANCH_LANE,
 } from './model/movementLineage';
 export type {

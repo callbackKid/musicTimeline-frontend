@@ -6,6 +6,7 @@ import {
   type AcademicComposer,
   academicComposers,
   type AcademicMovement,
+  type AcademicMovementEdgeKind,
   type AcademicMovementId,
   type AcademicWork,
   getWorkTimelineYear,
@@ -114,6 +115,8 @@ export type BranchEdgeLayout = {
   key: string;
   from: AcademicMovementId;
   to: AcademicMovementId;
+  kind: AcademicMovementEdgeKind;
+  label: string;
   path: string;
   arrowPath: string;
   clipPath: string;
@@ -595,7 +598,10 @@ export const computeBranchGraphLayout = (options: {
     }
   }
 
-  const incomingLinks = new Map<BranchMovementNode, BranchMovementNode[]>();
+  const incomingLinks = new Map<
+    BranchMovementNode,
+    Array<{ source: BranchMovementNode; kind: AcademicMovementEdgeKind; label: string }>
+  >();
   for (const edge of ACADEMIC_MOVEMENT_EDGES) {
     const source = movementNodeById.get(edge.from);
     const target = movementNodeById.get(edge.to);
@@ -607,16 +613,16 @@ export const computeBranchGraphLayout = (options: {
       continue;
     }
     const sources = incomingLinks.get(target) ?? [];
-    sources.push(source);
+    sources.push({ source, kind: edge.kind, label: edge.label });
     incomingLinks.set(target, sources);
   }
 
   const edges: BranchEdgeLayout[] = [];
-  for (const [target, sources] of incomingLinks) {
+  for (const [target, links] of incomingLinks) {
     const occupiedPorts = new Set<number>();
     // Short links have the least room to turn and get first pick of the incoming ports.
-    sources.sort((first, second) => second.x - first.x);
-    for (const source of sources) {
+    links.sort((first, second) => second.source.x - first.source.x);
+    for (const { source, kind, label } of links) {
       const angle = getLinkPort(source, target, occupiedPorts);
       occupiedPorts.add(angle);
       const route = buildMovementLink(source, target, angle, movementNodes);
@@ -624,6 +630,8 @@ export const computeBranchGraphLayout = (options: {
         key: `${source.movement.id}->${target.movement.id}`,
         from: source.movement.id,
         to: target.movement.id,
+        kind,
+        label,
         path: route.path,
         arrowPath: route.arrowPath,
         clipPath: buildMovementLinkClip(source, trackWidthPx, currentTop),
