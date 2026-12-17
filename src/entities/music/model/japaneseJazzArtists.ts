@@ -916,6 +916,16 @@ export const japaneseJazzArtists: readonly Artist[] = [
         label: 'Three Blind Mice',
         youtubeUrl: 'https://www.youtube.com/watch?v=qa0vGmXVHA0',
       },
+      {
+        id: 'takashi-mizuhashi-when-a-man-loves-a-woman',
+        legacyKey: 'takashi-mizuhashi::1974::When A Man Loves A Woman::1',
+        title: 'When A Man Loves A Woman',
+        creditedAs: 'Takashi Mizuhashi Quartet + 2',
+        year: 1974,
+        genres: ['hard bop', 'post-bop'],
+        label: 'Three Blind Mice',
+        youtubeUrl: 'https://www.youtube.com/watch?v=imwZ5Z9fBmo',
+      },
     ],
   },
   {
