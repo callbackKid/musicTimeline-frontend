@@ -11,6 +11,23 @@
   min-height: 460px;
 }
 
+.americaHeaderTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 1.3vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.americaHeaderPeriod {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
 .emptyState {
   max-width: 480px;
   margin: 64px auto;

@@ -1,0 +1,374 @@
+.graphShell {
+  width: 100%;
+  padding: 12px 0 28px;
+}
+
+.graphToolbar {
+  margin-bottom: 8px;
+  padding: 0 16px;
+}
+
+.graphHint {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.graphScroller {
+  overflow-x: auto;
+  background: transparent;
+}
+
+.graphBoard {
+  position: relative;
+  display: flex;
+  min-width: 100%;
+}
+
+.laneColumn {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  width: 176px;
+  flex-shrink: 0;
+  background: var(--bg-paper);
+  border-right: 1px solid var(--border-strong);
+}
+
+.laneLabelCell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 28px 10px 8px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.lanePill {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.axisCornerCell {
+  position: absolute;
+  left: 0;
+  right: -1px;
+  background: var(--bg-paper);
+}
+
+.canvasTrack {
+  position: relative;
+  flex: 1;
+}
+
+.laneTrackBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.laneGuideLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  opacity: 0.35;
+}
+
+.verticalGridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-cell);
+  pointer-events: none;
+}
+
+.verticalGridLineMinor {
+  opacity: 0.45;
+}
+
+.centerAxis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  background: transparent;
+  display: flex;
+  align-items: center;
+}
+
+.centerAxisLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.axisYearTick {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 4px;
+  background: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.axisYearTickMinor {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.edgesSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.arrowFill {
+  fill: var(--ink-muted);
+}
+
+.styleEdge {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  opacity: 0.45;
+  transition:
+    opacity 140ms ease,
+    stroke-width 140ms ease;
+}
+
+.styleEdgeOverlap {
+  stroke-dasharray: 5 4;
+}
+
+.styleEdgeReaction {
+  stroke-dasharray: 2 4;
+}
+
+.styleEdgeHighlighted {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.styleEdgeDimmed {
+  opacity: 0.14;
+}
+
+.musicianBranchEdge {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0.78;
+}
+
+.recordingBranchEdge {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.72;
+}
+
+.styleNodeWrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.styleNodeWrap:hover {
+  z-index: 16;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.styleNodeExpanded {
+  z-index: 15;
+}
+
+.nodeDimmed {
+  opacity: 0.3;
+}
+
+.styleNodeWrap .styleNode {
+  position: relative;
+  height: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+}
+
+.commitCircle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.commitCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-on-accent);
+  line-height: 1;
+}
+
+.styleCaption {
+  max-width: 148px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.musicianNodeWrap {
+  position: absolute;
+  transform: translate(0, -50%);
+  z-index: 13;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.musicianNodeWrap .musicianNode {
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.musicianNodeWrap .musicianNode:hover,
+.musicianNodeWrap .musicianNodeExpanded {
+  background: var(--bg-same-artist);
+}
+
+.musicianDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.musicianName {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.musicianMeta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  padding: 0 4px;
+}
+
+.musicianNodeWrap .dossierBtn {
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.musicianNodeWrap .dossierBtn:hover {
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
+}
+
+.canvasTrack .recordingNode {
+  position: absolute;
+  transform: translate(0, -50%);
+  z-index: 11;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.canvasTrack .recordingNode:hover {
+  background: var(--bg-same-artist);
+  border-color: var(--ink-primary);
+  z-index: 16;
+}
+
+.recordingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.recordingYear {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-obi);
+}
+
+.recordingTitle {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--ink-primary);
+}
