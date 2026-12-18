@@ -7,6 +7,13 @@ import type {
 
 export const AMERICAN_JAZZ_BRANCH_LANES: readonly AmericanJazzBranchLane[] = [
   {
+    id: 'groove',
+    label: 'Soul, Funk & Fusion',
+    accentColor: 'var(--genre-fusion)',
+    accentSoftBg: 'var(--genre-fusion-bg)',
+    accentBorder: 'var(--genre-fusion-border)',
+  },
+  {
     id: 'avant',
     label: 'Free & AACM',
     accentColor: 'var(--genre-free)',
@@ -47,13 +54,6 @@ export const AMERICAN_JAZZ_BRANCH_LANES: readonly AmericanJazzBranchLane[] = [
     accentColor: 'var(--genre-modal)',
     accentSoftBg: 'var(--genre-modal-bg)',
     accentBorder: 'var(--genre-modal-border)',
-  },
-  {
-    id: 'groove',
-    label: 'Soul, Funk & Fusion',
-    accentColor: 'var(--genre-fusion)',
-    accentSoftBg: 'var(--genre-fusion-bg)',
-    accentBorder: 'var(--genre-fusion-border)',
   },
 ] as const;
 
