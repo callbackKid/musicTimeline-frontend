@@ -7,6 +7,11 @@ import {
   MIN_YEAR,
   type TimelineAlbumEntry,
 } from '@/entities/music';
+import {
+  buildBranchLink,
+  buildBranchLinkClip,
+  getBranchLinkPort,
+} from '@/shared/lib/branchEdgeRouting';
 
 export const JAPAN_GRAPH_LABEL_WIDTH = 176;
 export const JAPAN_GRAPH_BASE_TRACK_WIDTH = 1280;
@@ -169,6 +174,8 @@ export type JapanBranchEdgeLayout = {
   to: Genre;
   kind: JapanEdgeKind;
   path: string;
+  arrowPath: string;
+  clipPath: string;
   accentColor: string;
 };
 
@@ -402,26 +409,43 @@ export const computeJapaneseJazzGraphLayout = (options: {
     }
   }
 
-  const edges: JapanBranchEdgeLayout[] = [];
+  const incomingLinks = new Map<
+    JapanBranchGenreNode,
+    Array<{ source: JapanBranchGenreNode; kind: JapanEdgeKind }>
+  >();
   for (const edge of JAPAN_GENRE_EDGES) {
     const source = genreNodeById.get(edge.from);
     const target = genreNodeById.get(edge.to);
     if (source === undefined || target === undefined || source.startYear >= target.startYear) {
       continue;
     }
-    edges.push({
-      key: `${edge.from}->${edge.to}`,
-      from: edge.from,
-      to: edge.to,
-      kind: edge.kind,
-      path: buildJapanBranchPath(
-        source.x + GENRE_NODE_RADIUS,
-        source.y,
-        target.x - GENRE_NODE_RADIUS - 4,
-        target.y
-      ),
-      accentColor: target.accentColor,
-    });
+    const sources = incomingLinks.get(target) ?? [];
+    sources.push({ source, kind: edge.kind });
+    incomingLinks.set(target, sources);
+  }
+
+  const edges: JapanBranchEdgeLayout[] = [];
+  for (const [target, links] of incomingLinks) {
+    const occupiedPorts = new Set<number>();
+    links.sort((first, second) => second.source.x - first.source.x);
+    for (const { source, kind } of links) {
+      const angle = getBranchLinkPort(source, target, occupiedPorts, GENRE_NODE_RADIUS);
+      occupiedPorts.add(angle);
+      const route = buildBranchLink(source, target, angle, genreNodes, {
+        nodeRadius: GENRE_NODE_RADIUS,
+        hasArrow: kind !== 'overlap',
+      });
+      edges.push({
+        key: `${source.genre}->${target.genre}`,
+        from: source.genre,
+        to: target.genre,
+        kind,
+        path: route.path,
+        arrowPath: route.arrowPath,
+        clipPath: buildBranchLinkClip(source, GENRE_NODE_RADIUS, trackWidthPx, currentTop),
+        accentColor: target.accentColor,
+      });
+    }
   }
 
   return {

@@ -11,6 +11,15 @@ const CORNER_RADIUS = 10;
 const APPROACH_CORNER_RADIUS = 2;
 const TURN_COST = 6;
 
+const LINK_ARROW_LENGTH = 9;
+const LINK_ARROW_HALF_WIDTH = 3.5;
+const LINK_APPROACH_LENGTH = 20;
+const LINK_PORT_ANGLES = [0, -25, 25, -50, 50, -75, 75, -88, 88].map(
+  (degrees) => (degrees * Math.PI) / 180
+);
+const MIN_LINK_CONTROL_GAP = 2;
+const NODE_INTERIOR_INSET = 3;
+
 const distance = (start: GraphPoint, end: GraphPoint): number =>
   Math.hypot(end.x - start.x, end.y - start.y);
 
@@ -132,23 +141,27 @@ const findDetour = (
 };
 
 const slideToward = (point: GraphPoint, toward: GraphPoint, length: number): GraphPoint => {
-  const fraction = length / distance(point, toward);
+  const segmentLength = distance(point, toward);
+  if (segmentLength === 0) {
+    return point;
+  }
+  const fraction = length / segmentLength;
   return {
     x: point.x + (toward.x - point.x) * fraction,
     y: point.y + (toward.y - point.y) * fraction,
   };
 };
 
-const roundRoute = (route: readonly GraphPoint[], base: GraphPoint): string => {
-  const points = [...route, base];
+const roundRoute = (route: readonly GraphPoint[], shaftEnd: GraphPoint): string => {
+  const points = [...route, shaftEnd];
   const start = points[0];
   if (start === undefined) {
     return '';
   }
   const corners = points.slice(1, -1).map((point, index) => {
     const previous = points[index] ?? start;
-    const next = points[index + 2] ?? base;
-    const radius = next === base ? APPROACH_CORNER_RADIUS : CORNER_RADIUS;
+    const next = points[index + 2] ?? shaftEnd;
+    const radius = next === shaftEnd ? APPROACH_CORNER_RADIUS : CORNER_RADIUS;
     const length = Math.min(radius, distance(point, previous) / 3, distance(point, next) / 3);
     if (length === 0) {
       return `L ${point.x} ${point.y}`;
@@ -157,12 +170,12 @@ const roundRoute = (route: readonly GraphPoint[], base: GraphPoint): string => {
     const exit = slideToward(point, next, length);
     return `L ${entry.x} ${entry.y} Q ${point.x} ${point.y} ${exit.x} ${exit.y}`;
   });
-  return [`M ${start.x} ${start.y}`, ...corners, `L ${base.x} ${base.y}`].join(' ');
+  return [`M ${start.x} ${start.y}`, ...corners, `L ${shaftEnd.x} ${shaftEnd.y}`].join(' ');
 };
 
-export const routeMovementShaft = (
+const routeBranchShaft = (
   curve: CubicShaft,
-  base: GraphPoint,
+  shaftEnd: GraphPoint,
   unrelatedNodes: readonly GraphPoint[]
 ): string => {
   const [start, first, second, approach] = curve;
@@ -186,11 +199,97 @@ export const routeMovementShaft = (
   if (!cubicIsClear(curve, obstacles)) {
     const route = findDetour(start, approach, obstacles);
     if (route.length > 0) {
-      return roundRoute(route, base);
+      return roundRoute(route, shaftEnd);
     }
   }
   return (
     `M ${start.x} ${start.y} C ${first.x} ${first.y} ${second.x} ${second.y} ` +
-    `${approach.x} ${approach.y} L ${base.x} ${base.y}`
+    `${approach.x} ${approach.y} L ${shaftEnd.x} ${shaftEnd.y}`
   );
 };
+
+export const getBranchLinkPort = (
+  source: GraphPoint,
+  target: GraphPoint,
+  occupiedPorts: ReadonlySet<number>,
+  nodeRadius: number
+): number => {
+  const gap = target.x - source.x;
+  const rise = source.y - target.y;
+  const preferredAngle = Math.atan2(rise, gap) / 2;
+  const horizontalRoom = gap + nodeRadius - NODE_INTERIOR_INSET;
+  const approachRadius = nodeRadius + LINK_APPROACH_LENGTH;
+  const availablePorts = LINK_PORT_ANGLES.filter((angle) => !occupiedPorts.has(angle)).sort(
+    (first, second) => Math.abs(first - preferredAngle) - Math.abs(second - preferredAngle)
+  );
+  return (
+    availablePorts.find(
+      (angle) =>
+        Math.cos(angle) * approachRadius + MIN_LINK_CONTROL_GAP <= horizontalRoom &&
+        (rise === 0 || Math.abs(angle) <= Math.PI / 4 || Math.sign(angle) === Math.sign(rise))
+    ) ??
+    availablePorts[0] ??
+    preferredAngle
+  );
+};
+
+export const buildBranchLink = (
+  source: GraphPoint,
+  target: GraphPoint,
+  angle: number,
+  allNodes: readonly GraphPoint[],
+  options: { nodeRadius: number; hasArrow: boolean }
+): { path: string; arrowPath: string } => {
+  const { nodeRadius, hasArrow } = options;
+  const directionX = Math.cos(angle);
+  const directionY = -Math.sin(angle);
+  const tipX = target.x - directionX * nodeRadius;
+  const tipY = target.y - directionY * nodeRadius;
+  const approachX = tipX - directionX * LINK_APPROACH_LENGTH;
+  const approachY = tipY - directionY * LINK_APPROACH_LENGTH;
+  // Close dates can use the inside-left of the source circle without moving its year anchor.
+  const startX = Math.max(
+    source.x - nodeRadius + NODE_INTERIOR_INSET,
+    Math.min(source.x, approachX - MIN_LINK_CONTROL_GAP)
+  );
+  const horizontalGap = Math.max(0, approachX - startX);
+  const startControlX = startX + Math.min(90, horizontalGap * 0.45);
+  const endControlLength =
+    directionX > 0.01
+      ? Math.min(26, horizontalGap / (2 * directionX))
+      : Math.min(26, horizontalGap);
+  const endControlX = approachX - directionX * endControlLength;
+  const endControlY = approachY - directionY * endControlLength;
+  const baseX = tipX - directionX * LINK_ARROW_LENGTH;
+  const baseY = tipY - directionY * LINK_ARROW_LENGTH;
+  const sideX = directionY * LINK_ARROW_HALF_WIDTH;
+  const sideY = directionX * LINK_ARROW_HALF_WIDTH;
+  const shaftEnd = hasArrow ? { x: baseX, y: baseY } : { x: tipX, y: tipY };
+  return {
+    path: routeBranchShaft(
+      [
+        { x: startX, y: source.y },
+        { x: startControlX, y: source.y },
+        { x: endControlX, y: endControlY },
+        { x: approachX, y: approachY },
+      ],
+      shaftEnd,
+      allNodes.filter((node) => node !== source && node !== target)
+    ),
+    arrowPath: hasArrow
+      ? `M ${tipX} ${tipY} L ${baseX - sideX} ${baseY + sideY} ` +
+        `L ${baseX + sideX} ${baseY - sideY} Z`
+      : '',
+  };
+};
+
+// The shaft starts under its own circle. Hide that part even when the circle is dimmed.
+export const buildBranchLinkClip = (
+  source: GraphPoint,
+  nodeRadius: number,
+  width: number,
+  height: number
+): string =>
+  `M 0 0 H ${width} V ${height} H 0 Z ` +
+  `M ${source.x - nodeRadius} ${source.y} a ${nodeRadius} ${nodeRadius} 0 1 0 ${nodeRadius * 2} 0 ` +
+  `a ${nodeRadius} ${nodeRadius} 0 1 0 ${-nodeRadius * 2} 0 Z`;

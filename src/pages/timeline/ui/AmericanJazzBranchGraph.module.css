@@ -148,17 +148,21 @@
 }
 
 .arrowFill {
-  fill: var(--ink-muted);
+  fill: currentcolor;
+}
+
+.styleConnection {
+  color: var(--ink-muted);
+  opacity: 0.45;
+  transition: opacity 140ms ease;
 }
 
 .styleEdge {
   fill: none;
-  stroke: var(--ink-muted);
+  stroke: currentcolor;
   stroke-width: 1.5;
-  opacity: 0.45;
-  transition:
-    opacity 140ms ease,
-    stroke-width 140ms ease;
+  stroke-linecap: round;
+  transition: stroke-width 140ms ease;
 }
 
 .styleEdgeOverlap {
@@ -170,8 +174,11 @@
 }
 
 .styleEdgeHighlighted {
-  stroke-width: 2.5;
   opacity: 1;
+}
+
+.styleEdgeHighlighted .styleEdge {
+  stroke-width: 2.5;
 }
 
 .styleEdgeDimmed {

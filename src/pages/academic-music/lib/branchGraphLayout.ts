@@ -13,8 +13,12 @@ import {
   MOVEMENT_BRANCH_LANE,
   workBelongsToMovement,
 } from '@/entities/academic-movements';
-
-import { type GraphPoint, routeMovementShaft } from './movementLinkRouting';
+import {
+  buildBranchLink,
+  buildBranchLinkClip,
+  getBranchLinkPort,
+  type GraphPoint,
+} from '@/shared/lib/branchEdgeRouting';
 
 export const GRAPH_LABEL_WIDTH = 176;
 export const GRAPH_BASE_TRACK_WIDTH = 1280;
@@ -53,12 +57,6 @@ const WORK_ROW_HEIGHT = 34;
 const EXPANSION_TOP_GAP = 32;
 const EXPANSION_BOTTOM_GAP = 14;
 const MOVEMENT_NODE_RADIUS = 13;
-const LINK_ARROW_LENGTH = 9;
-const LINK_ARROW_HALF_WIDTH = 3.5;
-const LINK_APPROACH_LENGTH = 20; // Includes the straight shaft leading into the arrowhead.
-const LINK_PORT_ANGLES = [0, -25, 25, -50, 50, -75, 75].map((degrees) => (degrees * Math.PI) / 180);
-const MIN_LINK_CONTROL_GAP = 2;
-const NODE_INTERIOR_INSET = 3;
 const TREE_BRANCH_WIDTH = 40;
 const TREE_BRANCH_DROP = 18;
 const TREE_CARD_BOTTOM_CLEARANCE = 14;
@@ -169,83 +167,6 @@ export const getGraphAxisMarks = (trackWidthPx: number, endYear: number): GraphA
   }
   marks.push({ year: endYear, isMajor: true });
   return marks;
-};
-
-const getLinkPort = (
-  source: GraphPoint,
-  target: GraphPoint,
-  occupiedPorts: ReadonlySet<number>
-): number => {
-  const gap = target.x - source.x;
-  const rise = source.y - target.y;
-  const preferredAngle = Math.atan2(rise, gap) / 2;
-  const horizontalRoom = gap + MOVEMENT_NODE_RADIUS - NODE_INTERIOR_INSET;
-  const approachRadius = MOVEMENT_NODE_RADIUS + LINK_APPROACH_LENGTH;
-  const availablePorts = LINK_PORT_ANGLES.filter((angle) => !occupiedPorts.has(angle)).sort(
-    (first, second) => Math.abs(first - preferredAngle) - Math.abs(second - preferredAngle)
-  );
-  return (
-    availablePorts.find(
-      (angle) =>
-        Math.cos(angle) * approachRadius + MIN_LINK_CONTROL_GAP <= horizontalRoom &&
-        (rise === 0 || Math.abs(angle) <= Math.PI / 4 || Math.sign(angle) === Math.sign(rise))
-    ) ??
-    availablePorts[0] ??
-    preferredAngle
-  );
-};
-
-const buildMovementLink = (
-  source: BranchMovementNode,
-  target: BranchMovementNode,
-  angle: number,
-  movementNodes: readonly BranchMovementNode[]
-) => {
-  const directionX = Math.cos(angle);
-  const directionY = -Math.sin(angle);
-  const tipX = target.x - directionX * MOVEMENT_NODE_RADIUS;
-  const tipY = target.y - directionY * MOVEMENT_NODE_RADIUS;
-  const approachX = tipX - directionX * LINK_APPROACH_LENGTH;
-  const approachY = tipY - directionY * LINK_APPROACH_LENGTH;
-  // Close dates can use the inside-left of the source circle without moving its year anchor.
-  const startX = Math.max(
-    source.x - MOVEMENT_NODE_RADIUS + NODE_INTERIOR_INSET,
-    Math.min(source.x, approachX - MIN_LINK_CONTROL_GAP)
-  );
-  const horizontalGap = Math.max(0, approachX - startX);
-  const startControlX = startX + Math.min(90, horizontalGap * 0.45);
-  const endControlLength = Math.min(26, horizontalGap / (2 * directionX));
-  const endControlX = approachX - directionX * endControlLength;
-  const endControlY = approachY - directionY * endControlLength;
-  const baseX = tipX - directionX * LINK_ARROW_LENGTH;
-  const baseY = tipY - directionY * LINK_ARROW_LENGTH;
-  const sideX = directionY * LINK_ARROW_HALF_WIDTH;
-  const sideY = directionX * LINK_ARROW_HALF_WIDTH;
-  return {
-    path: routeMovementShaft(
-      [
-        { x: startX, y: source.y },
-        { x: startControlX, y: source.y },
-        { x: endControlX, y: endControlY },
-        { x: approachX, y: approachY },
-      ],
-      { x: baseX, y: baseY },
-      movementNodes.filter((node) => node !== source && node !== target)
-    ),
-    arrowPath:
-      `M ${tipX} ${tipY} L ${baseX - sideX} ${baseY + sideY} ` +
-      `L ${baseX + sideX} ${baseY - sideY} Z`,
-  };
-};
-
-// The shaft starts under its own circle. Hide that part even when the circle is dimmed.
-const buildMovementLinkClip = (source: GraphPoint, width: number, height: number): string => {
-  const radius = MOVEMENT_NODE_RADIUS;
-  return (
-    `M 0 0 H ${width} V ${height} H 0 Z ` +
-    `M ${source.x - radius} ${source.y} a ${radius} ${radius} 0 1 0 ${radius * 2} 0 ` +
-    `a ${radius} ${radius} 0 1 0 ${-radius * 2} 0 Z`
-  );
 };
 
 const getSpineTangent = (
@@ -623,9 +544,12 @@ export const computeBranchGraphLayout = (options: {
     // Short links have the least room to turn and get first pick of the incoming ports.
     links.sort((first, second) => second.source.x - first.source.x);
     for (const { source, kind, label } of links) {
-      const angle = getLinkPort(source, target, occupiedPorts);
+      const angle = getBranchLinkPort(source, target, occupiedPorts, MOVEMENT_NODE_RADIUS);
       occupiedPorts.add(angle);
-      const route = buildMovementLink(source, target, angle, movementNodes);
+      const route = buildBranchLink(source, target, angle, movementNodes, {
+        nodeRadius: MOVEMENT_NODE_RADIUS,
+        hasArrow: kind !== 'overlap',
+      });
       edges.push({
         key: `${source.movement.id}->${target.movement.id}`,
         from: source.movement.id,
@@ -634,7 +558,7 @@ export const computeBranchGraphLayout = (options: {
         label,
         path: route.path,
         arrowPath: route.arrowPath,
-        clipPath: buildMovementLinkClip(source, trackWidthPx, currentTop),
+        clipPath: buildBranchLinkClip(source, MOVEMENT_NODE_RADIUS, trackWidthPx, currentTop),
         accentColor: target.accentColor,
       });
     }

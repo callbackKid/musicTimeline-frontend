@@ -11,6 +11,11 @@ import {
   type AmericanJazzStyleId,
   recordingBelongsToStyle,
 } from '@/entities/american-jazz-styles';
+import {
+  buildBranchLink,
+  buildBranchLinkClip,
+  getBranchLinkPort,
+} from '@/shared/lib/branchEdgeRouting';
 
 export const JAZZ_GRAPH_LABEL_WIDTH = 176;
 export const JAZZ_GRAPH_BASE_TRACK_WIDTH = 1280;
@@ -91,6 +96,8 @@ export type JazzBranchEdgeLayout = {
   kind: AmericanJazzEdgeKind;
   label: string;
   path: string;
+  arrowPath: string;
+  clipPath: string;
   accentColor: string;
 };
 
@@ -340,7 +347,10 @@ export const computeAmericanJazzGraphLayout = (options: {
     }
   }
 
-  const edges: JazzBranchEdgeLayout[] = [];
+  const incomingLinks = new Map<
+    JazzBranchStyleNode,
+    Array<{ source: JazzBranchStyleNode; kind: AmericanJazzEdgeKind; label: string }>
+  >();
   for (const edge of AMERICAN_JAZZ_EDGES) {
     const source = styleNodeById.get(edge.from);
     const target = styleNodeById.get(edge.to);
@@ -351,17 +361,35 @@ export const computeAmericanJazzGraphLayout = (options: {
     ) {
       continue;
     }
-    const startX = source.x + STYLE_NODE_RADIUS;
-    const endX = target.x - STYLE_NODE_RADIUS - 4;
-    edges.push({
-      key: `${edge.from}->${edge.to}`,
-      from: edge.from,
-      to: edge.to,
-      kind: edge.kind,
-      label: edge.label,
-      path: buildJazzBranchPath(startX, source.y, endX, target.y),
-      accentColor: target.accentColor,
-    });
+    const sources = incomingLinks.get(target) ?? [];
+    sources.push({ source, kind: edge.kind, label: edge.label });
+    incomingLinks.set(target, sources);
+  }
+
+  const edges: JazzBranchEdgeLayout[] = [];
+  for (const [target, links] of incomingLinks) {
+    const occupiedPorts = new Set<number>();
+    // Short links have the least room to turn and get first pick of the incoming ports.
+    links.sort((first, second) => second.source.x - first.source.x);
+    for (const { source, kind, label } of links) {
+      const angle = getBranchLinkPort(source, target, occupiedPorts, STYLE_NODE_RADIUS);
+      occupiedPorts.add(angle);
+      const route = buildBranchLink(source, target, angle, styleNodes, {
+        nodeRadius: STYLE_NODE_RADIUS,
+        hasArrow: kind !== 'overlap',
+      });
+      edges.push({
+        key: `${source.style.id}->${target.style.id}`,
+        from: source.style.id,
+        to: target.style.id,
+        kind,
+        label,
+        path: route.path,
+        arrowPath: route.arrowPath,
+        clipPath: buildBranchLinkClip(source, STYLE_NODE_RADIUS, trackWidthPx, currentTop),
+        accentColor: target.accentColor,
+      });
+    }
   }
 
   return {

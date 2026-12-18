@@ -30,7 +30,7 @@ const JapaneseJazzBranchGraph = ({
   onSelectEntry,
   onSelectArtist,
 }: JapaneseJazzBranchGraphProps) => {
-  const markerId = useId();
+  const edgeClipPrefix = useId();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [expandedGenres, setExpandedGenres] = useState<ReadonlySet<Genre>>(() => new Set());
   const [expandedArtistKeys, setExpandedArtistKeys] = useState<ReadonlySet<string>>(
@@ -251,37 +251,40 @@ const JapaneseJazzBranchGraph = ({
               aria-hidden="true"
             >
               <defs>
-                <marker
-                  id={markerId}
-                  viewBox="0 0 10 10"
-                  refX="8"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" className={styles.arrowFill} />
-                </marker>
+                {layout.edges.map((edge, index) => (
+                  <clipPath key={edge.key} id={`${edgeClipPrefix}-${index}`}>
+                    <path d={edge.clipPath} clipRule="evenodd" />
+                  </clipPath>
+                ))}
               </defs>
 
-              {layout.edges.map((edge) => {
+              {layout.edges.map((edge, index) => {
                 const isHighlighted =
                   hoveredGenre !== null && (edge.from === hoveredGenre || edge.to === hoveredGenre);
                 const isDimmed = hoveredGenre !== null && !isHighlighted;
                 return (
-                  <path
+                  <g
                     key={edge.key}
-                    d={edge.path}
                     className={joinClasses(
-                      styles.styleEdge,
-                      edge.kind === 'overlap' && styles.styleEdgeOverlap,
-                      edge.kind === 'reaction' && styles.styleEdgeReaction,
+                      styles.styleConnection,
                       isHighlighted && styles.styleEdgeHighlighted,
                       isDimmed && styles.styleEdgeDimmed
                     )}
-                    style={isHighlighted ? { stroke: edge.accentColor } : undefined}
-                    markerEnd={edge.kind !== 'overlap' ? `url(#${markerId})` : undefined}
-                  />
+                    style={isHighlighted ? { color: edge.accentColor } : undefined}
+                  >
+                    <path
+                      d={edge.path}
+                      className={joinClasses(
+                        styles.styleEdge,
+                        edge.kind === 'overlap' && styles.styleEdgeOverlap,
+                        edge.kind === 'reaction' && styles.styleEdgeReaction
+                      )}
+                      clipPath={`url(#${edgeClipPrefix}-${index})`}
+                    />
+                    {edge.kind !== 'overlap' && (
+                      <path d={edge.arrowPath} className={styles.arrowFill} />
+                    )}
+                  </g>
                 );
               })}
 
