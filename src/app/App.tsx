@@ -91,6 +91,7 @@ const getArchiveUrl = (tab: ArchiveTab, academicPath?: string): URL => {
     for (const key of TIMELINE_QUERY_KEYS) {
       url.searchParams.delete(key);
     }
+    url.searchParams.delete('country');
     url.searchParams.delete('tab');
   }
   return url;
@@ -281,6 +282,7 @@ const App = () => {
                   <Activity mode={activeTab === 'jazz' ? 'visible' : 'hidden'}>
                     <TimelinePage
                       key={historyRevisions.jazz}
+                      isActive={activeTab === 'jazz'}
                       filtersContainer={jazzFiltersContainer}
                       headerContainer={jazzHeaderContainer}
                     />

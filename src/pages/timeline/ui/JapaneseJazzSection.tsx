@@ -1,15 +1,20 @@
 import { Flex } from 'antd';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { japaneseJazzArtists } from '@/entities/music';
 import { CriteriaBar, YearScrubber } from '@/features/timeline-filters';
+import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 import { DetailDrawer } from '@/widgets/detail-drawer';
 import { ChronologicalTimeline, SwimlaneTimeline } from '@/widgets/timeline-board';
 
 import { useTimelineState } from '../model/useTimelineState';
+import JapaneseJazzBranchGraph from './JapaneseJazzBranchGraph';
 
 import styles from './TimelinePage.module.css';
+
+type JapaneseJazzViewMode = 'graph' | 'timeline';
 
 type JapaneseJazzSectionProps = {
   filtersContainer: HTMLElement | null;
@@ -17,6 +22,7 @@ type JapaneseJazzSectionProps = {
 };
 
 const JapaneseJazzSection = ({ filtersContainer, headerContainer }: JapaneseJazzSectionProps) => {
+  const [viewMode, setViewMode] = useState<JapaneseJazzViewMode>('graph');
   const {
     allEntries,
     artistsById,
@@ -72,6 +78,16 @@ const JapaneseJazzSection = ({ filtersContainer, headerContainer }: JapaneseJazz
       );
     }
 
+    if (viewMode === 'graph') {
+      return (
+        <JapaneseJazzBranchGraph
+          filteredEntries={filteredEntries}
+          onSelectEntry={handleSelectEntry}
+          onSelectArtist={handleSelectArtist}
+        />
+      );
+    }
+
     if (groupBy === 'chronological') {
       return (
         <ChronologicalTimeline
@@ -118,25 +134,69 @@ const JapaneseJazzSection = ({ filtersContainer, headerContainer }: JapaneseJazz
     <>
       {filtersContainer !== null &&
         createPortal(
-          <CriteriaBar
-            groupBy={groupBy}
-            onGroupByChange={setGroupBy}
-            orientation={orientation}
-            onOrientationChange={setOrientation}
-            filters={filters}
-            onFiltersChange={setFilters}
-            onResetFilters={handleResetFilters}
-            cardFields={cardFields}
-            onCardFieldsChange={setCardFields}
-            allArtists={japaneseJazzArtists}
-            allLabels={allLabels}
-            allMovements={allMovements}
-            allEntries={allEntries}
-            releaseCount={filteredEntries.length}
-          />,
+          <>
+            <div className={styles.viewToggle} role="group" aria-label="Japanese jazz view mode">
+              <AppButton
+                variant="tab"
+                aria-pressed={viewMode === 'graph'}
+                className={joinClasses(
+                  styles.viewToggleBtn,
+                  viewMode === 'graph' && styles.viewToggleBtnActive
+                )}
+                onClick={() => {
+                  setViewMode('graph');
+                }}
+              >
+                Graph
+              </AppButton>
+              <AppButton
+                variant="tab"
+                aria-pressed={viewMode === 'timeline'}
+                className={joinClasses(
+                  styles.viewToggleBtn,
+                  viewMode === 'timeline' && styles.viewToggleBtnActive
+                )}
+                onClick={() => {
+                  setViewMode('timeline');
+                }}
+              >
+                Timeline
+              </AppButton>
+            </div>
+            <CriteriaBar
+              groupBy={groupBy}
+              onGroupByChange={setGroupBy}
+              orientation={orientation}
+              onOrientationChange={setOrientation}
+              filters={filters}
+              onFiltersChange={setFilters}
+              onResetFilters={handleResetFilters}
+              cardFields={cardFields}
+              onCardFieldsChange={setCardFields}
+              allArtists={japaneseJazzArtists}
+              allLabels={allLabels}
+              allMovements={allMovements}
+              allEntries={allEntries}
+              releaseCount={filteredEntries.length}
+            />
+          </>,
           filtersContainer
         )}
       {headerContainer !== null &&
+        viewMode === 'graph' &&
+        createPortal(
+          <Flex align="baseline" gap={10}>
+            <Text variant="title" level={2} className={styles.americaHeaderTitle}>
+              Japanese Jazz Timeline
+            </Text>
+            <Text variant="mono" className={styles.americaHeaderPeriod}>
+              1955–1981
+            </Text>
+          </Flex>,
+          headerContainer
+        )}
+      {headerContainer !== null &&
+        viewMode === 'timeline' &&
         filteredEntries.length > 0 &&
         createPortal(
           <YearScrubber
