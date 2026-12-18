@@ -35,13 +35,17 @@ export const filterAmericanJazzMusicians = (
   musicians: readonly AmericanJazzMusician[],
   options: {
     search: string;
-    selectedStyleId: AmericanJazzStyleId | null;
+    selectedStyleIds: readonly AmericanJazzStyleId[];
   }
 ): AmericanJazzMusician[] => {
   const query = options.search.trim().toLowerCase();
+  const hasStyleFilter = options.selectedStyleIds.length > 0;
 
   return musicians.filter((musician) => {
-    if (options.selectedStyleId !== null && !musician.styleIds.includes(options.selectedStyleId)) {
+    if (
+      hasStyleFilter &&
+      !options.selectedStyleIds.some((styleId) => musician.styleIds.includes(styleId))
+    ) {
       return false;
     }
 
@@ -52,8 +56,10 @@ export const filterAmericanJazzMusicians = (
         musician.instruments.some((instrument) => instrument.toLowerCase().includes(query));
       const matchesRecording = musician.recordings.some(
         (recording) =>
-          (options.selectedStyleId === null ||
-            recordingBelongsToStyle(recording, options.selectedStyleId)) &&
+          (!hasStyleFilter ||
+            options.selectedStyleIds.some((styleId) =>
+              recordingBelongsToStyle(recording, styleId)
+            )) &&
           (recording.title.toLowerCase().includes(query) ||
             recording.label.toLowerCase().includes(query) ||
             String(recording.year).includes(query))

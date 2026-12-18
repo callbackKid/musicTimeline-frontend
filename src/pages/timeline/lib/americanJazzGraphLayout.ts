@@ -201,6 +201,14 @@ export const computeAmericanJazzGraphLayout = (options: {
     stylesByLane.get(laneId)?.push(style);
   }
 
+  const activeLanes = AMERICAN_JAZZ_BRANCH_LANES.filter(
+    (lane) => (stylesByLane.get(lane.id)?.length ?? 0) > 0
+  );
+  const axisAfterLaneIndex =
+    activeLanes.length === AMERICAN_JAZZ_BRANCH_LANES.length
+      ? CENTER_AXIS_AFTER_LANE_INDEX
+      : Math.max(0, Math.floor((activeLanes.length - 1) / 2));
+
   const lanes: JazzBranchLaneLayout[] = [];
   const styleNodes: JazzBranchStyleNode[] = [];
   const styleNodeById = new Map<AmericanJazzStyleId, JazzBranchStyleNode>();
@@ -208,8 +216,8 @@ export const computeAmericanJazzGraphLayout = (options: {
   let currentTop = 0;
   let centerAxisTop = 0;
 
-  for (let laneIndex = 0; laneIndex < AMERICAN_JAZZ_BRANCH_LANES.length; laneIndex++) {
-    const lane = AMERICAN_JAZZ_BRANCH_LANES[laneIndex];
+  for (let laneIndex = 0; laneIndex < activeLanes.length; laneIndex++) {
+    const lane = activeLanes[laneIndex];
     if (lane === undefined) {
       continue;
     }
@@ -326,7 +334,7 @@ export const computeAmericanJazzGraphLayout = (options: {
     lanes.push({ lane, top: laneTop, height: laneHeight, nodeY });
     currentTop += laneHeight;
 
-    if (laneIndex === CENTER_AXIS_AFTER_LANE_INDEX) {
+    if (laneIndex === axisAfterLaneIndex) {
       centerAxisTop = currentTop;
       currentTop += CENTER_AXIS_HEIGHT;
     }

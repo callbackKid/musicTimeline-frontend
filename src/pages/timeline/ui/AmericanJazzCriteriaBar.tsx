@@ -9,8 +9,9 @@ import styles from './AmericanJazzCriteriaBar.module.css';
 
 type AmericanJazzCriteriaBarProps = {
   jazzStyles: readonly AmericanJazzStyle[];
-  selectedStyleId: AmericanJazzStyleId | null;
-  onSelectStyle: (styleId: AmericanJazzStyleId | null) => void;
+  selectedStyleIds: readonly AmericanJazzStyleId[];
+  onToggleStyle: (styleId: AmericanJazzStyleId) => void;
+  onClearStyles: () => void;
   search: string;
   onSearchChange: (search: string) => void;
   filteredMusiciansCount: number;
@@ -21,8 +22,9 @@ type AmericanJazzCriteriaBarProps = {
 
 const AmericanJazzCriteriaBar = ({
   jazzStyles,
-  selectedStyleId,
-  onSelectStyle,
+  selectedStyleIds,
+  onToggleStyle,
+  onClearStyles,
   search,
   onSearchChange,
   filteredMusiciansCount,
@@ -50,29 +52,30 @@ const AmericanJazzCriteriaBar = ({
 
     <div className={styles.section}>
       <Text variant="label" className={styles.sectionLabel}>
-        Style
+        {selectedStyleIds.length > 0 ? `Styles (${selectedStyleIds.length})` : 'Styles'}
       </Text>
-      <div className={styles.pills} role="group" aria-label="Filter by American jazz style">
+      <div className={styles.pills} role="group" aria-label="Filter by American jazz styles">
         <AppButton
           variant="pill"
-          className={joinClasses(selectedStyleId === null && styles.pillActive)}
-          aria-pressed={selectedStyleId === null}
-          onClick={() => {
-            onSelectStyle(null);
-          }}
+          className={joinClasses(
+            styles.pillBtn,
+            selectedStyleIds.length === 0 && styles.pillActive
+          )}
+          aria-pressed={selectedStyleIds.length === 0}
+          onClick={onClearStyles}
         >
           All styles
         </AppButton>
         {jazzStyles.map((style) => {
-          const isSelected = selectedStyleId === style.id;
+          const isSelected = selectedStyleIds.includes(style.id);
           return (
             <AppButton
               key={style.id}
               variant="pill"
-              className={joinClasses(isSelected && styles.pillActive)}
+              className={joinClasses(styles.pillBtn, isSelected && styles.pillActive)}
               aria-pressed={isSelected}
               onClick={() => {
-                onSelectStyle(isSelected ? null : style.id);
+                onToggleStyle(style.id);
               }}
             >
               {style.name}

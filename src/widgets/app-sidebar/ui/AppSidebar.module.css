@@ -100,7 +100,8 @@
 .filters {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
+  min-width: 0;
+  overflow: hidden auto;
   overscroll-behavior: contain;
 }
 

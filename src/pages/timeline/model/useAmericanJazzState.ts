@@ -11,41 +11,52 @@ import {
 
 export const useAmericanJazzState = () => {
   const [search, setSearch] = useState('');
-  const [selectedStyleId, setSelectedStyleId] = useState<AmericanJazzStyleId | null>(null);
+  const [selectedStyleIds, setSelectedStyleIds] = useState<AmericanJazzStyleId[]>([]);
   const [selectedMusician, setSelectedMusician] = useState<AmericanJazzMusician | null>(null);
   const [highlightedRecordingId, setHighlightedRecordingId] = useState<string | null>(null);
 
   const filteredMusicians = useMemo(
-    () => filterAmericanJazzMusicians(americanJazzMusicians, { search, selectedStyleId }),
-    [search, selectedStyleId]
+    () => filterAmericanJazzMusicians(americanJazzMusicians, { search, selectedStyleIds }),
+    [search, selectedStyleIds]
   );
 
   const filteredRecordingsCount = useMemo(
     () =>
       filteredMusicians.reduce((sum, musician) => {
         const count =
-          selectedStyleId === null
+          selectedStyleIds.length === 0
             ? musician.recordings.length
-            : musician.recordings.filter((rec) => recordingBelongsToStyle(rec, selectedStyleId))
-                .length;
+            : musician.recordings.filter((rec) =>
+                selectedStyleIds.some((styleId) => recordingBelongsToStyle(rec, styleId))
+              ).length;
         return sum + count;
       }, 0),
-    [filteredMusicians, selectedStyleId]
+    [filteredMusicians, selectedStyleIds]
   );
 
   const visibleStyles = useMemo(
     () =>
-      selectedStyleId === null
+      selectedStyleIds.length === 0
         ? americanJazzStyles
-        : americanJazzStyles.filter((style) => style.id === selectedStyleId),
-    [selectedStyleId]
+        : americanJazzStyles.filter((style) => selectedStyleIds.includes(style.id)),
+    [selectedStyleIds]
   );
 
-  const hasActiveFilters = search.trim().length > 0 || selectedStyleId !== null;
+  const hasActiveFilters = search.trim().length > 0 || selectedStyleIds.length > 0;
+
+  const handleToggleStyle = useCallback((styleId: AmericanJazzStyleId) => {
+    setSelectedStyleIds((previous) =>
+      previous.includes(styleId) ? previous.filter((id) => id !== styleId) : [...previous, styleId]
+    );
+  }, []);
+
+  const handleClearStyles = useCallback(() => {
+    setSelectedStyleIds([]);
+  }, []);
 
   const handleResetFilters = useCallback(() => {
     setSearch('');
-    setSelectedStyleId(null);
+    setSelectedStyleIds([]);
   }, []);
 
   const handleSelectMusician = useCallback(
@@ -62,7 +73,7 @@ export const useAmericanJazzState = () => {
   }, []);
 
   const handleFilterByStyle = useCallback((styleId: AmericanJazzStyleId) => {
-    setSelectedStyleId(styleId);
+    setSelectedStyleIds([styleId]);
     setSelectedMusician(null);
     setHighlightedRecordingId(null);
   }, []);
@@ -72,8 +83,9 @@ export const useAmericanJazzState = () => {
     visibleStyles,
     search,
     setSearch,
-    selectedStyleId,
-    setSelectedStyleId,
+    selectedStyleIds,
+    handleToggleStyle,
+    handleClearStyles,
     selectedMusician,
     highlightedRecordingId,
     filteredMusicians,

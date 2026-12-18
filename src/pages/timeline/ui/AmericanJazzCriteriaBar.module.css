@@ -2,12 +2,15 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  padding: 10px 10px 16px;
 }
 
 .section {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .sectionLabel {
@@ -23,6 +26,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  min-width: 0;
+}
+
+.pills .pillBtn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
 }
 
 .pills .pillActive {

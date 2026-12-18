@@ -21,8 +21,9 @@ const AmericanJazzSection = ({ filtersContainer, headerContainer }: AmericanJazz
     visibleStyles,
     search,
     setSearch,
-    selectedStyleId,
-    setSelectedStyleId,
+    selectedStyleIds,
+    handleToggleStyle,
+    handleClearStyles,
     selectedMusician,
     highlightedRecordingId,
     filteredMusicians,
@@ -40,8 +41,9 @@ const AmericanJazzSection = ({ filtersContainer, headerContainer }: AmericanJazz
         createPortal(
           <AmericanJazzCriteriaBar
             jazzStyles={allStyles}
-            selectedStyleId={selectedStyleId}
-            onSelectStyle={setSelectedStyleId}
+            selectedStyleIds={selectedStyleIds}
+            onToggleStyle={handleToggleStyle}
+            onClearStyles={handleClearStyles}
             search={search}
             onSearchChange={setSearch}
             filteredMusiciansCount={filteredMusicians.length}
