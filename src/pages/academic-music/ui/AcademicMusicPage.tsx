@@ -1,4 +1,5 @@
 import { Flex, Layout } from 'antd';
+import { lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 
 import { academicComposers, academicMovements } from '@/entities/academic-movements';
@@ -7,12 +8,13 @@ import { AppButton, Text } from '@/shared/ui';
 
 import { useAcademicMusicState } from '../model/useAcademicMusicState';
 import AcademicBranchGraph from './AcademicBranchGraph';
-import AcademicComposersGrid from './AcademicComposersGrid';
 import AcademicCriteriaBar from './AcademicCriteriaBar';
 import AcademicDetailDrawer from './AcademicDetailDrawer';
-import AcademicTimelineBoard from './AcademicTimelineBoard';
 
 import styles from './AcademicMusicPage.module.css';
+
+const AcademicComposersGrid = lazy(() => import('./AcademicComposersGrid'));
+const AcademicTimelineBoard = lazy(() => import('./AcademicTimelineBoard'));
 
 const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement | null }) => {
   const {
@@ -77,19 +79,19 @@ const AcademicMusicPage = ({ filtersContainer }: { filtersContainer: HTMLElement
       );
     }
 
-    if (viewMode === 'composers') {
-      return (
-        <AcademicComposersGrid sections={groupedSections} onSelectComposer={handleOpenComposer} />
-      );
-    }
-
     return (
-      <AcademicTimelineBoard
-        sections={groupedSections}
-        filteredComposersCount={filteredComposers.length}
-        filteredWorksCount={filteredWorksCount}
-        onSelectComposer={handleOpenComposer}
-      />
+      <Suspense fallback={<Text role="status">Loading view…</Text>}>
+        {viewMode === 'composers' ? (
+          <AcademicComposersGrid sections={groupedSections} onSelectComposer={handleOpenComposer} />
+        ) : (
+          <AcademicTimelineBoard
+            sections={groupedSections}
+            filteredComposersCount={filteredComposers.length}
+            filteredWorksCount={filteredWorksCount}
+            onSelectComposer={handleOpenComposer}
+          />
+        )}
+      </Suspense>
     );
   };
 

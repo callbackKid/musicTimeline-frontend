@@ -19,7 +19,7 @@ const fallbackMovement: AcademicMovement = {
   period: 'Late 18th century to the 1820s',
   startYear: 1780,
   endYear: 1830,
-  era: 'late-19th-early-20th',
+  era: 'classical-and-romantic',
   characteristics: '',
   accentColor: 'var(--genre-cool)',
   accentSoftBg: 'var(--genre-cool-bg)',

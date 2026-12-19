@@ -33,9 +33,6 @@ const COLLAPSED_END_YEAR = 1980;
 const EXTENDED_END_YEAR = 2030;
 const EXPANDED_TRACK_SCALE = 1.5;
 const END_YEAR_INCREMENT = 5;
-const MOVEMENT_EDGE_YEARS: Partial<Record<AcademicMovementId, number>> = {
-  'late-romanticism': GRAPH_START_YEAR,
-};
 const AXIS_STEP_CANDIDATES = [1, 2, 5, 10, 20, 50] as const;
 const MIN_AXIS_TICK_GAP_PX = 44; // Minimum spacing so 4-digit year labels never collide.
 
@@ -139,7 +136,7 @@ const clampGraphYear = (year: number, endYear: number): number =>
   Math.min(Math.max(year, GRAPH_START_YEAR), endYear);
 
 const getMovementPlotYear = (movement: AcademicMovement, endYear: number): number =>
-  clampGraphYear(MOVEMENT_EDGE_YEARS[movement.id] ?? movement.startYear, endYear);
+  clampGraphYear(movement.startYear, endYear);
 
 export const getGraphYearX = (year: number, trackWidthPx: number, endYear: number): number => {
   const usableWidth = getGraphUsableWidth(trackWidthPx);

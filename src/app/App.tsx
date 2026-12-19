@@ -13,6 +13,7 @@ import {
 } from 'react';
 
 import { TimelinePage } from '@/pages/timeline';
+import { ACADEMIC_PERIOD } from '@/shared/lib/academicPeriod';
 import { isAcademicDetailPath, TIMELINE_QUERY_KEYS } from '@/shared/lib/archivePaths';
 import { load, save } from '@/shared/lib/storage';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
@@ -235,7 +236,7 @@ const App = () => {
                     Academic Music Timeline
                   </Text>
                   <Text variant="mono" className={styles.periodTag}>
-                    1890–2023
+                    {ACADEMIC_PERIOD}
                   </Text>
                 </Flex>
               )}

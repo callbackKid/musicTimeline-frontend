@@ -1,6 +1,7 @@
 import { Flex } from 'antd';
 import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef } from 'react';
 
+import { ACADEMIC_PERIOD } from '@/shared/lib/academicPeriod';
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 
@@ -23,7 +24,7 @@ type AppSidebarProps = {
 };
 
 const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
-  { id: 'academic', label: 'Academic', period: '1890–2023' },
+  { id: 'academic', label: 'Academic', period: ACADEMIC_PERIOD },
   { id: 'jazz', label: 'Jazz', period: 'Japan · USA' },
 ];
 

@@ -12,7 +12,6 @@ export {
 export { academicConnections } from './model/academicConnections';
 export { academicComposers } from './model/academicComposers';
 export { academicMovements } from './model/academicMovements';
-export { ACADEMIC_TIMELINE_MARKS } from './model/constants';
 export {
   ACADEMIC_BRANCH_LANES,
   ACADEMIC_MOVEMENT_EDGES,

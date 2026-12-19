@@ -972,6 +972,28 @@ export const americanJazzMusicians: readonly AmericanJazzMusician[] = [
     ],
   },
   {
+    id: 'oliver-nelson',
+    name: 'Oliver Nelson',
+    born: 1932,
+    died: 1975,
+    instruments: ['Alto Saxophone', 'Tenor Saxophone'],
+    primaryStyleId: 'hard-bop',
+    styleIds: ['hard-bop'],
+    summary:
+      'Saxophonist, composer and arranger who wrote for small jazz groups, big bands and television.',
+    recordings: [
+      {
+        id: 'nelson-the-blues-and-the-abstract-truth',
+        title: 'The Blues and the Abstract Truth',
+        year: 1961,
+        styleId: 'hard-bop',
+        label: 'Impulse!',
+        note: 'The album opens with “Stolen Moments”. On the closing track, “Teenie’s Blues”, Nelson and Eric Dolphy both play alto saxophone.',
+        spotifyUrl: 'https://open.spotify.com/album/7BSQKjtu7YjBkTuhBK2tIJ',
+      },
+    ],
+  },
+  {
     id: 'wayne-shorter',
     name: 'Wayne Shorter / Weather Report',
     born: 1933,

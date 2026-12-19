@@ -2,7 +2,6 @@ import { Flex } from 'antd';
 import { useMemo, useRef } from 'react';
 
 import {
-  ACADEMIC_TIMELINE_MARKS,
   type AcademicComposer,
   type AcademicMovement,
   type AcademicMovementId,
@@ -21,8 +20,7 @@ import {
   computeWorkPinLayout,
   getAcademicYearPercent,
   getPinAnchor,
-  HALF_DECADE_MARKS,
-  HALF_DECADE_ZOOM_THRESHOLD,
+  getTimelineMarks,
   shortenWorkLabel,
   STICKY_LABEL_WIDTH,
 } from '../lib/workPinLayout';
@@ -58,15 +56,8 @@ const AcademicTimelineBoard = ({
     stickyLeftWidth: labelWidth,
   });
 
-  const timelineMarks = useMemo(
-    () =>
-      zoom >= HALF_DECADE_ZOOM_THRESHOLD
-        ? [...ACADEMIC_TIMELINE_MARKS, ...HALF_DECADE_MARKS].sort((a, b) => a - b)
-        : [...ACADEMIC_TIMELINE_MARKS],
-    [zoom]
-  );
-
   const trackWidthPx = Math.round(BASE_TRACK_WIDTH * zoom);
+  const timelineMarks = useMemo(() => getTimelineMarks(trackWidthPx), [trackWidthPx]);
   const zoomedBoardWidth = labelWidth + trackWidthPx;
 
   const renderComposerRow = (composer: AcademicComposer, movement?: AcademicMovement) => {

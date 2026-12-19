@@ -7,12 +7,25 @@ export const academicMovements: readonly AcademicMovement[] = [
     period: 'Late 18th century to the 1820s',
     startYear: 1780,
     endYear: 1830,
-    era: 'late-19th-early-20th',
+    era: 'classical-and-romantic',
     characteristics:
       'Sonata form, motivic development, and string quartet architecture that laid the structural groundwork for 19th- and 20th-century chamber and symphonic writing.',
     accentColor: 'var(--genre-cool)',
     accentSoftBg: 'var(--genre-cool-bg)',
     accentBorder: 'var(--genre-cool-border)',
+  },
+  {
+    id: 'romanticism',
+    name: 'Romanticism',
+    period: '1820s–1870s',
+    startYear: 1820,
+    endYear: 1879,
+    era: 'classical-and-romantic',
+    characteristics:
+      'Piano miniatures, songs and symphonic poems draw on poetry and personal experience. Liszt carries the same theme through changes of tempo, harmony and orchestral color.',
+    accentColor: 'var(--genre-modal)',
+    accentSoftBg: 'var(--genre-modal-bg)',
+    accentBorder: 'var(--genre-modal-border)',
   },
   {
     id: 'late-romanticism',

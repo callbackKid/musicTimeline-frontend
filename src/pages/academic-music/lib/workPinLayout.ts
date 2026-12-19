@@ -1,5 +1,11 @@
-const TIMELINE_START_YEAR = 1890;
-const TIMELINE_END_YEAR = 2026;
+import { ACADEMIC_FIRST_YEAR, ACADEMIC_LAST_YEAR } from '@/shared/lib/academicPeriod';
+
+const YEARS_PER_DECADE = 10;
+const TIMELINE_END_YEAR = Math.ceil(ACADEMIC_LAST_YEAR / YEARS_PER_DECADE) * YEARS_PER_DECADE;
+const TIMELINE_YEARS = TIMELINE_END_YEAR - ACADEMIC_FIRST_YEAR;
+const PIXELS_PER_YEAR = 7;
+const MIN_MARK_WIDTH = 46; // Four digits and space for the next tick.
+const MARK_INTERVALS = [5, 10, 20] as const;
 const LEFT_EDGE_ALIGN_PCT = 8;
 const RIGHT_EDGE_ALIGN_PCT = 92;
 
@@ -11,18 +17,26 @@ const ROW_MIN_HEIGHT_PX = 48;
 const ROW_VERTICAL_PADDING_PX = 16;
 
 export const STICKY_LABEL_WIDTH = 220;
-export const BASE_TRACK_WIDTH = 960;
-export const HALF_DECADE_ZOOM_THRESHOLD = 1.75;
-export const HALF_DECADE_MARKS = [
-  1895, 1905, 1915, 1925, 1935, 1945, 1955, 1965, 1975, 1985, 1995, 2005, 2015,
-] as const;
+export const BASE_TRACK_WIDTH = TIMELINE_YEARS * PIXELS_PER_YEAR;
 
 export type PinAnchor = 'left' | 'center' | 'right';
 
-// Maps 1890–2026 linearly across the full track width with room for the final decade label.
+export const getTimelineMarks = (trackWidth: number): number[] => {
+  const pixelsPerYear = trackWidth / TIMELINE_YEARS;
+  const step =
+    MARK_INTERVALS.find((years) => years * pixelsPerYear >= MIN_MARK_WIDTH) ?? MARK_INTERVALS[2];
+  const marks: number[] = [];
+  for (let year = ACADEMIC_FIRST_YEAR; year < TIMELINE_END_YEAR; year += step) {
+    if ((TIMELINE_END_YEAR - year) * pixelsPerYear >= MIN_MARK_WIDTH) {
+      marks.push(year);
+    }
+  }
+  return marks;
+};
+
 export const getAcademicYearPercent = (year: number): number => {
-  const clamped = Math.min(Math.max(year, TIMELINE_START_YEAR), TIMELINE_END_YEAR);
-  return ((clamped - TIMELINE_START_YEAR) / (TIMELINE_END_YEAR - TIMELINE_START_YEAR)) * 100;
+  const clamped = Math.min(Math.max(year, ACADEMIC_FIRST_YEAR), TIMELINE_END_YEAR);
+  return ((clamped - ACADEMIC_FIRST_YEAR) / TIMELINE_YEARS) * 100;
 };
 
 export const getPinAnchor = (leftPct: number): PinAnchor => {

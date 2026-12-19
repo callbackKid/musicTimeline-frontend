@@ -44,7 +44,7 @@ export const ACADEMIC_BRANCH_LANES: readonly AcademicBranchLane[] = [
   },
   {
     id: 'core',
-    label: 'Core Modernism',
+    label: 'Classical to Modern',
     accentColor: 'var(--genre-bebop)',
     accentSoftBg: 'var(--genre-bebop-bg)',
     accentBorder: 'var(--genre-bebop-border)',
@@ -85,6 +85,7 @@ export const MOVEMENT_BRANCH_LANE: Record<AcademicMovementId, AcademicBranchLane
   'new-objectivity': 'core',
   fluxus: 'experimental',
   'classical-foundation': 'core',
+  romanticism: 'core',
   'late-romanticism': 'core',
   'early-modernism': 'core',
   expressionism: 'core',
@@ -130,6 +131,18 @@ export const MOVEMENT_BRANCH_LANE: Record<AcademicMovementId, AcademicBranchLane
 };
 
 export const ACADEMIC_MOVEMENT_EDGES: readonly AcademicMovementEdge[] = [
+  {
+    from: 'classical-foundation',
+    to: 'romanticism',
+    kind: 'lineage',
+    label: 'Beethoven’s variations and linked movements inspire new ways to unify a work',
+  },
+  {
+    from: 'romanticism',
+    to: 'late-romanticism',
+    kind: 'lineage',
+    label: 'Themes return across movements in new harmonic and instrumental settings',
+  },
   {
     from: 'late-romanticism',
     to: 'impressionism',

@@ -7,6 +7,20 @@ type AcademicConnection = {
 
 export const academicConnections: readonly AcademicConnection[] = [
   {
+    title: 'What holds a long work together?',
+    composerIds: ['ludwig-van-beethoven', 'franz-liszt', 'cesar-franck'],
+    detail:
+      'Beethoven links seven movements without a break in Op. 131. Listen for changes of character within a single orchestral span in Liszt’s Les Préludes, then for the return of earlier themes in the finale of Franck’s Violin Sonata.',
+    reference: 'Beethoven, Op. 131 · Liszt, S. 97 · Franck, Violin Sonata in A major',
+  },
+  {
+    title: 'Dance rhythms in Czech chamber music',
+    composerIds: ['bedrich-smetana', 'antonin-dvorak'],
+    detail:
+      'Smetana recalls his youth with a polka in the second movement of From My Life. Compare its two-beat pulse with the shifting accents of the furiant in Dvořák’s Second Piano Quintet.',
+    reference: 'Smetana, String Quartet No. 1, II · Dvořák, Op. 81, III',
+  },
+  {
     title: 'Symphony and opera at the fin de siècle',
     composerIds: ['gustav-mahler', 'richard-strauss', 'arnold-schoenberg'],
     detail:

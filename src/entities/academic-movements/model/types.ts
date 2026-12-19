@@ -1,6 +1,7 @@
 import type { ACADEMIC_MOVEMENT_IDS, ALL_ACADEMIC_COUNTRIES } from './constants';
 
 export type AcademicEra =
+  | 'classical-and-romantic'
   | 'late-19th-early-20th'
   | 'interwar-mid-century'
   | 'postwar-avant-garde'
