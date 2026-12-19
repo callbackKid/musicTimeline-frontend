@@ -5607,6 +5607,17 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Creator of musique concrète instrumentale, treating scrapes, breath, and physical bow pressure as primary structural material for acoustic instruments.',
     works: [
       {
+        id: 'lachenmann-souvenir',
+        title: 'Souvenir',
+        year: 1959,
+        movementId: 'postwar-avant-garde',
+        leadInstrument: 'Instrumental ensemble',
+        genre: 'Ensemble music',
+        note: 'Lachenmann scores the piece for 41 instruments, pairing six flutes and six clarinets with piano, xylophone and a string section without violins.',
+        reference: 'IRCAM, Souvenir (1959)',
+        youtubeUrl: 'https://www.youtube.com/watch?v=OwEWtehsQHI',
+      },
+      {
         id: 'lachenmann-pression',
         title: 'Pression',
         year: 1969,
