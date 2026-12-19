@@ -13,6 +13,7 @@ export default [
   {
     linterOptions: {
       reportUnusedDisableDirectives: 'error',
+      reportUnusedInlineConfigs: 'error',
     },
   },
   javascript.configs.recommended,
@@ -94,7 +95,7 @@ export default [
     },
   },
   {
-    files: ['*.config.{ts,js,mjs}', '.prettierrc.js'],
+    files: ['*.config.{ts,js,mjs}', '.prettierrc.js', 'build-tools/**/*.mjs'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -177,7 +178,7 @@ export default [
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'vite.config.ts'],
     languageOptions: {
       parserOptions: {
         projectService: true,

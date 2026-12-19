@@ -11,6 +11,8 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 The checkable rules live in `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.js`, `steiger.config.js`, `knip.json`, and the `tsconfig*.json` files; when a rule here changes, change it there too.
 
+VS Code uses the shared settings in `.vscode/settings.json`. Install the recommended extensions to format on save and apply ESLint and Stylelint fixes on explicit saves. Knip ignores the binary name `audit` because Yarn Classic provides it as a built-in command.
+
 ## Formatting 🤖
 
 Prettier decides: 100 columns, single quotes, semicolons, trailing commas where ES5 allows, parentheses around arrow parameters. Never format by hand against it.
@@ -27,6 +29,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## TypeScript
 
+- Unreachable code is an error in the app and Vite TypeScript projects. Both use type-aware ESLint rules. 🤖
 - No `var`; use `const` by default and `let` only when reassigned (`no-var`, `prefer-const`) 🤖.
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`.
 - `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUncheckedSideEffectImports`, `noImplicitOverride`, `noImplicitReturns`, `erasableSyntaxOnly`, and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`), or destructuring defaults.
@@ -100,7 +103,8 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Hardcoded hex, named, `rgb()`/`rgba()`, and `hsl()`/`hsla()` colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. Import Ant Design components by name (`import { Button, Drawer } from 'antd'`) for tree-shaking.
 - Dark theme tokens live once under `:root[data-theme='dark']` in `src/app/styles.css`, applied before first paint by `public/theme-init.js` and managed by `src/shared/lib/theme.ts`.
 - Check every UI change in light and dark themes and at phone width (390 px).
-- Use camelCase class names in CSS Modules (`.yearScrubber`, accessed as `styles.yearScrubber`) and lowercase names with hyphens for global classes (`.year-scrubber`). Name classes for the element's role.
+- Stylelint disable comments require a reason. Redundant disables and unused ESLint inline configuration are errors. 🤖
+- Use camelCase class names in CSS Modules (`.yearScrubber`, accessed as `styles.yearScrubber`) and lowercase names with hyphens for global classes (`.year-scrubber`). Name classes for the element's role. Stylelint enforces the module naming pattern. 🤖
 - Motion respects `prefers-reduced-motion`.
 - Delete unused CSS classes when the code using them is removed.
 

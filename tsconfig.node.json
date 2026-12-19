@@ -15,6 +15,7 @@
 
     /* Strictness & linting */
     "strict": true,
+    "allowUnreachableCode": false,
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
