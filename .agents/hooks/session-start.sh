@@ -27,5 +27,9 @@ briefing() {
   fi
 }
 
-jq -n --arg text "$(briefing)" '{injectSteps: [{systemMessage: {systemMessage: $text}}]}'
+if [ "$1" = "--codex" ]; then
+  jq -n --arg text "$(briefing)" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $text}}'
+else
+  jq -n --arg text "$(briefing)" '{injectSteps: [{systemMessage: {systemMessage: $text}}]}'
+fi
 exit 0

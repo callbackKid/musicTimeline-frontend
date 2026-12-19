@@ -4,9 +4,9 @@
 cd "$(dirname "$0")/../.." || exit 0
 input=$(cat)
 # a second stop after being sent back once: let it end, so a stuck error can't loop forever
-[ "$(jq -r '.continuationActive // false' <<<"$input")" = "true" ] && exit 0
+[ "$(jq -r '.stop_hook_active // .continuationActive // false' <<<"$input")" = "true" ] && exit 0
 [ "$(jq -r '.terminationReason // "NO_TOOL_CALL"' <<<"$input")" = "NO_TOOL_CALL" ] || exit 0
-git status --porcelain | grep -qE '\.(ts|tsx)$' || exit 0
+git status --porcelain --untracked-files=all | grep -qE '\.(ts|tsx)$' || exit 0
 
 if [ -f .nvmrc ]; then
   nvm_dir="${NVM_DIR:-$HOME/.nvm}"
@@ -15,7 +15,9 @@ if [ -f .nvmrc ]; then
 fi
 
 if ! errors=$(yarn -s typecheck 2>&1); then
-  jq -n --arg reason "yarn typecheck failed. Fix these errors before finishing:
-$errors" '{decision: "continue", reason: $reason}'
+  decision=continue
+  [ "$1" = "--codex" ] && decision=block
+  jq -n --arg decision "$decision" --arg reason "yarn typecheck failed. Fix these errors before finishing:
+$errors" '{decision: $decision, reason: $reason}'
 fi
 exit 0

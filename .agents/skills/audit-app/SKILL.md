@@ -13,15 +13,11 @@ Work in this order: the cheap mechanical checks first, then the catalog/filter/s
 yarn -s verify
 ```
 
-Check for unused runtime dependencies (`CODE_STYLE.md`: a dependency needs a reason):
-
-```bash
-for dep in $(node -p "Object.keys(require('./package.json').dependencies).join(' ')"); do
-  echo "$dep: $(grep -rlE "from '$dep|import\('$dep" src | wc -l)"
-done
-```
+Review Knip findings and dependency changes. Inspect the cost and actual use of new runtime dependencies.
 
 ## 2. Catalog, filter, and swimlane logic
+
+Start with the three archive checklists in `../code-review/SKILL.md`. Trace the default Academic route, jazz region selection, history restoration and lazy section imports. Use the following additional checks for Japanese jazz.
 
 Catalog helpers, filtering, year grouping, and swimlane construction live in plain functions under `src/entities/music/lib/` and `src/features/timeline-filters/lib/`:
 
@@ -31,7 +27,7 @@ Catalog helpers, filtering, year grouping, and swimlane construction live in pla
 
 ## 3. Code rules: `CODE_STYLE.md` and `REVIEW.md`
 
-**Read both files first**: they are the source of truth. The 🤖 rules are already covered by `yarn verify` in step 1. From `REVIEW.md`, skip items that belong to another stack (server endpoints, MUI, CRUD, `.po` files, `yarn translate`, `yarn ci:check`) and note that in the report.
+Read both files first. The mechanical scan includes the three catalogs. Use the Node version from `.nvmrc` for direct imports of the TypeScript data modules.
 
 Run the mechanical rule search:
 
@@ -39,14 +35,14 @@ Run the mechanical rule search:
 bash .agents/skills/audit-app/check-rules.sh > "$TMPDIR/rules.txt"
 ```
 
-Each block is one rule, with candidates as `file:line`; an empty block passed. **A candidate is not a finding until you have read it**:
+Read each candidate in context. The catalog scan reports stable IDs. Locate their declarations in `src/entities` and distinguish missing references from intentional historical associations. An empty section only means the scan found no candidates.
 
 | Block                            | Counts as a finding when…                                                                                                        |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Naming: abbreviations, booleans  | a name is abbreviated (`Btn`, `Prev`, `Idx`), or a boolean reads as a thing instead of a fact (`isSelected`, `hasActiveFilters`) |
-| `as` casts                       | no check on the same line or the line above proves it; worst when reading `localStorage` or external data                        |
+| Catalog references               | an ID is duplicated, a reference or lane is missing, a period is inverted or lineage goes backwards                              |
 | Bare numbers                     | a limit, delay, or size with a meaning that should be a named constant                                                           |
-| Promises without `void`          | a call returns a promise and nothing awaits, returns, or chains it                                                               |
+| External links                   | a destination accepts arbitrary URLs or a new tab lacks the required rel attributes                                              |
 | Saved values without a check     | a damaged or unexpected `localStorage` value would break rendering or state                                                      |
 | `eslint-disable`                 | no reason on the same line, or silenced `react-hooks/exhaustive-deps`                                                            |
 | Styles                           | hardcoded colours outside `src/app/styles.css` variables, animations without `prefers-reduced-motion`, or unused CSS classes     |
@@ -61,17 +57,19 @@ Then read `src/` layer by layer for rules no search can judge:
 
 ## 4. UI and UX in the browser
 
-Start the dev server as in `run-app` (`yarn dev --port 5173 --strictPort`; if 5173 is taken, use 5174 with `BASE_URL=http://localhost:5174`).
+Only use the browser when the owner has delegated that work under `AGENTS.md`. Otherwise record the visual checks as pending. Start the dev server as in `run-app`.
 
 Take screenshots in both light and dark themes at phone width (390 px) and desktop width (1280 px):
 
-- Default chronological view (`Year`) and swimlane views (`Genre`, `Instrument`, `Label`, `Artist`)
+- Academic Music branches, works, composer dossiers and shared work URLs
+- American Jazz style filters, recording selection and the musician dossier
+- Japanese Jazz branches, chronological view (`Year`) and swimlane views (`Genre`, `Instrument`, `Label`, `Artist`)
 - Horizontal and vertical orientations
 - Active filter combinations and the empty no-match state
 - Opening an album in `DetailDrawer`, clicking related artists/filters, and closing with `Escape`
 - Hover/focus tooltips via `TooltipLayer`
 
-**Look at every screenshot** with Read, and note:
+Use the scenario inventory in [check-a11y](../check-a11y/all-pages.steps) when reviewing browser evidence. Inspect screenshots for these issues.
 
 - horizontal overflow or cramped controls on 390 px phones;
 - unreadable or low-contrast text/borders in either light or dark theme;
@@ -80,7 +78,7 @@ Take screenshots in both light and dark themes at phone width (390 px) and deskt
 
 Accessibility has its own skill: run `check-a11y` too when asked, or mention it.
 
-Stop the server at the end: `lsof -ti:5173 -sTCP:LISTEN | xargs kill` (only the port you started).
+Stop only the server process started for this review.
 
 ## Report
 

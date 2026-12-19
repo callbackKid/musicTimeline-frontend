@@ -1,6 +1,6 @@
 # Music Timeline
 
-An interactive chronological archive of Japanese jazz and jazz-fusion (1955–1981): browse releases year by year, filter by genre, instrument, record label, artist, or movement, organize the timeline into swimlanes, and inspect liner notes and musician connections. Built with React + TypeScript + Vite following Feature-Sliced Design (FSD) in `src/`.
+An interactive archive of Academic Music, American Jazz and Japanese Jazz. Visitors explore branch graphs, timelines, composer and musician dossiers, releases and recording links. Built with React + TypeScript + Vite following Feature-Sliced Design (FSD) in `src/`.
 
 ## Rules
 
@@ -15,6 +15,7 @@ The code rules are in `CODE_STYLE.md` and are binding; follow them from the firs
 - `yarn lint:fix`, `yarn lint:css:fix`, `yarn format` — fix what can be fixed automatically.
 - `yarn dev` — start the Vite dev server.
 - `yarn build` — typecheck and create a production bundle.
+- `yarn perf:budget` — build in memory and report compressed JavaScript and CSS per archive.
 
 ## Efficient collaboration
 
@@ -28,10 +29,15 @@ The code rules are in `CODE_STYLE.md` and are binding; follow them from the firs
 - **Browser / screenshot checks**: do not run headless browser or screenshot checks (`driver.mjs`) automatically after edits. Run them only when the owner explicitly asks (or invokes `/run-app`, `/check-a11y`, or `/audit-app`).
 - **Tooltips**: every hover/focus hint uses `data-tooltip` (rendered by `TooltipLayer` in `src/shared/ui/TooltipLayer.tsx`), never HTML `title`.
 - **Browser storage**: read and write `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts`, and validate values read back before use.
-- **Tests**: explain, guide, and review when the owner asks about tests; don't write tests unless asked.
+- **Owner responsibilities**: the owner writes and runs tests, manages CI/CD and deploys. Leave those tasks to the owner unless explicitly delegated. Static analysis and local production builds are fine. Keep deployment configuration changes local when requested.
 - **Git**: never `--no-verify`. Never read, print, or commit `.env.local` or secrets.
 - **Code review**: follow the project checklist in [REVIEW.md](REVIEW.md).
 - Talk to the owner in the language they write in; code, comments, and docs are in English.
+
+## Agent tools
+
+- Use the project skills `code-review` for diffs, `security-review` for frontend security and `global-audit` for a project-wide report. A global audit defaults to source review, static checks and local builds.
+- Codex and Antigravity share scripts in `.agents/hooks/`. Keep both event formats working when changing hooks. The two configuration files are `.codex/hooks.json` and `.agents/hooks.json`.
 
 ## Session hygiene
 

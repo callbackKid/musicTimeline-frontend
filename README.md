@@ -6,6 +6,12 @@ Use the Node version in `.nvmrc` and Yarn Classic. Run `yarn dev` for the local 
 
 `yarn perf:budget` builds in memory. It counts the gzipped JavaScript and CSS for a fresh visit to each archive, including the shell and each shared import once. It excludes fonts, HTML and subsequent navigation. The initial limits in [archiveBudget.mjs](build-tools/archiveBudget.mjs) allow roughly 5–10% growth over the split build. Review new static imports before increasing a limit.
 
+## Agent setup
+
+The project skills live in `.agents/skills/`. Use `code-review` for a diff, `security-review` for frontend security and `global-audit` for a broader report.
+
+Codex reads [hooks.json](.codex/hooks.json). Review the commands and shared scripts before trusting the hooks in Codex. The hooks use Bash, Git, jq, realpath and the project's local tools. They provide a session briefing, flag common unsafe commands and private paths, format patched files and typecheck pending TypeScript changes at the end of a turn. Shell edits do not trigger the patch formatter. These checks are best effort and depend on the client's tool events.
+
 ## Sharing Academic pieces
 
 Open a piece to get a direct URL, or choose **Copy link** next to its title in the composer dossier. For example:

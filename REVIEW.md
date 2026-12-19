@@ -12,11 +12,14 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Wrap fallible operations (`JSON.parse`, storage APIs, `fetch`) in `try/catch`; clean up timers, listeners, and subscriptions on unmount.
 - [ ] Check security: avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets.
 - [ ] Keep exact versions in `package.json` (no `^` or `~`) and justify any new dependency over built-in platform APIs. Include `yarn.lock` when dependency resolution changes.
+- [ ] Keep archive imports lazy. Inspect loading and error states and compare cold-load sizes with `yarn perf:budget` when startup code, archive boundaries or dependencies change.
 
 ## Data integrity & storage
 
 - [ ] Read cached browser state through `src/shared/lib/storage.ts` and validate unknown values (both `localStorage` and URL query parameters) before use; handle storage write failures (quota or private mode) gracefully.
 - [ ] When adding or editing catalog entries (artists, albums, years, labels, `relatedArtistIds`), verify all artist IDs are unique, every `relatedArtistIds` reference points to an existing artist, and year coverage remains intact.
+- [ ] Preserve academic deep links, stable recording IDs and legacy custom-link keys. Check valid movement and style references, edge direction and lane assignments across the three archives.
+- [ ] Review storage migrations and recording links from catalog and local data. Validate the destination service and keep search fallbacks encoded.
 
 ## UI, theming & accessibility
 
@@ -27,7 +30,12 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Check that keyboard focus stays visible and that modal drawers and dialogs keep focus inside while open, close on Escape, and restore focus to the trigger on close.
 - [ ] Check that heading levels follow the page structure. Use CSS to adjust heading size.
 
+## Audit coverage
+
+- [ ] For catalog changes review `node .agents/skills/audit-app/catalog-audit.mjs` output. Confirm whether each candidate is new or pre-existing.
+- [ ] Match changed screens to the [browser scenarios](.agents/skills/check-a11y/all-pages.steps). Record skipped states separately from completed scans. Leave execution to the owner unless delegated.
+
 ## Final verification
 
 - [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`, `knip`) and `yarn build`.
-- [ ] Check the change visually in the running app (`yarn dev`).
+- [ ] Record any visual or behavioral checks left to the owner under `AGENTS.md`.

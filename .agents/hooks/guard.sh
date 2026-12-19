@@ -1,41 +1,46 @@
 #!/bin/bash
-# Before the agent uses a tool: hard stops for the rules in AGENTS.md that must never be broken.
-# Secrets in .env files stay unread, the pre-commit hook can't be skipped, generated files aren't edited by hand.
-# Antigravity sends {toolCall: {name, args}} on stdin; printing nothing leaves the decision to the usual permissions.
-input=$(cat)
-tool=$(jq -r '.toolCall.name // empty' <<<"$input")
-command=$(jq -r '.toolCall.args.CommandLine // empty' <<<"$input")
-path=$(jq -r '.toolCall.args | (.Path // .AbsolutePath // .TargetFile // .FilePath // empty)' <<<"$input")
+source "$(dirname "$0")/tool-input.sh"
+client=$1
 
 deny() {
-  jq -n --arg reason "$1" '{decision: "deny", reason: $reason}'
+  if [ "$client" = "--codex" ]; then
+    jq -n --arg reason "$1" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'
+  else
+    jq -n --arg reason "$1" '{decision: "deny", reason: $reason}'
+  fi
   exit 0
 }
 
-# .env, .env.local, .env.production… but not .env.example, which holds no secrets
-is_env_file() { grep -qE '(^|/)\.env(\.[A-Za-z]+)*$' <<<"$1" && ! grep -qE '\.example$' <<<"$1"; }
-
-if [ -n "$command" ]; then
-  if grep -qE '\bgit\b.*--no-verify|HUSKY=0' <<<"$command"; then
-    deny "Skipping the pre-commit hook is not allowed (AGENTS.md). Fix what the hook reports and commit again."
+# Check each match separately so a reference to .env.example cannot hide a private path.
+guard_private_paths() {
+  if grep -oE '(^|[^[:alnum:]_.-])\.env([.][[:alnum:]_.-]+)?' <<<"$1" | grep -qvE '\.env\.example$'; then
+    deny "Private environment files are off limits."
   fi
-  if grep -qE '(^|[^A-Za-z0-9_.])\.env(\.[A-Za-z]+)*([^A-Za-z0-9_.]|$)' <<<"$command" && ! grep -qE '\.env\.example' <<<"$command"; then
-    deny "Commands that touch .env files are blocked: they hold API keys. Ask the owner to check the value instead."
+  if grep -qE '(^|[^[:alnum:]_.-])\.vercel(/|[^[:alnum:]_.-]|$)' <<<"$1"; then
+    deny "Keep local Vercel project metadata private."
+  fi
+}
+
+if [ "$tool" != apply_patch ] && [ -n "$command" ]; then
+  guard_private_paths "$command"
+  if grep -qE '(^|[[:space:];|&])git[[:space:]][^;&|]*--no-verify|HUSKY=0' <<<"$command"; then
+    deny "Run the Git hooks and fix any reported errors."
+  fi
+  if grep -qE '(^|[[:space:];|&])git[[:space:]]([^;&|]*[[:space:]])?push[[:space:]]([^;&|]*[[:space:]])?(--force([=-]|[[:space:]]|$)|-[a-zA-Z]*f|\+)' <<<"$command"; then
+    deny "Force pushes can overwrite remote history. Use a normal push."
+  fi
+  if grep -qE '(^|[[:space:];|&])git[[:space:]]([^;&|]*[[:space:]])?reset[[:space:]]([^;&|]*[[:space:]])?--hard([[:space:]]|$)' <<<"$command"; then
+    deny "A hard reset can discard local changes."
   fi
   exit 0
 fi
 
-[ -n "$path" ] || exit 0
-case "$tool" in
-  *read* | *view*)
-    is_env_file "$path" && deny "Reading $path is blocked: it holds API keys. Ask the owner to check the value instead."
-    ;;
-  *)
-    is_env_file "$path" && deny "Writing $path is blocked: it holds API keys. Ask the owner to change it."
-    case "$path" in
-      */yarn.lock) deny "yarn.lock is generated: change package.json and run yarn install instead." ;;
-      */dist/* | */node_modules/*) deny "$path is generated: change the source and rebuild instead." ;;
-    esac
-    ;;
-esac
+while IFS= read -r path; do
+  guard_private_paths "$path"
+  case "$tool" in *read* | *view* | Read) continue ;; esac
+  case "/$path" in
+    */yarn.lock) deny "Regenerate yarn.lock with Yarn." ;;
+    */dist/* | */node_modules/*) deny "Edit the source and rebuild generated files." ;;
+  esac
+done < <(tool_paths)
 exit 0

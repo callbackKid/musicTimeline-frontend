@@ -8,7 +8,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 
 CODE='src'
 INCLUDE=(--include='*.ts' --include='*.tsx')
-DATA_FILES='src/entities/music/model/japaneseJazzArtists\.ts'
+DATA_FILES='src/entities/[^/]+/model/(japaneseJazzArtists|academicComposers|academicConnections|academicMovements|musicians|styles)\.ts'
 section() { printf '\n## %s\n' "$1"; }
 search() { grep -rnE "${INCLUDE[@]}" "$@" $CODE; }
 not_comment() { grep -vE '^[^:]+:[0-9]+:\s*(//|\*|/\*)'; }
@@ -20,24 +20,22 @@ section 'Naming: boolean state that does not read as a fact (isX, hasX, needsX, 
 search 'const \[[a-z][A-Za-z]*, set[A-Za-z]*\] = useState(<boolean>)?\((true|false)\)' |
   grep -vE 'const \[(is|has|needs|can|should|show|was|did)[A-Z][A-Za-z]*,|const \[[a-zA-Z]*(ed|ing|Ready|Open|Visible|Busy|Done|On),'
 
-section 'TypeScript: `as` casts per file (each needs a check on its line or the line above)'
-search '[]A-Za-z0-9_)] as [A-Z({]' | grep -vE "$DATA_FILES" | not_comment |
-  grep -vE ' as const\b|^[^:]+:[0-9]+:import |export \{' |
-  awk -F: '{count[$1]++} END {for (file in count) printf "%4d  %s\n", count[file], file}' | sort -rn
+section 'Catalog references, membership, chronology and coverage'
+node .agents/skills/audit-app/catalog-audit.mjs || exit 1
 
 section 'TypeScript: bare numbers in code (a limit or a delay needs a named constant)'
 search '([^A-Za-z0-9_.#-]|^)[0-9]{3,}([^0-9a-zA-Z%_]|$)' | grep -vE "$DATA_FILES" | not_comment |
   grep -vE 'const [A-Z][A-Z0-9_]* =|[0-9]{4}-[0-9]{2}|\b(19|20)[0-9]{2}\b|\* 100\b|60000|86400000|\* 1000\b|/ 1000\b' |
   grep -E 'setTimeout|setInterval|slice\(|maxLength|width|height|[<>]=? [0-9]{3}'
 
-section 'React: external links without rel="noopener noreferrer"'
-search 'target="_blank"' | grep -v 'noopener noreferrer'
+section 'React: review external destinations and rel attributes together'
+search 'target="_blank"|rel="noopener noreferrer"|href=\{'
 
 section 'Storage: localStorage outside src/shared/lib/storage.ts'
 search 'localStorage|sessionStorage' | grep -v 'src/shared/lib/storage.ts'
 
-section 'Storage: saved objects used without a check (load<T>(…) with no validation)'
-search 'load<[^>]+>\(' | grep -vE 'load<(unknown|string|boolean|number)>|normalize|sanitize|as[A-Z]|Array\.isArray|typeof|function load'
+section 'Storage: review parsing and validation of saved values'
+search '(^|[^[:alnum:]_])load\(|JSON\.parse\(' | not_comment
 
 section 'Comments: a one-line /** … */ or /* … */ (one line is //; JSX and CSS keep /* */)'
 search '^\s*/\*.*\*/\s*$'
@@ -70,4 +68,4 @@ grep -rhoE "${INCLUDE[@]}" '^(export )?(const|function) [a-z][A-Za-z]+' src |
   done
 
 section 'REVIEW: user data put into a URL without encodeURIComponent'
-search '(fetch\(|href=\{?|url *=|src=\{?)`[^`]*\$\{' | grep -vE 'encodeURIComponent|\$\{(url|API_URL|BASE_URL)\}'
+search '(fetch\(|href=\{?|url *=|src=\{?)`[^`]*\$\{' | grep -vE 'encodeURIComponent|\$\{(url|API_URL|BASE_URL)\}' || true
