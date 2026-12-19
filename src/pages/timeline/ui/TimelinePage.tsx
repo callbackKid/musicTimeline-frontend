@@ -1,14 +1,16 @@
-import { Layout } from 'antd';
-import { useEffect, useState } from 'react';
+import { Flex, Layout } from 'antd';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { TIMELINE_QUERY_KEYS } from '@/features/timeline-filters';
+import { TIMELINE_QUERY_KEYS } from '@/shared/lib/archivePaths';
+import { Text } from '@/shared/ui';
 
-import AmericanJazzSection from './AmericanJazzSection';
-import JapaneseJazzSection from './JapaneseJazzSection';
 import JazzRegionTabs, { type JazzRegion } from './JazzRegionTabs';
 
 import styles from './TimelinePage.module.css';
+
+const AmericanJazzSection = lazy(() => import('./AmericanJazzSection'));
+const JapaneseJazzSection = lazy(() => import('./JapaneseJazzSection'));
 
 type TimelinePageProps = {
   isActive: boolean;
@@ -24,6 +26,7 @@ const readInitialJazzRegion = (): JazzRegion => {
 const TimelinePage = ({ isActive, filtersContainer, headerContainer }: TimelinePageProps) => {
   const [region, setRegion] = useState<JazzRegion>(readInitialJazzRegion);
   const [regionFiltersContainer, setRegionFiltersContainer] = useState<HTMLDivElement | null>(null);
+  const JazzSection = region === 'japan' ? JapaneseJazzSection : AmericanJazzSection;
 
   useEffect(() => {
     const handlePopState = () => {
@@ -65,17 +68,19 @@ const TimelinePage = ({ isActive, filtersContainer, headerContainer }: TimelineP
           filtersContainer
         )}
       <Layout.Content className={styles.stage}>
-        {region === 'japan' ? (
-          <JapaneseJazzSection
+        <Suspense
+          key={region}
+          fallback={
+            <Flex justify="center" role="status">
+              <Text paragraph>Loading Jazz Timeline…</Text>
+            </Flex>
+          }
+        >
+          <JazzSection
             filtersContainer={regionFiltersContainer}
             headerContainer={headerContainer}
           />
-        ) : (
-          <AmericanJazzSection
-            filtersContainer={regionFiltersContainer}
-            headerContainer={headerContainer}
-          />
-        )}
+        </Suspense>
       </Layout.Content>
     </Layout>
   );

@@ -6,6 +6,7 @@ import {
   MAX_YEAR,
   MIN_YEAR,
 } from '@/entities/music';
+import { TIMELINE_QUERY_KEYS } from '@/shared/lib/archivePaths';
 
 import {
   ALL_GROUP_BY_CRITERIA,
@@ -25,19 +26,6 @@ export type TimelineUrlValidationOptions = {
   validArtistIds: readonly string[];
   validMovements: readonly string[];
 };
-
-export const TIMELINE_QUERY_KEYS = [
-  'group',
-  'layout',
-  'q',
-  'genre',
-  'instrument',
-  'label',
-  'artist',
-  'movement',
-  'from',
-  'to',
-] as const;
 
 const VALID_GROUP_BY_SET = new Set<string>(ALL_GROUP_BY_CRITERIA);
 const VALID_ORIENTATION_SET = new Set<string>(ALL_LAYOUT_ORIENTATIONS);

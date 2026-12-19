@@ -1,5 +1,11 @@
 # Music Timeline Frontend
 
+## Local development
+
+Use the Node version in `.nvmrc` and Yarn Classic. Run `yarn dev` for the local app, `yarn verify` for static checks and `yarn build` for a production build.
+
+`yarn perf:budget` builds in memory. It counts the gzipped JavaScript and CSS for a fresh visit to each archive, including the shell and each shared import once. It excludes fonts, HTML and subsequent navigation. The initial limits in [archiveBudget.mjs](build-tools/archiveBudget.mjs) allow roughly 5–10% growth over the split build. Review new static imports before increasing a limit.
+
 ## Sharing Academic pieces
 
 Open a piece to get a direct URL, or choose **Copy link** next to its title in the composer dossier. For example:

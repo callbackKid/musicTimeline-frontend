@@ -12,9 +12,8 @@ import {
   useSyncExternalStore,
 } from 'react';
 
-import { TIMELINE_QUERY_KEYS } from '@/features/timeline-filters';
 import { TimelinePage } from '@/pages/timeline';
-import { isAcademicDetailPath } from '@/shared/lib/archivePaths';
+import { isAcademicDetailPath, TIMELINE_QUERY_KEYS } from '@/shared/lib/archivePaths';
 import { load, save } from '@/shared/lib/storage';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
 import { AppButton, Text, TooltipLayer } from '@/shared/ui';
@@ -280,12 +279,14 @@ const App = () => {
               >
                 {visitedTabs.has('jazz') && (
                   <Activity mode={activeTab === 'jazz' ? 'visible' : 'hidden'}>
-                    <TimelinePage
-                      key={historyRevisions.jazz}
-                      isActive={activeTab === 'jazz'}
-                      filtersContainer={jazzFiltersContainer}
-                      headerContainer={jazzHeaderContainer}
-                    />
+                    <ErrorBoundary sectionName="Jazz Timeline">
+                      <TimelinePage
+                        key={historyRevisions.jazz}
+                        isActive={activeTab === 'jazz'}
+                        filtersContainer={jazzFiltersContainer}
+                        headerContainer={jazzHeaderContainer}
+                      />
+                    </ErrorBoundary>
                   </Activity>
                 )}
               </section>
