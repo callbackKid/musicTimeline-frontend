@@ -12,6 +12,8 @@ export type AcademicMovementId = (typeof ACADEMIC_MOVEMENT_IDS)[number];
 
 export type AcademicWork = {
   id: string;
+  // Joint works use one shared record in each credited composer's dossier.
+  composerIds?: readonly string[];
   title: string;
   year: number;
   publicationYear?: number;

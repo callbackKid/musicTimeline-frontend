@@ -90,6 +90,7 @@ export const MOVEMENT_BRANCH_LANE: Record<AcademicMovementId, AcademicBranchLane
   expressionism: 'core',
   neoclassicism: 'core',
   'postwar-avant-garde': 'core',
+  'chilean-concert-music': 'core',
   'neo-romanticism': 'core',
   'new-simplicity': 'core',
   postmodernism: 'core',
@@ -290,6 +291,24 @@ export const ACADEMIC_MOVEMENT_EDGES: readonly AcademicMovementEdge[] = [
     to: 'musical-collage-and-polystylism',
     kind: 'overlap',
     label: 'Berio and Zimmermann layering historical quotations',
+  },
+  {
+    from: 'postwar-avant-garde',
+    to: 'chilean-concert-music',
+    kind: 'overlap',
+    label: 'Leni Alexander’s chamber music and Pablo Aranda’s studies with Franco Donatoni',
+  },
+  {
+    from: 'live-electronics-and-acousmatic',
+    to: 'chilean-concert-music',
+    kind: 'overlap',
+    label: 'Amplification and reverberation in Juan Amenábar’s Feed-back for violin',
+  },
+  {
+    from: 'neoclassicism',
+    to: 'chilean-concert-music',
+    kind: 'overlap',
+    label: 'Stravinskian counterpoint in Hernán Ramírez’s brass miniatures',
   },
   {
     from: 'postwar-soviet-modernism',

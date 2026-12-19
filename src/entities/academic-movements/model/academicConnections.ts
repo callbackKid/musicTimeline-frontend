@@ -369,4 +369,250 @@ export const academicConnections: readonly AcademicConnection[] = [
       'Rzewski, Curran, and Teitelbaum cofounded Musica Elettronica Viva in Rome in 1966. Teitelbaum had studied with Nono. The ensemble brought collective improvisation into live electronic performance.',
     reference: 'Richard Teitelbaum, biography · Nyman, Experimental Music, ill. 60 (Rzewski)',
   },
+  {
+    title: 'The quartet from both sides of the music stand',
+    composerIds: ['eugene-ysaye', 'claude-debussy', 'maurice-ravel', 'gabriel-faure'],
+    detail:
+      'Ysaÿe led the first performance of Debussy’s quartet in 1893. Ravel dedicated his own quartet to his teacher Fauré. Listen for the return of the opening theme in both quartets, then for the very different return of borrowed music in Ysaÿe’s Second Solo Sonata.',
+    reference:
+      'Chamber Music Society of Lincoln Center, Debussy, String Quartet · Ravel and Ysaÿe, score dedications',
+  },
+  {
+    title: 'A piano recital across three generations',
+    composerIds: ['alban-berg', 'arnold-schoenberg', 'ernst-krenek'],
+    detail:
+      'Glenn Gould paired Berg’s single-movement Sonata with Schoenberg’s Op. 11 and Krenek’s Third Sonata. Heard together, the pieces trace a path from chromatic tonality through free atonality to twelve-tone writing.',
+    reference: 'Glenn Gould, Columbia recording of Berg, Schoenberg and Krenek, 1959',
+  },
+  {
+    title: 'Two violin concertos built from rows',
+    composerIds: ['alban-berg', 'arnold-schoenberg'],
+    detail:
+      'Berg’s 1935 concerto lets a Bach chorale emerge from the end of its row. In his teacher Schoenberg’s Op. 36, completed the following year, listen for how the soloist carries the row across changes of register and articulation.',
+    reference: 'Berg, Violin Concerto · Schoenberg, Violin Concerto, Op. 36',
+  },
+  {
+    title: 'Three Viennese string ensembles',
+    composerIds: ['arnold-schoenberg', 'anton-webern', 'alban-berg'],
+    detail:
+      'Compare the sustained lines in Verklärte Nacht with the short, sharply differentiated gestures of Webern’s Five Movements. Berg’s Lyric Suite brings both extremes into a single quartet, with six movements that diverge in tempo.',
+    reference: 'Schoenberg, Op. 4 · Webern, Op. 5 · Berg, Lyric Suite',
+  },
+  {
+    title: 'Who leads a piano concerto?',
+    composerIds: ['sergei-rachmaninoff', 'sergei-prokofiev', 'alexander-mosolov'],
+    detail:
+      'In Rachmaninoff’s Second Concerto the pianist accompanies the orchestra’s first melody. Compare that distribution of roles with the exposed solo writing of Prokofiev’s Second and the percussive exchanges in Mosolov’s First.',
+    reference: 'Piano concertos by Rachmaninoff, Op. 18, Prokofiev, Op. 16, and Mosolov, Op. 14',
+  },
+  {
+    title: 'Two Moscow sonatas in 1924',
+    composerIds: ['sergei-protopopov', 'alexander-mosolov'],
+    detail:
+      'Both composers wrote a Second Piano Sonata in 1924. Compare the layers of activity in Protopopov’s single span with the contrasts between the three movements of Mosolov’s From Old Notebooks.',
+    reference: 'Protopopov, Op. 5 · Mosolov, Op. 4',
+  },
+  {
+    title: 'Two violinists and two concertos',
+    composerIds: ['sergei-prokofiev', 'igor-stravinsky'],
+    detail:
+      'Robert Soetens and Samuel Dushkin gave the Paris premiere of Prokofiev’s Sonata for Two Violins. Dushkin had worked with Stravinsky on his Violin Concerto. Prokofiev later wrote his Second Violin Concerto for Soetens.',
+    reference: 'Prokofiev, Op. 56, Paris performance history · Stravinsky, Violin Concerto in D',
+  },
+  {
+    title: 'Repetition in two wartime scores',
+    composerIds: ['sergei-prokofiev', 'dmitri-shostakovich'],
+    detail:
+      'Prokofiev’s Seventh Piano Sonata ends with an insistent seven-beat pattern. In Shostakovich’s Eighth Symphony the third movement’s continuous motion leads into a slow passacaglia. Compare how repetition changes the scale of the drama.',
+    reference: 'Prokofiev, Op. 83, finale · Shostakovich, Op. 65, movements III–IV',
+  },
+  {
+    title: 'Chamber music at the Moscow Conservatory',
+    composerIds: [
+      'boris-tchaikovsky',
+      'dmitri-shostakovich',
+      'nikolai-myaskovsky',
+      'vissarion-shebalin',
+    ],
+    detail:
+      'Boris Tchaikovsky studied composition with Myaskovsky, Shebalin and Shostakovich. His 1953 Piano Trio and Shostakovich’s Second Trio offer a way to compare how a teacher and pupil distribute a melody among the same three instruments.',
+    reference: 'Boris Tchaikovsky Society, biography · Piano Trios of 1944 and 1953',
+  },
+  {
+    title: 'Rostropovich and the concerto opening',
+    composerIds: ['dmitri-shostakovich', 'witold-lutoslawski'],
+    detail:
+      'Both composers wrote cello concertos for Mstislav Rostropovich. Shostakovich gives the soloist a compact motto in his First Concerto. Lutosławski lets the cello repeat one pitch alone until the brass intrudes.',
+    reference: 'Shostakovich, Op. 107 · Witold Lutosławski Society, Cello Concerto',
+  },
+  {
+    title: 'Two Soviet piano quintets',
+    composerIds: ['dmitri-shostakovich', 'alfred-schnittke'],
+    detail:
+      'Both quintets unfold in five movements for piano and string quartet. Shostakovich opens with a prelude and fugue. Schnittke’s memorial to his mother begins with the piano alone and later turns to a disquieting waltz.',
+    reference: 'Shostakovich, Piano Quintet, Op. 57 · Schnittke, Piano Quintet, 1972–76',
+  },
+  {
+    title: 'The player inside a flexible form',
+    composerIds: ['john-cage', 'witold-lutoslawski', 'pierre-boulez'],
+    detail:
+      'Hearing Cage’s Concert for Piano and Orchestra prompted Lutosławski to explore passages in which players need not synchronize each beat. Boulez’s second book of Structures gives the pianists a different freedom over the sequence of events.',
+    reference: 'Witold Lutosławski Society, Venetian Games · Boulez, Structures, Book II',
+  },
+  {
+    title: 'Three conductors in Cologne',
+    composerIds: ['karlheinz-stockhausen', 'pierre-boulez', 'bruno-maderna'],
+    detail:
+      'Stockhausen, Boulez and Maderna conducted the premiere of Gruppen in 1958. Dividing the players among three orchestras let Stockhausen superimpose different tempos and move sounds across the concert space.',
+    reference: 'IRCAM, Gruppen, premiere record',
+  },
+  {
+    title: 'A pupil of Messiaen in Paris',
+    composerIds: ['qigang-chen', 'olivier-messiaen'],
+    detail:
+      'Chen studied privately with Messiaen after the latter left the Paris Conservatoire. Compare how Er Huang transforms a Beijing opera melody through orchestration with the changes of organ registration in Messiaen’s Messe de la Pentecôte.',
+    reference: 'Qigang Chen, biography and Er Huang · IRCAM, Messe de la Pentecôte',
+  },
+  {
+    title: 'An American apprenticeship in tuning',
+    composerIds: ['ben-johnston', 'harry-partch'],
+    detail:
+      'Johnston worked with Partch in 1950–51. Partch built instruments for just intonation. Johnston brought related tuning problems to a conventional string quartet, giving its players a detailed notation for pitch ratios.',
+    reference:
+      'Robert Hasegawa, L’intonation juste · New World Records, Johnston, String Quartets 6, 7 & 8',
+  },
+  {
+    title: 'One instrument, three ways of playing',
+    composerIds: ['fernando-grillo', 'giacinto-scelsi', 'alexander-verster'],
+    detail:
+      'Grillo collaborated with Scelsi in the early 1970s. Compare the small changes within a sustained sound in Scelsi’s bass writing with Grillo’s dance movements and the changing characters of Verster’s Six Vignettes.',
+    reference: 'The Strad, Fernando Grillo obituary · Grillo, Suite No. 1 · Verster, Six Vignettes',
+  },
+  {
+    title: 'The viola as a solo voice',
+    composerIds: ['bela-bartok', 'morton-feldman'],
+    detail:
+      'Bartók’s unfinished concerto projects the viola against an orchestra. Feldman’s third piece for Karen Phillips sets it beside a piano. Listen to the space left around each attack and how long the viola can stay audible as the sound decays.',
+    reference: 'Boosey & Hawkes, Bartók, Viola Concerto · Feldman, The Viola in My Life III',
+  },
+  {
+    title: 'Quartet time on different scales',
+    composerIds: ['bela-bartok', 'brian-ferneyhough'],
+    detail:
+      'Bartók’s Fifth Quartet builds a symmetrical five-movement design around a scherzo in uneven meters. Compare that large-scale symmetry with the interaction of independent rhythmic parts in Ferneyhough’s Sixth Quartet.',
+    reference: 'Bartók, String Quartet No. 5 · IRCAM, Sixth String Quartet',
+  },
+  {
+    title: 'The harp against an orchestra',
+    composerIds: ['alberto-ginastera', 'einojuhani-rautavaara'],
+    detail:
+      'Ginastera gives the harp a prominent rhythmic role and a substantial solo cadenza. In Rautavaara’s concerto, listen for how the orchestra extends the resonance of a plucked note after the harp itself has faded.',
+    reference: 'IRCAM, Ginastera, Concerto pour harpe · Fennica Gehrman, Rautavaara, Harp Concerto',
+  },
+  {
+    title: 'From Helsinki to Tanglewood',
+    composerIds: ['einojuhani-rautavaara', 'jean-sibelius', 'aaron-copland'],
+    detail:
+      'Sibelius recommended Rautavaara for a Koussevitzky Foundation scholarship. In the United States the younger composer studied with Copland at Tanglewood, decades before writing his Third Piano Concerto.',
+    reference: 'United States Marine Band, Winter Chamber Series, Rautavaara program note',
+  },
+  {
+    title: 'A new continuo for the cello',
+    composerIds: ['osvaldo-golijov', 'george-crumb'],
+    detail:
+      'Golijov studied with Crumb at the University of Pennsylvania. In Azul, listen for the hyper-accordion and two percussionists around the cello. Their changing combinations invite comparison with Crumb’s ear for unusual instrumental pairings.',
+    reference: 'College of the Holy Cross, Golijov biography · Los Angeles Philharmonic, Azul',
+  },
+  {
+    title: 'From Carter’s Piano Sonata to the dance stage',
+    composerIds: ['carl-vine', 'elliott-carter'],
+    detail:
+      'Carter’s Piano Sonata provided a model for the two-movement design of Vine’s First Sonata. Vine wrote it for the Sydney Dance Company, giving the changing accents a second life as cues for dancers.',
+    reference: 'Wise Music Classical, Carl Vine, Piano Sonata · Sydney Dance Company commission',
+  },
+  {
+    title: 'Color at the piano',
+    composerIds: ['kaija-saariaho', 'toru-takemitsu', 'takashi-yoshimatsu'],
+    detail:
+      'Compare the decay of a piano chord in Saariaho’s Prelude with the exchange of colors between piano and orchestra in Yoshimatsu’s Memo Flora. Takemitsu’s attention to the space between attacks offers another way to hear both scores.',
+    reference: 'Saariaho, Prelude · Zen-On, Memo Flora · Takemitsu, Confronting Silence',
+  },
+  {
+    title: 'An elegy for Britten',
+    composerIds: ['arvo-part', 'benjamin-britten'],
+    detail:
+      'Pärt had only recently discovered Britten’s music when he learned of his death. In Cantus in Memory of Benjamin Britten, string groups descend through the same scale at different speeds while a bell marks the passing of time.',
+    reference: 'Arvo Pärt Centre, Eternity in a Glimpse. Cantus 45',
+  },
+  {
+    title: 'From a shared pulse to a harmonic cycle',
+    composerIds: ['terry-riley', 'steve-reich', 'john-adams'],
+    detail:
+      'Reich played in the first performance of Riley’s In C. A shared pulse holds its independent repetitions together. In Music for 18 Musicians, Reich organizes the ensemble around eleven chords. Adams distributes interlocking patterns between two pianos in Hallelujah Junction.',
+    reference: 'Alex Ross, Steve Reich · Reich, Music for 18 Musicians · Adams, Earbox',
+  },
+  {
+    title: 'Twenty-four studies in repetition',
+    composerIds: ['jeroen-van-veen', 'philip-glass', 'steve-reich', 'simeon-ten-holt'],
+    detail:
+      'Van Veen names Glass’s layered textures, Reich’s rhythms and ten Holt’s sound among the sources for his Minimal Preludes. Compare how the pulse survives a change of meter in the preludes with the repeated figures in Glass’s Metamorphosis.',
+    reference: 'Brilliant Classics, Jeroen van Veen, 24 Minimal Preludes, recording notes',
+  },
+  {
+    title: 'Writing together at the piano and cello',
+    composerIds: ['hania-rani', 'dobrawa-czocher', 'max-richter'],
+    detail:
+      'Rani and Czocher share the composing and arranging credits for Malasana. Compare the way piano and cello trade foreground and accompaniment with Richter’s layering of strings and keyboard in his Tiny Desk performance of On the Nature of Daylight.',
+    reference:
+      'Deutsche Grammophon, Inner Symphonies credits · NPR Music, Max Richter at the Tiny Desk',
+  },
+  {
+    title: 'Composition lessons in Santiago and Italy',
+    composerIds: [
+      'pablo-aranda',
+      'juan-lemann',
+      'cirilo-vila',
+      'juan-amenabar',
+      'andres-alcalde',
+      'franco-donatoni',
+    ],
+    detail:
+      'Aranda names Lémann, Vila, Amenábar and Alcalde among his Chilean teachers, and Donatoni among his European teachers. His piano quartet Di offers a point of entry into this network through its exchanges of repeated figures and sliding pitches.',
+    reference: 'Pablo Aranda, composer biography · Revista Musical Chilena, review of ANC 6003-2',
+  },
+  {
+    title: 'A score written in two stages',
+    composerIds: ['cirilo-vila', 'andres-alcalde', 'leni-alexander'],
+    detail:
+      'Alcalde proposed a piano part and his former teacher Vila added percussion to create Will. The same Chilean anthology pairs flute with piano in Alexander’s Paisajes-memoria. Compare which player sets the pace in each duo.',
+    reference:
+      'Revista Musical Chilena, Vila catalog O-48 and review of Música chilena del siglo XX, vol. II',
+  },
+  {
+    title: 'Solos on a Chilean anthology',
+    composerIds: [
+      'ida-vivado',
+      'juan-lemann',
+      'gabriel-matthey',
+      'juan-amenabar',
+      'leni-alexander',
+    ],
+    detail:
+      'Alongside Alexander’s flute and piano duo, the anthology isolates four instruments. Listen for the different ways Vivado’s piano, Lémann’s cello, Matthey’s clarinet and Amenábar’s violin can suggest several voices with one player.',
+    reference: 'Asociación Nacional de Compositores de Chile, ANC 6003-2, tracks 1, 3, 4, 8 and 10',
+  },
+  {
+    title: 'Rhythm in Chilean chamber music',
+    composerIds: ['luis-advis', 'eduardo-caceres', 'pablo-aranda', 'leni-alexander'],
+    detail:
+      'On the anthology that includes Alexander’s Paisajes-memoria, Advis gives a waltz to four flutes and horn. Cáceres sets contrasting rhythms against one another in Entrelunas, while Aranda uses repeating figures to hold Di together.',
+    reference: 'Revista Musical Chilena, review of Música chilena del siglo XX, vol. II',
+  },
+  {
+    title: 'Old forms in new ensembles',
+    composerIds: ['miguel-letelier', 'hernan-ramirez', 'igor-stravinsky'],
+    detail:
+      'A Chilean review hears echoes of Stravinsky’s neoclassicism in Ramírez’s brass pieces. Compare their counterpoint with the exchanges in Dumbarton Oaks and with the opening of Letelier’s Sonata for Harpsichord on the same anthology as Ramírez.',
+    reference: 'Revista Musical Chilena, review of ANC 6003-2 · Stravinsky, Dumbarton Oaks',
+  },
 ];

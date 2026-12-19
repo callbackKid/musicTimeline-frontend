@@ -21,10 +21,10 @@ import {
 import { buildGroupedComposerSections } from '../lib/groupComposers';
 import type { AcademicGrouping, AcademicViewMode, GroupedComposerSection } from './types';
 
-export const TOTAL_ACADEMIC_WORKS_COUNT = academicComposers.reduce(
-  (sum, composer) => sum + composer.works.length,
-  0
-);
+const countDistinctWorks = (composers: readonly AcademicComposer[]): number =>
+  new Set(composers.flatMap((composer) => composer.works.map((work) => work.id))).size;
+
+export const TOTAL_ACADEMIC_WORKS_COUNT = countDistinctWorks(academicComposers);
 
 const readAcademicQuery = () => {
   const params = new URLSearchParams(window.location.search);
@@ -112,7 +112,7 @@ export const useAcademicMusicState = () => {
   );
 
   const filteredWorksCount = useMemo(
-    () => filteredComposers.reduce((total, composer) => total + composer.works.length, 0),
+    () => countDistinctWorks(filteredComposers),
     [filteredComposers]
   );
 

@@ -77,10 +77,26 @@ const movements = reviewGraph(
   ACADEMIC_MOVEMENT_EDGES
 );
 const composers = ids('Composer', academicComposers);
-ids(
-  'Work',
-  academicComposers.flatMap((composer) => composer.works)
-);
+// Only the very same work object can appear in more than one dossier.
+const workOwners = new Map();
+for (const composer of academicComposers) {
+  for (const work of composer.works) {
+    const owners = workOwners.get(work) ?? [];
+    owners.push(composer.id);
+    workOwners.set(work, owners);
+  }
+}
+ids('Work', [...workOwners.keys()]);
+for (const [work, owners] of workOwners) {
+  if (work.composerIds === undefined) {
+    if (owners.length > 1) {
+      report(work.id, 'repeated work without joint credits');
+    }
+    continue;
+  }
+  references(work.id, work.composerIds, new Set(owners));
+  references(work.id, owners, new Set(work.composerIds));
+}
 for (const connection of academicConnections) {
   references(connection.title, connection.composerIds, composers);
 }

@@ -444,6 +444,19 @@ export const academicMovements: readonly AcademicMovement[] = [
     accentBorder: 'var(--genre-funk-border)',
   },
   {
+    id: 'chilean-concert-music',
+    name: 'Chilean Concert Music',
+    period: '1960s–1990s',
+    startYear: 1960,
+    endYear: 1999,
+    era: 'late-20th-contemporary',
+    characteristics:
+      'A Santiago network of composers, teachers and performers cultivated different approaches to chamber music. The Asociación Nacional de Compositores anthology places solo instrumental experiments alongside dances, counterpoint and collaborative scores.',
+    accentColor: 'var(--genre-bebop)',
+    accentSoftBg: 'var(--genre-bebop-bg)',
+    accentBorder: 'var(--genre-bebop-border)',
+  },
+  {
     id: 'postwar-soviet-modernism',
     name: 'Postwar Soviet Modernism',
     period: 'Mainly the 1960s–1980s',
