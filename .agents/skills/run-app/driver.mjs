@@ -78,6 +78,25 @@ async function checkAccessibility(page, theme, name) {
 // "Genre" matches exactly; "/Genre/" is a regular expression.
 const nameMatcher = (name) => (/^\/.*\/$/.test(name) ? new RegExp(name.slice(1, -1)) : name);
 
+// On phones the sidebar makes the archive inert. Keep the desktop filters visible.
+const setSidebar = async (page, action) => {
+  const sidebar = page.locator('aside[aria-label="Archive navigation and filters"]');
+  if (action === 'open') {
+    if ((await sidebar.getAttribute('aria-hidden')) === 'true') {
+      await page.getByRole('button', { name: 'Show sidebar and filters' }).click();
+    }
+    await page.locator('aside[aria-hidden="false"] [role="tab"][aria-selected="true"]').waitFor();
+    return;
+  }
+  if (action !== 'dismiss') {
+    throw new Error('Use sidebar open or sidebar dismiss');
+  }
+  if ((await sidebar.getAttribute('aria-modal')) === 'true') {
+    await sidebar.getByRole('button', { name: 'Close filters' }).click();
+    await page.locator('aside[aria-hidden="true"]').waitFor({ state: 'attached' });
+  }
+};
+
 for (const theme of options.themes.split(',')) {
   const context = await browser.newContext({
     viewport: { width: Number(options.width), height: 844 },
@@ -113,6 +132,8 @@ for (const theme of options.themes.split(',')) {
       if (command === 'nav') {
         await page.goto(BASE_URL + rest);
         await page.locator('h1').first().waitFor();
+      } else if (command === 'sidebar') {
+        await setSidebar(page, rest);
       } else if (command === 'click' || command === 'hover') {
         const [role, ...nameWords] = words;
         const element = page
@@ -143,6 +164,10 @@ for (const theme of options.themes.split(',')) {
         await page.getByText(rest).first().waitFor();
       } else if (command === 'wait-for') {
         await page.locator(rest).first().waitFor();
+      } else if (command === 'wait-hidden') {
+        await page.locator(rest).first().waitFor({ state: 'hidden' });
+      } else if (command === 'wait-path') {
+        await page.waitForURL((url) => url.pathname === rest);
       } else if (command === 'shot') {
         const path = join(options.out, `${rest}-${theme}.png`);
         await page.screenshot({ path, fullPage: true });

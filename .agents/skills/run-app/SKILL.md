@@ -29,8 +29,13 @@ until curl -sf -o /dev/null http://localhost:5173/; do sleep 1; done
 
 ```bash
 node .agents/skills/run-app/driver.mjs <<'EOF'
-shot timeline-default
-click button Genre
+wait-for [aria-label="Chronological axis"]
+shot academic-default
+nav /?tab=jazz&country=japan&group=genre
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-text YEAR →
 shot timeline-swimlane-genre
 EOF
 ```
@@ -39,19 +44,25 @@ Check desktop width too with `--width 1280`:
 
 ```bash
 node .agents/skills/run-app/driver.mjs --width 1280 <<'EOF'
-shot timeline-desktop
+nav /?tab=jazz&country=america
+wait-for [aria-label="American jazz chronological axis"]
+shot american-jazz-desktop
 EOF
 ```
 
 3. **Look at the screenshots** with the Read tool. Paths are printed (`$TMPDIR/musictimeline-shots/<name>-<theme>.png`). The last line is `OK: …` or the list of problems; the exit code is 1 when there were any.
 
-4. Stop the server: `lsof -ti:5173 -sTCP:LISTEN | xargs kill`
+4. Stop only the server process started for this request.
 
 ### Steps
 
 | Step                              | Does                                                                            |
 | --------------------------------- | ------------------------------------------------------------------------------- |
 | `nav <path>`                      | Navigates to a path relative to `BASE_URL` (usually `/`)                        |
+| `sidebar open`                    | Opens the filters if collapsed and waits for the selected tab                   |
+| `sidebar dismiss`                 | Closes modal filters on phones and keeps desktop filters visible                |
+| `wait-hidden <selector>`          | Waits for the first match to disappear or become hidden                         |
+| `wait-path <path>`                | Waits for an exact URL pathname, ignoring query parameters                      |
 | `click <role> <name>`             | Clicks by accessible role and exact name; `/regex/` for a partial name          |
 | `click-text <text>`               | Clicks the element with exactly this text                                       |
 | `hover <role> <name>`             | Rests the pointer on an element long enough for `TooltipLayer` to appear        |
@@ -72,4 +83,4 @@ Lines starting with `#` are skipped. A line `---` ends a block: when a step fail
 - `fill needs: fill <selector> @<index> <text>`: the index was written without `@` (`0` instead of `@0`).
 - `step "click …" failed: locator.click: Timeout`: the name or role doesn't match, or the button is disabled.
 - `Cannot find module 'playwright-core'`: run the Setup line. Another location: `PLAYWRIGHT_DIR=<folder> node …`.
-- Port 5173 busy: `lsof -ti:5173 -sTCP:LISTEN | xargs kill`, then start again (or use `--port 5174` and `BASE_URL=http://localhost:5174`).
+- If port 5173 is busy, use `--port 5174` and `BASE_URL=http://localhost:5174`.

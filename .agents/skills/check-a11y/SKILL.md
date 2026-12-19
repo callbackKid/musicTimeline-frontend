@@ -3,7 +3,7 @@ name: check-a11y
 description: Check accessibility (a11y) of the Music Timeline UI — every timeline view, filter state, and the detail drawer — with axe-core in a real browser in light and dark theme, plus a review of the code against the Accessibility rules in CODE_STYLE.md. Use when asked to check accessibility, a11y, contrast, screen reader support, labels or keyboard use, or before shipping a UI change.
 ---
 
-Two halves: **axe-core** finds what a machine can see on the rendered page (missing labels and names, broken ARIA, colour contrast, heading order); a **code review** covers what it can't (whether a label makes sense, keyboard flow, status messages). Both run on the driver of the `run-app` skill. All paths are relative to the repo root.
+Use section 2 for static review. The owner runs the browser scenarios unless they explicitly delegate execution. All paths are relative to the repository root.
 
 ## Setup (once per machine)
 
@@ -17,7 +17,11 @@ npm install --prefix ~/.cache/musictimeline-playwright --no-save --silent playwr
 
 Start the dev server as in the `run-app` skill (`yarn dev --port 5173 --strictPort` as a background task, then wait for `curl -sf http://localhost:5173/`).
 
-**All views** — chronological timeline, swimlanes, empty filter state, and detail drawer in light and dark themes at 390 px:
+The [scenario file](all-pages.steps) starts each block with its own URL. Run both widths in both themes. A failed step skips the rest of its block. Compare completed scan names with the `a11y` lines before reporting coverage.
+
+- Academic Music includes both zoom axes, movement and composer expansion, timeline and card views, shared work URLs, invalid paths, the composer dossier and empty filters.
+- American Jazz includes switching archives, selecting multiple styles, expanding a musician, inspecting a recording and resetting a failed search.
+- Japanese Jazz includes the genre graph, album drawer, editing and rejecting an invalid recording link, both chronological layouts, all four swimlane types, reversed year bounds and an older shared URL.
 
 ```bash
 node .agents/skills/run-app/driver.mjs < .agents/skills/check-a11y/all-pages.steps > "$TMPDIR/a11y-report.txt"
@@ -35,8 +39,9 @@ grep -E 'kinds of violation|failed' "$TMPDIR/a11y-report-desktop.txt" | sort -u
 
 ```bash
 node .agents/skills/run-app/driver.mjs <<'EOF'
-click button Genre
-a11y swimlane-genre
+nav /?tab=jazz&country=america
+wait-for [aria-label="American jazz chronological axis"]
+a11y american-branches
 EOF
 ```
 
@@ -55,6 +60,9 @@ Read the changed components against `CODE_STYLE.md`, section Accessibility, and 
 - **Live updates**: empty-state and filter summaries use `role="status"` or `aria-live="polite"`; errors use `role="alert"`.
 - **Motion** respects `prefers-reduced-motion`.
 
+- **Archive navigation** exposes the active tab and region. On mobile, verify modal focus containment, focus return and inert background content. Inspect keyboard access to off-screen graph nodes and the selected work after a deep link.
+- **Link editor** exposes its field labels and validation error. Check that dismissing the popover keeps the drawer open and that closing the drawer returns focus to its trigger.
+
 ## Reporting
 
 Group findings by rule, most severe first, with the view, theme, and selector; say which are in the changed code and which were already there. Fix contrast through the colour variables in `src/app/styles.css` (both `:root` and `:root[data-theme='dark']`), not per element.
@@ -66,4 +74,4 @@ List here any violation left on purpose, with the reason, so later sweeps don't 
 ## Gotchas
 
 - Contrast is measured on the rendered colours, so the same element can pass in one theme and fail in the other: always run both light and dark.
-- Stop the dev server when finished: `lsof -ti:5173 -sTCP:LISTEN | xargs kill`.
+- Stop only the dev server process started for this review.

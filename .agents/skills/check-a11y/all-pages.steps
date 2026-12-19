@@ -1,18 +1,173 @@
-# Main views and interactive states of Music Timeline, for: node .agents/skills/run-app/driver.mjs < this file
-a11y timeline-chronological
-click-text Genre
-a11y timeline-swimlane-genre
-click-text Instrument
-a11y timeline-swimlane-instrument
-click-text Label
-a11y timeline-swimlane-label
-click-text Artist
-a11y timeline-swimlane-artist
-click-text Year
-a11y timeline-year-return
+# Run with the Music Timeline driver at 390 and 1280 px in both themes.
+# Each block starts from its own URL so a failure cannot change the next scenario.
+nav /
+wait-for [aria-label="Chronological axis"]
+a11y academic-branches
+click button Zoom in timeline
+click button Zoom in timeline vertically
+wait-for [aria-label^="Timeline vertical zoom 125%"]
+a11y academic-zoom
+click button /Timeline horizontal zoom .*reset/
+click button /Timeline vertical zoom .*reset/
+click button /^Postwar Avant-Garde \(/
+click button /^Helmut Lachenmann/
+wait-for button[aria-label^="Helmut Lachenmann — Souvenir"]
+a11y academic-expanded
 ---
-# Empty filter state
-fill input[type="search"] @0 zzz_no_matching_album_zzz
-wait-text NO MATCHING RELEASES
-a11y timeline-empty-state
+nav /academic/postwar-avant-garde/helmut-lachenmann/lachenmann-souvenir
+wait-for [aria-label="Copy link to Souvenir"]
+a11y academic-work-permalink
+click link Pression
+wait-path /academic/postwar-avant-garde/helmut-lachenmann/lachenmann-pression
+press Escape
+wait-path /
+wait-hidden [aria-label="Close composer dossier"]
+wait-for button[aria-label^="Helmut Lachenmann — Souvenir"]
+a11y academic-return-to-graph
+---
+nav /academic/postwar-avant-garde/helmut-lachenmann/missing-work
+wait-text That piece or composer wasn’t found
+a11y academic-invalid-work
+---
+nav /?academic-view=timeline&academic-country=Germany&academic-movement=postwar-avant-garde
+wait-for button[aria-label^="Helmut Lachenmann — Souvenir"]
+a11y academic-filtered-timeline
+---
+nav /?academic-view=composers&academic-group=movement-country&academic-q=Lachenmann
+wait-for [aria-label="Inspect Helmut Lachenmann"]
+a11y academic-composer-cards
+click button Inspect Helmut Lachenmann
+wait-for [aria-label="Close composer dossier"]
+a11y academic-composer-dossier
+---
+nav /
+sidebar open
+wait-for #academic-search
+a11y academic-filters
+fill #academic-search @0 zzz_no_matching_composer_zzz
+sidebar dismiss
+wait-text NO MATCHING COMPOSERS
+a11y academic-empty
 click button Reset all criteria
+wait-for [aria-label="Chronological axis"]
+---
+# Use actual archive and region controls as well as direct URLs.
+nav /
+sidebar open
+click tab /^Jazz/
+click tab /^America/
+wait-for [aria-label="Filter by American jazz styles"]
+click button Bebop
+click button Hard Bop
+wait-text Styles (2)
+a11y american-style-filters
+sidebar dismiss
+wait-for [aria-label="American jazz chronological axis"]
+a11y american-filtered-graph
+---
+nav /?tab=jazz&country=america
+wait-for [aria-label="American jazz chronological axis"]
+a11y american-branches
+click button Zoom in timeline
+click button /^Archaic Jazz \(/
+click button /^Scott Joplin/
+wait-for button[aria-label^="Scott Joplin — Maple Leaf Rag"]
+a11y american-expanded
+click button /^Scott Joplin — Maple Leaf Rag/
+wait-text American Jazz Dossier
+a11y american-recording-drawer
+press Escape
+wait-hidden [role="dialog"]
+---
+nav /?tab=jazz&country=america
+sidebar open
+fill input[aria-label="Search American jazz musicians and recordings"] @0 zzz_no_matching_musician_zzz
+sidebar dismiss
+wait-text NO MATCHING MUSICIANS
+a11y american-empty
+click button Reset all criteria
+wait-for [aria-label="American jazz chronological axis"]
+---
+nav /?tab=jazz&country=japan
+wait-for [aria-label="Japanese jazz chronological axis"]
+a11y japanese-branches
+click button Zoom in timeline
+click button /^Hard Bop \(/
+click button /^Ryo Fukui/
+wait-for button[aria-label^="Ryo Fukui — Scenery"]
+a11y japanese-expanded
+click button /^Ryo Fukui — Scenery/
+wait-for [aria-label="Close details"]
+a11y japanese-album-drawer
+click button Edit links
+wait-text YouTube video URL
+a11y recording-link-editor
+fill input[id^="yt-"]:visible @0 https://example.com/invalid
+click button Save links
+wait-for [role="alert"]
+a11y recording-link-error
+click button Cancel
+wait-hidden input[id^="yt-"]
+click button Close details
+wait-hidden [aria-label="Close details"]
+---
+nav /?tab=jazz&country=japan
+sidebar open
+wait-for #timeline-search
+a11y japanese-filters
+fill #timeline-search @0 zzz_no_matching_album_zzz
+sidebar dismiss
+wait-text NO MATCHING RELEASES
+a11y japanese-empty
+click button Reset all criteria
+wait-for [aria-label="Japanese jazz chronological axis"]
+---
+nav /?tab=jazz&country=japan
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-for [aria-label="Jump to year on timeline"]
+a11y timeline-chronological
+---
+nav /?tab=jazz&country=japan&layout=vertical
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-for [aria-label="Jump to year on timeline"]
+a11y timeline-vertical
+---
+nav /?tab=jazz&country=japan&group=genre
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-text YEAR →
+a11y timeline-swimlane-genre
+---
+nav /?tab=jazz&country=japan&group=instrument
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-text YEAR →
+a11y timeline-swimlane-instrument
+---
+nav /?tab=jazz&country=japan&group=label
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-text YEAR →
+a11y timeline-swimlane-label
+---
+nav /?tab=jazz&country=japan&group=artist
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-text YEAR →
+a11y timeline-swimlane-artist
+---
+# A legacy shared link without a tab and with reversed year bounds.
+nav /?from=1977&to=1976&artist=ryo-fukui
+sidebar open
+click button Timeline
+sidebar dismiss
+wait-for [aria-label="1976 releases"]
+a11y timeline-legacy-filter-link
