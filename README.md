@@ -6,6 +6,12 @@ Use the Node version in `.nvmrc` and Yarn Classic. Run `yarn dev` for the local 
 
 `yarn perf:budget` builds in memory. It counts the gzipped JavaScript and CSS for a fresh visit to each archive, including the shell and each shared import once. It excludes fonts, HTML and subsequent navigation. The initial limits in [archiveBudget.mjs](build-tools/archiveBudget.mjs) allow roughly 5–10% growth over the split build. Review new static imports before increasing a limit.
 
+## Dependency audit
+
+The [dependency audit](.github/workflows/dependency-audit.yml) runs on pull requests, pushes to `main` and Mondays at 06:17 UTC. You can also start it manually in GitHub Actions. It installs the locked versions with package scripts disabled, then runs `yarn audit` with Yarn Classic.
+
+Run `yarn audit` locally to review advisories. If the job fails, check whether the log lists affected packages or reports an installation or registry error. [Dependabot](.github/dependabot.yml) proposes dependency updates separately.
+
 ## Agent setup
 
 The project skills live in `.agents/skills/`. Use `code-review` for a diff, `security-review` for frontend security and `global-audit` for a broader report.
