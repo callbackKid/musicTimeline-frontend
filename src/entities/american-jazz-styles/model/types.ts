@@ -76,6 +76,7 @@ export type AmericanJazzMusician = {
   id: string;
   name: string;
   born: number;
+  isEnsemble?: boolean;
   died: number | null;
   instruments: string[];
   primaryStyleId: AmericanJazzStyleId;

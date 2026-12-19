@@ -19,8 +19,12 @@ type AmericanJazzDetailDrawerProps = {
   onFilterByStyle: (styleId: AmericanJazzStyleId) => void;
 };
 
-const formatLifespan = (born: number, died: number | null): string =>
-  died !== null ? `${born}–${died}` : `b. ${born}`;
+const formatLifespan = ({ born, died, isEnsemble }: AmericanJazzMusician): string => {
+  if (died !== null) {
+    return `${born}–${died}`;
+  }
+  return `${isEnsemble === true ? 'Formed' : 'b.'} ${born}`;
+};
 
 const buildSearchUrl = (base: string, query: string): string =>
   `${base}${encodeURIComponent(query)}`;
@@ -39,7 +43,7 @@ const AmericanJazzDetailDrawer = ({
             {musician.name}
           </Text>
           <Text variant="mono" className={styles.meta}>
-            {formatLifespan(musician.born, musician.died)} · {musician.instruments.join(', ')}
+            {formatLifespan(musician)} · {musician.instruments.join(', ')}
           </Text>
         </div>
 
@@ -100,6 +104,11 @@ const AmericanJazzDetailDrawer = ({
                 <div className={styles.recordingMeta}>
                   {recording.label} · {getAmericanJazzStyleById(recording.styleId).name}
                 </div>
+                {recording.note !== undefined && (
+                  <Text variant="secondary" paragraph>
+                    {recording.note}
+                  </Text>
+                )}
                 <div className={styles.recordingLinks}>
                   <a
                     href={youtubeHref}

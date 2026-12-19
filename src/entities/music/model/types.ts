@@ -11,6 +11,7 @@ export type Album = {
   readonly legacyKey?: string;
   title: string;
   creditedAs?: string;
+  note?: string;
   year: number;
   genres: Genre[];
   label: string;
@@ -21,6 +22,7 @@ export type Artist = {
   id: string;
   artistName: string;
   born: number;
+  isEnsemble?: boolean;
   died: number | null;
   nationality: string;
   schoolOrMovement: string;

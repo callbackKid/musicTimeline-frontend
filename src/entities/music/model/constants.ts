@@ -2,7 +2,7 @@ import type { Genre, Instrument } from './types';
 
 export const MIN_YEAR = 1955;
 
-export const MAX_YEAR = 1981;
+export const MAX_YEAR = 1986;
 
 export const ALL_YEARS: number[] = Array.from(
   { length: MAX_YEAR - MIN_YEAR + 1 },
@@ -35,6 +35,7 @@ export const ALL_INSTRUMENTS = [
   'guitar',
   'shakuhachi',
   'flute',
+  'clarinet',
 ] as const;
 
 export const GENRE_META: Record<
@@ -116,4 +117,5 @@ export const INSTRUMENT_LABELS: Record<Instrument, string> = {
   guitar: 'Guitar',
   shakuhachi: 'Shakuhachi',
   flute: 'Flute',
+  clarinet: 'Clarinet',
 };

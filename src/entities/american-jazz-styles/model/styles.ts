@@ -294,7 +294,7 @@ export const americanJazzStyles: readonly AmericanJazzStyle[] = [
     name: 'Jazz Today',
     period: 'Since the late 1970s',
     startYear: 1978,
-    endYear: 2005,
+    endYear: 2026,
     description:
       'Contemporary pluralism spanning neotraditional acoustic mastery, downtown avant-garde eclecticism, and modern lyricism—Wynton Marsalis, Pat Metheny, John Zorn, and Brad Mehldau.',
     accentColor: 'var(--genre-spiritual)',

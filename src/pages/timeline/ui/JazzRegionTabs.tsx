@@ -11,8 +11,8 @@ type JazzRegionTabsProps = {
 };
 
 const REGION_ITEMS: ReadonlyArray<{ id: JazzRegion; label: string; period: string }> = [
-  { id: 'japan', label: 'Japan', period: '1955–1981' },
-  { id: 'america', label: 'America', period: '1895–2005' },
+  { id: 'japan', label: 'Japan', period: '1955–1986' },
+  { id: 'america', label: 'America', period: '1895–2026' },
 ];
 
 const JazzRegionTabs = ({ region, onRegionChange }: JazzRegionTabsProps) => (

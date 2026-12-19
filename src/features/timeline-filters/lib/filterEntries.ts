@@ -57,6 +57,7 @@ export const filterAlbumEntries = (
       const haystack = [
         album.title,
         album.creditedAs ?? '',
+        album.note ?? '',
         album.label,
         String(album.year),
         ...album.genres,
@@ -218,8 +219,9 @@ export const buildSwimlanes = (
 
       return Array.from(byArtist.values())
         .map(({ artist, list }) => {
+          const startLabel = artist.isEnsemble === true ? 'est.' : 'b.';
           const lifespan =
-            artist.died !== null ? `${artist.born}–${artist.died}` : `b. ${artist.born}`;
+            artist.died !== null ? `${artist.born}–${artist.died}` : `${startLabel} ${artist.born}`;
           const instrumentsText = artist.instruments
             .map((instrument) => INSTRUMENT_LABELS[instrument])
             .join(', ');

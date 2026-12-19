@@ -65,7 +65,9 @@ const DetailDrawer = ({
 
   let lifespan = '';
   if (artist !== null) {
-    lifespan = artist.died !== null ? `${artist.born} – ${artist.died}` : `Born ${artist.born}`;
+    const startLabel = artist.isEnsemble === true ? 'Formed' : 'Born';
+    lifespan =
+      artist.died !== null ? `${artist.born} – ${artist.died}` : `${startLabel} ${artist.born}`;
   }
   const obiStyle = { '--obi-accent': accent.color };
 
@@ -123,6 +125,11 @@ const DetailDrawer = ({
                 <Text variant="body" paragraph className={styles.obiCredit}>
                   {selectedEntry.album.creditedAs ?? artist.artistName}
                 </Text>
+                {selectedEntry.album.note !== undefined && (
+                  <Text variant="body" paragraph className={styles.obiCredit}>
+                    {selectedEntry.album.note}
+                  </Text>
+                )}
                 <Flex wrap="wrap" gap={6} className={styles.obiGenres}>
                   {selectedEntry.album.genres.map((genre) => (
                     <AppButton

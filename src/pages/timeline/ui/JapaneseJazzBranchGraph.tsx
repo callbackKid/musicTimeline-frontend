@@ -133,7 +133,7 @@ const JapaneseJazzBranchGraph = ({
         className={styles.graphToolbar}
       >
         <Text variant="muted" className={styles.graphHint}>
-          Japanese Jazz (1955–1981) · Click a genre node to branch artists · Click an artist to
+          Japanese Jazz (1955–1986) · Click a genre node to branch artists · Click an artist to
           branch albums · Click an album to inspect
         </Text>
         <Flex align="center" gap={10}>

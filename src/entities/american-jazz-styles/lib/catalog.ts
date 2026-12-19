@@ -62,6 +62,7 @@ export const filterAmericanJazzMusicians = (
             )) &&
           (recording.title.toLowerCase().includes(query) ||
             recording.label.toLowerCase().includes(query) ||
+            recording.note?.toLowerCase().includes(query) === true ||
             String(recording.year).includes(query))
       );
       if (!matchesProfile && !matchesRecording) {
