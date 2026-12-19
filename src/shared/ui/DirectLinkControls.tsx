@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import {
   type CustomLinkEntry,
+  getDirectLink,
   saveCustomLinks,
   useCustomLink,
   validateDirectLink,
@@ -27,8 +28,8 @@ type DirectLinkControlsProps = {
 const DirectLinkControls = ({
   itemKey,
   itemLabel,
-  catalogYoutubeUrl,
-  catalogSpotifyUrl,
+  catalogYoutubeUrl: rawCatalogYoutubeUrl,
+  catalogSpotifyUrl: rawCatalogSpotifyUrl,
   searchQuery,
   tone = 'surface',
   compact = false,
@@ -39,10 +40,12 @@ const DirectLinkControls = ({
   const [spotifyDraft, setSpotifyDraft] = useState('');
   const [errorText, setErrorText] = useState<string | null>(null);
 
+  const catalogYoutubeUrl = getDirectLink(rawCatalogYoutubeUrl, 'youtube');
+  const catalogSpotifyUrl = getDirectLink(rawCatalogSpotifyUrl, 'spotify');
   const effectiveYoutube = custom?.youtubeUrl ?? catalogYoutubeUrl;
   const effectiveSpotify = custom?.spotifyUrl ?? catalogSpotifyUrl;
-  const hasYoutube = effectiveYoutube !== undefined && effectiveYoutube.length > 0;
-  const hasSpotify = effectiveSpotify !== undefined && effectiveSpotify.length > 0;
+  const hasYoutube = effectiveYoutube !== undefined;
+  const hasSpotify = effectiveSpotify !== undefined;
   const encodedQuery = searchQuery !== undefined ? encodeURIComponent(searchQuery.trim()) : '';
   const youtubeSearchHref =
     encodedQuery !== ''

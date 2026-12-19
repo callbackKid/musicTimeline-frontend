@@ -5,6 +5,7 @@ import {
   type AmericanJazzStyleId,
   getAmericanJazzStyleById,
 } from '@/entities/american-jazz-styles';
+import { getDirectLink } from '@/shared/lib/customLinks';
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
 import { IconSpotify, IconYoutube } from '@/shared/ui/icons';
@@ -74,10 +75,11 @@ const AmericanJazzDetailDrawer = ({
             const isHighlighted = highlightedRecordingId === recording.id;
             const query = `${musician.name} ${recording.title}`;
             const youtubeHref =
-              recording.youtubeUrl ??
+              getDirectLink(recording.youtubeUrl, 'youtube') ??
               buildSearchUrl('https://www.youtube.com/results?search_query=', query);
             const spotifyHref =
-              recording.spotifyUrl ?? buildSearchUrl('https://open.spotify.com/search/', query);
+              getDirectLink(recording.spotifyUrl, 'spotify') ??
+              buildSearchUrl('https://open.spotify.com/search/', query);
 
             return (
               <div

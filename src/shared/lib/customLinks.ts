@@ -23,31 +23,46 @@ const YOUTUBE_HOSTS = new Set([
 
 const SPOTIFY_HOSTS = new Set(['open.spotify.com', 'play.spotify.com']);
 
-const isValidDirectUrl = (raw: string, service: LinkService): boolean => {
+const isYoutubeRecording = (url: URL): boolean => {
+  const identifier = /^[\w-]+$/;
+  if (url.hostname === 'youtu.be') {
+    return /^\/[\w-]+\/?$/.test(url.pathname);
+  }
+  if (url.pathname === '/watch') {
+    return identifier.test(url.searchParams.get('v') ?? '');
+  }
+  if (url.pathname === '/playlist') {
+    return identifier.test(url.searchParams.get('list') ?? '');
+  }
+  return /^\/(?:shorts|embed|live|v)\/[\w-]+\/?$/.test(url.pathname);
+};
+
+export const getDirectLink = (raw: unknown, service: LinkService): string | undefined => {
+  if (typeof raw !== 'string' || raw.trim().length === 0) {
+    return undefined;
+  }
   try {
     const parsed = new URL(raw.trim());
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-      return false;
+    if (
+      (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') ||
+      parsed.username !== '' ||
+      parsed.password !== '' ||
+      parsed.port !== ''
+    ) {
+      return undefined;
     }
-    const host = parsed.hostname.toLowerCase();
+    parsed.protocol = 'https:';
     if (service === 'youtube') {
-      if (!YOUTUBE_HOSTS.has(host)) {
-        return false;
-      }
-      if (parsed.pathname.startsWith('/results')) {
-        return false;
-      }
-      return parsed.pathname.length > 1 || parsed.searchParams.has('v');
+      return YOUTUBE_HOSTS.has(parsed.hostname) && isYoutubeRecording(parsed)
+        ? parsed.href
+        : undefined;
     }
-    if (!SPOTIFY_HOSTS.has(host)) {
-      return false;
-    }
-    if (parsed.pathname.startsWith('/search')) {
-      return false;
-    }
-    return /^\/(intl-[a-z-]+\/)?(track|album|playlist|episode)\/[A-Za-z0-9]+/.test(parsed.pathname);
+    const recordingPath = /^\/(intl-[a-z-]+\/)?(track|album|playlist|episode)\/[A-Za-z0-9]+\/?$/;
+    return SPOTIFY_HOSTS.has(parsed.hostname) && recordingPath.test(parsed.pathname)
+      ? parsed.href
+      : undefined;
   } catch {
-    return false;
+    return undefined;
   }
 };
 
@@ -59,7 +74,8 @@ export const validateDirectLink = (
   if (trimmed.length === 0) {
     return { ok: true, url: '' };
   }
-  if (!isValidDirectUrl(trimmed, service)) {
+  const url = getDirectLink(trimmed, service);
+  if (url === undefined) {
     return {
       ok: false,
       error:
@@ -68,11 +84,24 @@ export const validateDirectLink = (
           : 'Paste a direct Spotify album or track link (open.spotify.com/album/… or /track/…), not a search URL.',
     };
   }
-  return { ok: true, url: trimmed };
+  return { ok: true, url };
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const normalizeLinks = (value: Record<string, unknown>): CustomLinkEntry => {
+  const entry: CustomLinkEntry = {};
+  const youtubeUrl = getDirectLink(value.youtubeUrl, 'youtube');
+  const spotifyUrl = getDirectLink(value.spotifyUrl, 'spotify');
+  if (youtubeUrl !== undefined) {
+    entry.youtubeUrl = youtubeUrl;
+  }
+  if (spotifyUrl !== undefined) {
+    entry.spotifyUrl = spotifyUrl;
+  }
+  return entry;
+};
 
 const parseStoredLinks = (): CustomLinksMap => {
   const raw = load(STORAGE_KEY);
@@ -84,23 +113,17 @@ const parseStoredLinks = (): CustomLinksMap => {
     if (!isRecord(parsed)) {
       return {};
     }
-    const validated: CustomLinksMap = {};
+    const validated = new Map<string, CustomLinkEntry>();
     for (const [key, value] of Object.entries(parsed)) {
       if (!isRecord(value)) {
         continue;
       }
-      const entry: CustomLinkEntry = {};
-      if (typeof value.youtubeUrl === 'string' && isValidDirectUrl(value.youtubeUrl, 'youtube')) {
-        entry.youtubeUrl = value.youtubeUrl.trim();
-      }
-      if (typeof value.spotifyUrl === 'string' && isValidDirectUrl(value.spotifyUrl, 'spotify')) {
-        entry.spotifyUrl = value.spotifyUrl.trim();
-      }
+      const entry = normalizeLinks(value);
       if (entry.youtubeUrl !== undefined || entry.spotifyUrl !== undefined) {
-        validated[key] = entry;
+        validated.set(key, entry);
       }
     }
-    return validated;
+    return Object.fromEntries(validated);
   } catch {
     return {};
   }
@@ -183,13 +206,7 @@ export const useCustomLink = (itemKey: string): CustomLinkEntry | undefined => {
 
 export const saveCustomLinks = (itemKey: string, next: CustomLinkEntry): void => {
   const nextEntries = readLatestEntries();
-  const entry: CustomLinkEntry = {};
-  if (next.youtubeUrl !== undefined && next.youtubeUrl.length > 0) {
-    entry.youtubeUrl = next.youtubeUrl;
-  }
-  if (next.spotifyUrl !== undefined && next.spotifyUrl.length > 0) {
-    entry.spotifyUrl = next.spotifyUrl;
-  }
+  const entry = normalizeLinks(next);
   if (entry.youtubeUrl === undefined && entry.spotifyUrl === undefined) {
     nextEntries.delete(itemKey);
     pendingEntries.set(itemKey, undefined);
