@@ -12,6 +12,10 @@ The project skills live in `.agents/skills/`. Use `code-review` for a diff, `sec
 
 Codex reads [hooks.json](.codex/hooks.json). Review the commands and shared scripts before trusting the hooks in Codex. The hooks use Bash, Git, jq, realpath and the project's local tools. They provide a session briefing, flag common unsafe commands and private paths, format patched files and typecheck pending TypeScript changes at the end of a turn. Shell edits do not trigger the patch formatter. These checks are best effort and depend on the client's tool events.
 
+## Hosting
+
+[vercel.json](vercel.json) reserves `/assets/` for content-hashed Vite output with a one-year immutable cache. Keep files with stable names out of that directory. The root, HTML entry, Academic deep links and theme bootstrap require revalidation. The content security policy disallows form submissions, framing and base URL overrides. Review these settings before adding forms, embeds or external resources.
+
 ## Sharing Academic pieces
 
 Open a piece to get a direct URL, or choose **Copy link** next to its title in the composer dossier. For example:
