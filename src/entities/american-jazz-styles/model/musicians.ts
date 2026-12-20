@@ -1142,6 +1142,7 @@ export const americanJazzMusicians: readonly AmericanJazzMusician[] = [
         styleId: 'hard-bop',
         relatedStyleIds: ['cool'],
         label: 'Columbia',
+        youtubeUrl: 'https://www.youtube.com/watch?v=j9QXpfvgSVk',
       },
       {
         id: 'miles-davis-e-s-p',
