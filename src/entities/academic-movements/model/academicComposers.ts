@@ -11,6 +11,7 @@ const MALASANA: AcademicWork = {
   reference: 'Deutsche Grammophon, Inner Symphonies, recording credits',
   youtubeUrl: 'https://www.youtube.com/watch?v=bOqtesgLQQo',
   composerIds: ['hania-rani', 'dobrawa-czocher'],
+  spotifyUrl: 'https://open.spotify.com/track/2tJBG2m6K5jUKxzyTZm9Z7',
 };
 
 const WILL: AcademicWork = {
@@ -970,6 +971,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Film score',
         note: 'Written for René Clair’s film Entr’acte, projected during the ballet Relâche.',
         reference: 'Nyman, Experimental Music, ill. 10',
+        youtubeUrl: 'https://www.youtube.com/watch?v=_TVg8HBS9dQ',
+        spotifyUrl: 'https://open.spotify.com/track/3Wn6imVj0tSAPpblmkaxkS',
       },
     ],
   },
@@ -1280,6 +1283,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Concerto',
         note: 'The three movements bring twelve-tone writing to the virtuoso concerto.',
         youtubeUrl: 'https://www.youtube.com/watch?v=OGU36-4AFHI',
+        spotifyUrl: 'https://open.spotify.com/album/0YHrFLfeGjkhEhYSCimYdB',
       },
       {
         id: 'schoenberg-piano-concerto-op-42',
@@ -1385,6 +1389,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'String quartet',
         note: 'Dedicated to Gabriel Fauré. Opening material returns across the four movements.',
         youtubeUrl: 'https://www.youtube.com/watch?v=plATXmJAWe8',
+        spotifyUrl: 'https://open.spotify.com/album/5UY1j3c459LX5z5V5XXb5a',
       },
       {
         id: 'ravel-miroirs',
@@ -1418,6 +1423,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano trio',
         note: 'The Pantoum and Passacaille place two different kinds of patterned repetition side by side.',
         youtubeUrl: 'https://www.youtube.com/watch?v=CKAwByyYoCw',
+        spotifyUrl: 'https://open.spotify.com/album/5UY1j3c459LX5z5V5XXb5a',
       },
     ],
   },
@@ -1504,6 +1510,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         relatedMovementIds: ['american-ultramodernism'],
         leadInstrument: 'Orchestra',
         genre: 'Orchestral music',
+        youtubeUrl: 'https://www.youtube.com/watch?v=9VMOyDhxwfM',
+        spotifyUrl: 'https://open.spotify.com/album/3YgOhivkkEwOE6qQkuCTxE',
       },
     ],
   },
@@ -1617,6 +1625,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'String quartet',
         note: 'A scherzo in Bulgarian rhythm occupies the center of the five-movement arch.',
         youtubeUrl: 'https://www.youtube.com/watch?v=qhozDfXwPFE&t=712s',
+        spotifyUrl: 'https://open.spotify.com/album/169WqlvJtgWoCjVE280f3W',
       },
       {
         id: 'bartok-music-for-strings',
@@ -1806,6 +1815,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'impressionism',
         leadInstrument: 'Violin and piano',
         note: 'Three shimmering tone poems for violin and piano exploring harmonic iridescence and extended string color.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=3Vy3_dILBKc',
+        spotifyUrl: 'https://open.spotify.com/album/7HIxgUKHVkUIpPiZYKVoFl',
       },
       {
         id: 'szymanowski-symphony-3',
@@ -1815,6 +1826,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         relatedMovementIds: ['impressionism'],
         leadInstrument: 'Tenor, choir and orchestra',
         note: 'Ecstatic orchestral-choral setting of Rumi’s mystic poetry.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=kx4xVLX8KIo',
+        spotifyUrl: 'https://open.spotify.com/album/0ESOnqQxjzdDHYpcLg5Kbn',
       },
     ],
   },
@@ -2380,6 +2393,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Toccata',
         note: 'A repeated D sets the keyboard’s percussive mechanism in motion.',
         youtubeUrl: 'https://www.youtube.com/watch?v=6nHgw2cJ__0&t=4519s',
+        spotifyUrl: 'https://open.spotify.com/track/30dhXq2qx5SzIN1NS0vTyu',
       },
       {
         id: 'prokofiev-piano-concerto-2',
@@ -2411,6 +2425,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano sonata',
         note: 'From Old Notebooks reworks material from the composer’s student years.',
         youtubeUrl: 'https://www.youtube.com/watch?v=6nHgw2cJ__0',
+        spotifyUrl: 'https://open.spotify.com/album/099tNhMYcdJOL3qLWfFp5U',
       },
       {
         id: 'prokofiev-violin-concerto-1',
@@ -2422,6 +2437,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Concerto',
         note: 'A fast scherzo stands between two more lyrical outer movements.',
         youtubeUrl: 'https://www.youtube.com/watch?v=1q1rvthjLDo',
+        spotifyUrl: 'https://open.spotify.com/album/4uVjcf43nQ6yjiQS9UdTpe',
       },
       {
         id: 'prokofiev-string-quartet-1',
@@ -2440,6 +2456,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         leadInstrument: 'Two violins',
         genre: 'Sonata',
         youtubeUrl: 'https://www.youtube.com/watch?v=q0bVRGEwUcI',
+        spotifyUrl: 'https://open.spotify.com/album/4uVjcf43nQ6yjiQS9UdTpe',
       },
       {
         id: 'prokofiev-violin-concerto-2',
@@ -2460,6 +2477,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano sonata',
         note: 'First of the three War Sonatas.',
         youtubeUrl: 'https://www.youtube.com/watch?v=jTk7lP9ScVI',
+        spotifyUrl: 'https://open.spotify.com/album/1LLX32eZc7KXFbA9aTGpxF',
       },
       {
         id: 'prokofiev-string-quartet-2',
@@ -2480,6 +2498,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano sonata',
         note: 'The middle War Sonata closes with a Precipitato in seven.',
         youtubeUrl: 'https://www.youtube.com/watch?v=6nHgw2cJ__0&t=1196s',
+        spotifyUrl: 'https://open.spotify.com/album/1LLX32eZc7KXFbA9aTGpxF',
       },
       {
         id: 'prokofiev-piano-sonata-8',
@@ -2491,6 +2510,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano sonata',
         note: 'The broad opening Andante dolce sets the last War Sonata apart from the two preceding works.',
         youtubeUrl: 'https://www.youtube.com/watch?v=6nHgw2cJ__0&t=2544s',
+        spotifyUrl: 'https://open.spotify.com/album/1LLX32eZc7KXFbA9aTGpxF',
       },
       {
         id: 'prokofiev-violin-sonata-1',
@@ -2544,7 +2564,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1923,
         movementId: 'jazz-in-classical-music',
         leadInstrument: 'Alto saxophone and chamber orchestra',
-        youtubeUrl: 'https://www.youtube.com/watch?v=PeXgEURsf-E',
+        youtubeUrl: 'https://www.youtube.com/watch?v=zvwQuYI_D9Q',
+        spotifyUrl: 'https://open.spotify.com/track/23yLuUMWv0iig4fHvNQswk',
       },
     ],
   },
@@ -2570,6 +2591,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         relatedMovementIds: ['neoclassicism'],
         leadInstrument: 'String quartet',
         note: 'Compact three-movement quartet dedicated to Arthur Rubinstein.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=_a5ms8L_BuY',
+        spotifyUrl: 'https://open.spotify.com/album/4u1dQzSSyDYJcYhcKJUJjS',
       },
       {
         id: 'tailleferre-harp-concertino',
@@ -2577,6 +2600,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1927,
         movementId: 'neoclassicism',
         leadInstrument: 'Harp and orchestra',
+        youtubeUrl: 'https://www.youtube.com/watch?v=Lb7bs3rciJA',
+        spotifyUrl: 'https://open.spotify.com/album/1LOvfN6YIaBbEL9kchCRzI',
       },
     ],
   },
@@ -2796,6 +2821,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         relatedMovementIds: ['microtonal-music'],
         note: 'Quarter-tone symphony for four pianos (composed 1929–1930, revised 1936).',
         youtubeUrl: 'https://www.youtube.com/watch?v=eAS5hWrZBjE',
+        spotifyUrl: 'https://open.spotify.com/album/0C4JiNimKmDt4Ve24CE5xb',
       },
       {
         id: 'wyschnegradsky-24-preludes',
@@ -2804,6 +2830,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'early-soviet-avant-garde',
         leadInstrument: 'Two pianos tuned a quarter tone apart',
         relatedMovementIds: ['microtonal-music'],
+        youtubeUrl:
+          'https://www.youtube.com/playlist?list=OLAK5uy_k2nbynilfoJaAfVQIgpX18m5dAbbqmMHE',
+        spotifyUrl: 'https://open.spotify.com/album/3PcqvLYSXskmMh89UcjumS',
       },
     ],
   },
@@ -3284,6 +3313,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'early-soviet-avant-garde',
         leadInstrument: 'Piano',
         youtubeUrl: 'https://www.youtube.com/watch?v=sAnG-WuIOV0',
+        spotifyUrl: 'https://open.spotify.com/album/1Y0hK3RQvEZEOjdDzOj7zb',
       },
       {
         id: 'mosolov-iron-foundry',
@@ -3473,6 +3503,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'early-modernism',
         relatedMovementIds: ['american-ultramodernism'],
         leadInstrument: 'String quartet',
+        youtubeUrl: 'https://www.youtube.com/watch?v=6T77P549-gM',
+        spotifyUrl: 'https://open.spotify.com/album/1XszNRJlA7YksqzgvZexS9',
       },
     ],
   },
@@ -3699,6 +3731,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'String quartet',
         note: 'Minute inflections of pitch and timbre animate sustained string sounds.',
         reference: 'Griffiths, Modern Music and After, ex. 31',
+        youtubeUrl: 'https://www.youtube.com/watch?v=QSHSBwUqP-Y',
+        spotifyUrl: 'https://open.spotify.com/track/1MR0sJhPGIOvVXoUr7mdLt',
       },
     ],
   },
@@ -3778,6 +3812,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Symphony',
         note: 'A passacaglia follows the relentless third movement.',
         youtubeUrl: 'https://www.youtube.com/watch?v=9CaXNxh8msw',
+        spotifyUrl: 'https://open.spotify.com/album/1tSP1gvyGlTaNcrxHTRwsK',
       },
       {
         id: 'shostakovich-quartet-2',
@@ -4317,6 +4352,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Written for Mstislav Rostropovich. The soloist’s repeated D meets abrupt brass interruptions.',
         reference: 'Witold Lutosławski Society, Catalogue raisonné',
         youtubeUrl: 'https://www.youtube.com/watch?v=_7bZRfrA0qQ',
+        spotifyUrl: 'https://open.spotify.com/album/0OjJXYYiPj2rTQEM1F5zzZ',
       },
       {
         id: 'lutoslawski-subito',
@@ -4327,6 +4363,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Duo',
         note: 'Short, sharply contrasting episodes test the violinist’s ability to change character in an instant.',
         youtubeUrl: 'https://www.youtube.com/watch?v=g-nffPBfl-U',
+        spotifyUrl: 'https://open.spotify.com/track/5Aql86M7g4CiSQJoOw4ok4',
       },
     ],
   },
@@ -4412,6 +4449,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Solo piano',
         note: 'Griffiths illustrates the first of the three pieces.',
         reference: 'Griffiths, Modern Music and After, ex. 15',
+        youtubeUrl: 'https://www.youtube.com/watch?v=mU9lw9uM_pE',
+        spotifyUrl: 'https://open.spotify.com/track/7re58lS07cPrSRPX7SyuoO',
       },
       {
         id: 'babbitt-philomel',
@@ -4728,6 +4767,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Solo piano',
         note: 'Branching lines stretch the pianist’s reach. The Xenakis catalogue dates composition and premiere to 1973. Griffiths lists 1974.',
         reference: 'Griffiths, Modern Music and After, ex. 46',
+        youtubeUrl: 'https://www.youtube.com/watch?v=BgW9_FH5sgw',
+        spotifyUrl: 'https://open.spotify.com/track/4RTZkGL9uDwKKytxIIGJK9',
       },
       {
         id: 'xenakis-tetora',
@@ -4834,6 +4875,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano duo',
         note: 'Griffiths illustrates Bewegung, the third piece. The second explicitly names Reich, Riley, and Chopin.',
         reference: 'Griffiths, Modern Music and After, ex. 52',
+        youtubeUrl: 'https://www.youtube.com/watch?v=PHRdz2YOGBw',
+        spotifyUrl: 'https://open.spotify.com/album/3aOdn7pTzuuXC4AXDaE955',
       },
       {
         id: 'ligeti-piano-etude-no-1-desordre',
@@ -6017,6 +6060,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'postwar-soviet-modernism',
         leadInstrument: 'Two bassoons',
         youtubeUrl: 'https://www.youtube.com/watch?v=eUJAnf8Lzoo',
+        spotifyUrl: 'https://open.spotify.com/track/1ZLr8a5DDS6KZUbbLnELM2',
       },
       {
         id: 'gubaidulina-offertorium',
@@ -6153,6 +6197,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         relatedMovementIds: ['soundscape-and-deep-listening'],
         leadInstrument: 'Speaking voice and tape recorders',
         note: 'Repeatedly re-recorded spoken text dissolves into the resonant frequencies of the room.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=fAxHlLK3Oyk',
+        spotifyUrl: 'https://open.spotify.com/track/5PREBbtubEl2QeOR0VxJVg',
       },
     ],
   },
@@ -6175,6 +6221,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1965,
         movementId: 'live-electronics-and-acousmatic',
         leadInstrument: 'Live electronics and tape delay',
+        youtubeUrl: 'https://www.youtube.com/watch?v=2Y_TyjMMbpc',
+        spotifyUrl: 'https://open.spotify.com/track/3sqvayIhGIvWcYG6G1pf8m',
       },
       {
         id: 'oliveros-deep-listening',
@@ -6308,6 +6356,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         leadInstrument: 'Orchestra',
         note: '“Tansman Episodes” — short score 2006; completed and orchestrated by Mikołaj Górecki (premiered 2014).',
         youtubeUrl: 'https://www.youtube.com/watch?v=p6D3-GRtP0M',
+        spotifyUrl: 'https://open.spotify.com/album/0r4GFRfqrmiLUGsNYKCbfH',
       },
     ],
   },
@@ -6655,6 +6704,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'The 1977 original leaves the instrumentation open. The linked quartet version dates from 1985, revised in 1989.',
         reference: 'Arvo Pärt Centre, Works',
         youtubeUrl: 'https://www.youtube.com/watch?v=qhozDfXwPFE',
+        spotifyUrl: 'https://open.spotify.com/track/4o1PhNLa4VODZHjW587Cdv',
       },
       {
         id: 'part-cantus',
@@ -6852,6 +6902,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Tape delay turns the soloist’s phrases into a virtual ensemble on the second side of A Rainbow in Curved Air.',
         reference: 'Terry Riley, List of Works & Timings',
         youtubeUrl: 'https://www.youtube.com/watch?v=TsvzYH_PtKU',
+        spotifyUrl: 'https://open.spotify.com/track/6fD1B6kBhP55xoQ7Hkocp9',
       },
       {
         id: 'riley-rainbow-in-curved-air',
@@ -6864,6 +6915,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Riley layers keyboard improvisations through overdubbing.',
         reference: 'Terry Riley, List of Works & Timings',
         youtubeUrl: 'https://www.youtube.com/watch?v=e4IJPA_22rw',
+        spotifyUrl: 'https://open.spotify.com/track/5LoOvEPLbNBSRjWoKj7snC',
       },
     ],
   },
@@ -6988,6 +7040,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Process music',
         note: 'Identical patterns slip out of alignment in a version for four violins or for violin and recording.',
         reference: 'Griffiths, Modern Music and After, ex. 49',
+        youtubeUrl: 'https://www.youtube.com/watch?v=JrDxwZDha_Q',
+        spotifyUrl: 'https://open.spotify.com/track/3tqZttOluIa6VaZP7Qb3am',
       },
       {
         id: 'reich-pendulum-music',
@@ -7036,6 +7090,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Eleven chords frame the piece. Breath lengths regulate swells over a continuous pulse.',
         reference: 'Steve Reich, Music for 18 Musicians, composer’s notes',
         youtubeUrl: 'https://www.youtube.com/watch?v=8FbtizsvfwM',
+        spotifyUrl: 'https://open.spotify.com/album/536QTsVznT8vli2Pv8PQ2T',
       },
       {
         id: 'reich-different-trains',
@@ -7203,9 +7258,9 @@ export const academicComposers: readonly AcademicComposer[] = [
         dateLabel: '1981 (rel. 1982)',
         movementId: 'minimalism',
         leadInstrument: 'Piano and mixed ensemble, varying by movement',
-        note: 'Six-movement cycle composed in 1981 and released in 1982; Spotify link plays I. Opening.',
+        note: 'Six-movement cycle composed in 1981 and released in 1982.',
         youtubeUrl: 'https://www.youtube.com/watch?v=6Stu7h7Qup8',
-        spotifyUrl: 'https://open.spotify.com/track/4HDjZl3r54QDC73Y8CZPsd',
+        spotifyUrl: 'https://open.spotify.com/album/7rTb657aZjNqWdgqzejixq',
       },
       {
         id: 'glass-violin-concerto-1',
@@ -7246,6 +7301,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Four unaccompanied violin pieces introduce the four orchestral movements.',
         reference: 'Philip Glass, Works, Violin Concerto No. 2',
         youtubeUrl: 'https://www.youtube.com/watch?v=7sN3r4GoW3Y',
+        spotifyUrl: 'https://open.spotify.com/album/6jsl3zULf1KrQeC1XGgato',
       },
     ],
   },
@@ -7428,6 +7484,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         leadInstrument: 'Electronic sound on tape',
         note: 'Synthesized at Bell Labs, the work includes sounds that seem to descend in pitch continuously.',
         youtubeUrl: 'https://www.youtube.com/watch?v=i9jlDTvdiQc',
+        spotifyUrl: 'https://open.spotify.com/track/1t8NUH5z8koiwTzO6fQfCz',
       },
     ],
   },
@@ -8009,6 +8066,8 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Chamber music',
         note: 'For seven players, later incorporated into Les Espaces acoustiques. IRCAM dates the work to 1974. Griffiths lists 1976.',
         reference: 'Griffiths, Modern Music and After, ex. 78',
+        youtubeUrl: 'https://www.youtube.com/watch?v=zRlhJ9TkFVo',
+        spotifyUrl: 'https://open.spotify.com/track/1W1YJvq4RknHvFyIjcmqhl',
       },
       {
         id: 'grisey-partiels',
@@ -8111,6 +8170,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'The gates mark switches between Lydian and Phrygian modes.',
         reference: 'John Adams, Earbox, Phrygian Gates and China Gates',
         youtubeUrl: 'https://www.youtube.com/watch?v=-7r8XV1bylY',
+        spotifyUrl: 'https://open.spotify.com/track/2DwXvdkQ8BrXrIwNnivHtv',
       },
       {
         id: 'adams-shaker-loops',
@@ -8144,6 +8204,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'The pianists echo fragments of the rhythm of “hallelujah” at shifting distances. The premiere followed in 1998.',
         reference: 'IRCAM, Hallelujah Junction · Boosey & Hawkes, 1998 premiere',
         youtubeUrl: 'https://www.youtube.com/watch?v=lBv-Onv0_Gs',
+        spotifyUrl: 'https://open.spotify.com/album/7yyQA0TRSP73B6QqX6FA99',
       },
     ],
   },
@@ -8494,10 +8555,10 @@ export const academicComposers: readonly AcademicComposer[] = [
         movementId: 'spectral-music',
         leadInstrument: 'Violin and orchestra (or chamber ensemble)',
         genre: 'Violin concerto',
-        note: 'Two-movement violin concerto (1994 orchestral version; 1997 chamber version); Spotify link plays movement I.',
+        note: 'Two-movement violin concerto (1994 orchestral version; 1997 chamber version).',
         reference: 'Griffiths, Modern Music and After, ex. 85',
         youtubeUrl: 'https://www.youtube.com/watch?v=nfPUvwsvSEk',
-        spotifyUrl: 'https://open.spotify.com/track/5hRaAs0kzoswmJtYU9vUUr',
+        spotifyUrl: 'https://open.spotify.com/playlist/3Jp7DM6Xz9cofnckfV3x4R',
       },
       {
         id: 'saariaho-prelude',
@@ -8509,6 +8570,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         note: 'Listen for how the decay of one sonority colors the attack of the next.',
         reference: 'Kaija Saariaho, Works, Prelude',
         youtubeUrl: 'https://www.youtube.com/watch?v=5n3sF0fapD8',
+        spotifyUrl: 'https://open.spotify.com/track/0bittXQnqeehad0pNgfZ99',
       },
     ],
   },
@@ -9060,6 +9122,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Album track',
         note: 'From The Blue Notebooks. The linked Tiny Desk performance adds keyboard.',
         youtubeUrl: 'https://www.youtube.com/watch?v=oNLDJp83YAQ',
+        spotifyUrl: 'https://open.spotify.com/track/56oReVXIfUO9xkX7pHmEU0',
       },
       {
         id: 'richter-vladimirs-blues',
@@ -9070,6 +9133,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano miniature',
         note: 'From The Blue Notebooks.',
         youtubeUrl: 'https://www.youtube.com/watch?v=NZuc3_kSRk4',
+        spotifyUrl: 'https://open.spotify.com/track/6a7vpKrVXdAyMItaQI9ZYS',
       },
       {
         id: 'richter-infra-5',
@@ -9080,6 +9144,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Ballet movement',
         note: 'From the ballet Infra for Wayne McGregor. The album followed in 2010.',
         youtubeUrl: 'https://www.youtube.com/watch?v=nfjw_jS1kJQ',
+        spotifyUrl: 'https://open.spotify.com/track/5wbCDqGuTpHsxIqIpoQCDf',
       },
       {
         id: 'richter-spring-1',
@@ -9090,6 +9155,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Album movement',
         note: 'From Recomposed by Max Richter: Vivaldi, The Four Seasons. Daniel Hope plays the solo violin part on the original recording.',
         youtubeUrl: 'https://www.youtube.com/watch?v=XOx528b0FII',
+        spotifyUrl: 'https://open.spotify.com/track/4gmhjAsvL6c7se2PBh7dHw',
       },
       {
         id: 'richter-return-2',
@@ -9100,6 +9166,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Album movement',
         note: 'From Sleep, an overnight work built around extended cycles of repetition.',
         youtubeUrl: 'https://www.youtube.com/watch?v=5-IxkvaXlzE',
+        spotifyUrl: 'https://open.spotify.com/album/0JLN7JryQ2T7lBEYIrSQF1',
       },
     ],
   },
