@@ -17,3 +17,7 @@
   - `src/features/timeline-filters/lib/filterEntries.ts` (`filterAlbumEntries`, `countActiveFilters`, `getVisibleYears`, `groupEntriesByYear`, `buildSwimlanes`).
   - `src/features/timeline-filters/lib/urlState.ts` (`parseTimelineUrlState`, `serializeTimelineUrlState` — invalid/unknown params, inverted year bounds, round-trip stability).
   - `src/shared/lib/storage.ts` (corrupted JSON, unavailable storage fallback).
+
+## Test management (TestRail)
+
+- [ ] Try TestRail with manual cases for artist search, genre filters, album links and theme switching. Run the cases, record the results and review the report. Decide whether to import automated results from GitHub Actions.
