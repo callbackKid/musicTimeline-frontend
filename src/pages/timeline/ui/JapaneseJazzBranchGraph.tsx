@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import type { Genre, TimelineAlbumEntry } from '@/entities/music';
 import { joinClasses } from '@/shared/lib/joinClasses';
+import { useIsMobileViewport } from '@/shared/lib/useIsMobileViewport';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
@@ -25,12 +26,16 @@ type JapaneseJazzBranchGraphProps = {
   onSelectArtist: (artistId: string) => void;
 };
 
+const JAPAN_GRAPH_MOBILE_LABEL_WIDTH = 116;
+
 const JapaneseJazzBranchGraph = ({
   filteredEntries,
   onSelectEntry,
   onSelectArtist,
 }: JapaneseJazzBranchGraphProps) => {
   const edgeClipPrefix = useId();
+  const isMobile = useIsMobileViewport();
+  const labelWidth = isMobile ? JAPAN_GRAPH_MOBILE_LABEL_WIDTH : JAPAN_GRAPH_LABEL_WIDTH;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [expandedGenres, setExpandedGenres] = useState<ReadonlySet<Genre>>(() => new Set());
   const [expandedArtistKeys, setExpandedArtistKeys] = useState<ReadonlySet<string>>(
@@ -62,13 +67,10 @@ const JapaneseJazzBranchGraph = ({
     minZoom: 0.25,
     maxZoom: 6,
     step: 0.25,
-    stickyLeftWidth: JAPAN_GRAPH_LABEL_WIDTH,
+    stickyLeftWidth: labelWidth,
   });
 
-  const baseTrackWidthPx = Math.max(
-    JAPAN_GRAPH_BASE_TRACK_WIDTH,
-    scrollerWidth - JAPAN_GRAPH_LABEL_WIDTH
-  );
+  const baseTrackWidthPx = Math.max(JAPAN_GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
 
   const layout = useMemo(
     () =>
@@ -159,7 +161,7 @@ const JapaneseJazzBranchGraph = ({
         <div
           className={styles.graphBoard}
           style={{
-            width: `${JAPAN_GRAPH_LABEL_WIDTH + layout.trackWidthPx}px`,
+            width: `${labelWidth + layout.trackWidthPx}px`,
             height: `${layout.totalHeight}px`,
           }}
         >

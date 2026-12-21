@@ -39,6 +39,7 @@ type CriteriaBarProps = {
   allMovements: string[];
   allEntries: TimelineAlbumEntry[];
   releaseCount: number;
+  showTimelineLayoutControls?: boolean;
 };
 
 const CriteriaBar = ({
@@ -56,6 +57,7 @@ const CriteriaBar = ({
   allMovements,
   allEntries,
   releaseCount,
+  showTimelineLayoutControls = true,
 }: CriteriaBarProps) => {
   const [activeTab, setActiveTab] = useState<FilterTab>('genre');
   const activeFilterCount = countActiveFilters(filters, MIN_YEAR, MAX_YEAR);
@@ -118,43 +120,49 @@ const CriteriaBar = ({
         </Flex>
 
         <Flex vertical gap={12} className={styles.sectionBlock}>
-          <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
-          {groupBy === 'chronological' && (
-            <Flex vertical gap={5}>
-              <Text variant="label">Direction</Text>
-              <Segmented<LayoutOrientation>
-                aria-label="Timeline layout orientation"
-                block
-                size="small"
-                value={orientation}
-                onChange={onOrientationChange}
-                options={[
-                  {
-                    value: 'horizontal',
-                    label: (
-                      <Text variant="inherit" data-tooltip="Horizontal year-by-year track">
-                        Horizontal
-                      </Text>
-                    ),
-                  },
-                  {
-                    value: 'vertical',
-                    label: (
-                      <Text variant="inherit" data-tooltip="Vertical editorial list">
-                        Vertical
-                      </Text>
-                    ),
-                  },
-                ]}
-              />
-            </Flex>
+          {showTimelineLayoutControls && (
+            <>
+              <TimelineLanesControl groupBy={groupBy} onGroupByChange={onGroupByChange} />
+              {groupBy === 'chronological' && (
+                <Flex vertical gap={5}>
+                  <Text variant="label">Direction</Text>
+                  <Segmented<LayoutOrientation>
+                    aria-label="Timeline layout orientation"
+                    block
+                    size="small"
+                    value={orientation}
+                    onChange={onOrientationChange}
+                    options={[
+                      {
+                        value: 'horizontal',
+                        label: (
+                          <Text variant="inherit" data-tooltip="Horizontal year-by-year track">
+                            Horizontal
+                          </Text>
+                        ),
+                      },
+                      {
+                        value: 'vertical',
+                        label: (
+                          <Text variant="inherit" data-tooltip="Vertical editorial list">
+                            Vertical
+                          </Text>
+                        ),
+                      },
+                    ]}
+                  />
+                </Flex>
+              )}
+            </>
           )}
           <YearRangeControl
             yearStart={filters.yearStart}
             yearEnd={filters.yearEnd}
             onRangeChange={handleYearRangeChange}
           />
-          <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
+          {showTimelineLayoutControls && (
+            <CardDetailsControl cardFields={cardFields} onCardFieldsChange={onCardFieldsChange} />
+          )}
         </Flex>
 
         <FilterByRow

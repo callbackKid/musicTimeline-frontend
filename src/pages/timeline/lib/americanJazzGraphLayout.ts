@@ -18,6 +18,7 @@ import {
 } from '@/shared/lib/branchEdgeRouting';
 
 export const JAZZ_GRAPH_LABEL_WIDTH = 176;
+export const JAZZ_GRAPH_MOBILE_LABEL_WIDTH = 116;
 export const JAZZ_GRAPH_BASE_TRACK_WIDTH = 1280;
 
 const GRAPH_START_YEAR = 1890;

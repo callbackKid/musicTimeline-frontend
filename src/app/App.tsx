@@ -9,7 +9,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 
 import { TimelinePage } from '@/pages/timeline';
@@ -17,6 +16,7 @@ import { ACADEMIC_PERIOD } from '@/shared/lib/academicPeriod';
 import { isAcademicDetailPath, TIMELINE_QUERY_KEYS } from '@/shared/lib/archivePaths';
 import { load, save } from '@/shared/lib/storage';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
+import { isMobileViewport, useIsMobileViewport } from '@/shared/lib/useIsMobileViewport';
 import { AppButton, Text, TooltipLayer } from '@/shared/ui';
 import {
   IconDarkTheme,
@@ -37,16 +37,7 @@ import ErrorBoundary from './ErrorBoundary';
 import styles from './App.module.css';
 
 const SIDEBAR_STORAGE_KEY = 'music-timeline:sidebar-open';
-const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
 const ACADEMIC_QUERY_PREFIX = 'academic-';
-
-const isMobileViewport = (): boolean => window.matchMedia(MOBILE_MEDIA_QUERY).matches;
-
-const subscribeToViewport = (listener: () => void): (() => void) => {
-  const query = window.matchMedia(MOBILE_MEDIA_QUERY);
-  query.addEventListener('change', listener);
-  return () => query.removeEventListener('change', listener);
-};
 
 const AcademicMusicPage = lazy(async () => {
   const { AcademicMusicPage } = await import('@/pages/academic-music');
@@ -115,7 +106,7 @@ const App = () => {
   const theme = useTheme();
   const sidebarId = useId();
   const sidebarToggleRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
-  const isMobile = useSyncExternalStore(subscribeToViewport, isMobileViewport);
+  const isMobile = useIsMobileViewport();
   const [activeTab, setActiveTab] = useState<ArchiveTab>(() => readInitialTab());
   const lastAcademicPath = useRef('/');
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([activeTab]));

@@ -379,3 +379,18 @@
   font-style: italic;
   color: var(--ink-primary);
 }
+
+@media (max-width: 760px) {
+  .laneColumn {
+    width: 116px;
+  }
+
+  .laneLabelCell {
+    padding: 28px 6px 8px;
+  }
+
+  .lanePill {
+    padding: 4px 6px;
+    font-size: 9px;
+  }
+}

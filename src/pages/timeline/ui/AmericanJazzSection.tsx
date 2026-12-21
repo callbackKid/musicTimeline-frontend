@@ -59,11 +59,11 @@ const AmericanJazzSection = ({ filtersContainer, headerContainer }: AmericanJazz
 
       {headerContainer !== null &&
         createPortal(
-          <Flex align="baseline" gap={10}>
-            <Text variant="title" level={2} className={styles.americaHeaderTitle}>
+          <Flex align="baseline" gap={10} className={styles.jazzHeaderGroup}>
+            <Text variant="title" level={2} className={styles.jazzHeaderTitle}>
               American Jazz Timeline
             </Text>
-            <Text variant="mono" className={styles.americaHeaderPeriod}>
+            <Text variant="mono" className={styles.jazzHeaderPeriod}>
               1895–2026
             </Text>
           </Flex>,

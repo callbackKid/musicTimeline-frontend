@@ -30,9 +30,11 @@ const WorldJazzSection = ({ filtersContainer, headerContainer }: WorldJazzSectio
     <>
       {headerContainer !== null &&
         createPortal(
-          <Text variant="title" level={2} className={timelineStyles.americaHeaderTitle}>
-            Musicians by country
-          </Text>,
+          <div className={timelineStyles.jazzHeaderGroup}>
+            <Text variant="title" level={2} className={timelineStyles.jazzHeaderTitle}>
+              Musicians by country
+            </Text>
+          </div>,
           headerContainer
         )}
       {filtersContainer !== null &&

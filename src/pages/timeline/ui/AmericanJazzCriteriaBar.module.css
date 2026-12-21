@@ -35,7 +35,9 @@
   text-align: start;
 }
 
-.pills .pillActive {
+.pills .pillActive,
+.pills .pillActive:hover,
+.pills .pillActive:focus-visible {
   background: var(--accent-indigo);
   border-color: var(--accent-indigo);
   color: var(--ink-on-accent);

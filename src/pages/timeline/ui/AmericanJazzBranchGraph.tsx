@@ -7,6 +7,7 @@ import type {
   AmericanJazzStyleId,
 } from '@/entities/american-jazz-styles';
 import { joinClasses } from '@/shared/lib/joinClasses';
+import { useIsMobileViewport } from '@/shared/lib/useIsMobileViewport';
 import { useTimelineZoom } from '@/shared/lib/useTimelineZoom';
 import { AppButton, Text, TimelineZoomControls } from '@/shared/ui';
 
@@ -18,6 +19,7 @@ import {
   getJazzGraphYearX,
   JAZZ_GRAPH_BASE_TRACK_WIDTH,
   JAZZ_GRAPH_LABEL_WIDTH,
+  JAZZ_GRAPH_MOBILE_LABEL_WIDTH,
 } from '../lib/americanJazzGraphLayout';
 import AmericanJazzBranchNodes from './AmericanJazzBranchNodes';
 
@@ -35,6 +37,7 @@ const AmericanJazzBranchGraph = ({
   onSelectMusician,
 }: AmericanJazzBranchGraphProps) => {
   const edgeClipPrefix = useId();
+  const labelWidth = useIsMobileViewport() ? JAZZ_GRAPH_MOBILE_LABEL_WIDTH : JAZZ_GRAPH_LABEL_WIDTH;
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [expandedStyleIds, setExpandedStyleIds] = useState<ReadonlySet<AmericanJazzStyleId>>(
     () => new Set()
@@ -68,13 +71,10 @@ const AmericanJazzBranchGraph = ({
     minZoom: 0.25,
     maxZoom: 6,
     step: 0.25,
-    stickyLeftWidth: JAZZ_GRAPH_LABEL_WIDTH,
+    stickyLeftWidth: labelWidth,
   });
 
-  const baseTrackWidthPx = Math.max(
-    JAZZ_GRAPH_BASE_TRACK_WIDTH,
-    scrollerWidth - JAZZ_GRAPH_LABEL_WIDTH
-  );
+  const baseTrackWidthPx = Math.max(JAZZ_GRAPH_BASE_TRACK_WIDTH, scrollerWidth - labelWidth);
 
   const layout = useMemo(
     () =>
@@ -173,7 +173,7 @@ const AmericanJazzBranchGraph = ({
         <div
           className={styles.graphBoard}
           style={{
-            width: `${JAZZ_GRAPH_LABEL_WIDTH + layout.trackWidthPx}px`,
+            width: `${labelWidth + layout.trackWidthPx}px`,
             height: `${layout.totalHeight}px`,
           }}
         >

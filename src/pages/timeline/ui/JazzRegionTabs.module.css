@@ -15,7 +15,9 @@
   padding: 6px 4px;
 }
 
-.regionTabs .regionBtnActive {
+.regionTabs .regionBtnActive,
+.regionTabs .regionBtnActive:hover,
+.regionTabs .regionBtnActive:focus-visible {
   background: var(--accent-indigo-soft);
   border-color: var(--accent-indigo);
   color: var(--accent-indigo);

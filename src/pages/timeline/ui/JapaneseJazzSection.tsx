@@ -178,6 +178,7 @@ const JapaneseJazzSection = ({ filtersContainer, headerContainer }: JapaneseJazz
               allMovements={allMovements}
               allEntries={allEntries}
               releaseCount={filteredEntries.length}
+              showTimelineLayoutControls={viewMode === 'timeline'}
             />
           </>,
           filtersContainer
@@ -185,11 +186,11 @@ const JapaneseJazzSection = ({ filtersContainer, headerContainer }: JapaneseJazz
       {headerContainer !== null &&
         viewMode === 'graph' &&
         createPortal(
-          <Flex align="baseline" gap={10}>
-            <Text variant="title" level={2} className={styles.americaHeaderTitle}>
+          <Flex align="baseline" gap={10} className={styles.jazzHeaderGroup}>
+            <Text variant="title" level={2} className={styles.jazzHeaderTitle}>
               Japanese Jazz Timeline
             </Text>
-            <Text variant="mono" className={styles.americaHeaderPeriod}>
+            <Text variant="mono" className={styles.jazzHeaderPeriod}>
               1955–2018
             </Text>
           </Flex>,

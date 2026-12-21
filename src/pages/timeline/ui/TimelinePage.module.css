@@ -11,7 +11,13 @@
   min-height: 460px;
 }
 
-.americaHeaderTitle {
+.jazzHeaderGroup {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.jazzHeaderGroup .jazzHeaderTitle {
   margin: 0;
   font-family: var(--font-sans);
   font-size: clamp(13.5px, 1.3vw, 16px);
@@ -19,13 +25,18 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.americaHeaderPeriod {
+.jazzHeaderPeriod {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 500;
   color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .viewToggle {
@@ -45,7 +56,9 @@
   text-transform: uppercase;
 }
 
-.viewToggle .viewToggleBtnActive {
+.viewToggle .viewToggleBtnActive,
+.viewToggle .viewToggleBtnActive:hover,
+.viewToggle .viewToggleBtnActive:focus-visible {
   background: var(--accent-indigo-soft);
   border-color: var(--accent-indigo);
   color: var(--accent-indigo);
