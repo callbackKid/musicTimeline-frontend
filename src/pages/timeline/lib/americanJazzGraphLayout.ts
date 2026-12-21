@@ -252,8 +252,8 @@ export const computeAmericanJazzGraphLayout = (options: {
       lastXByRow[row] = placementX;
 
       const styleMusicians = (musiciansByStyle.get(style.id) ?? []).slice().sort((a, b) => {
-        const yearA = getRecordingsForStyle(a, style.id)[0]?.year ?? a.born;
-        const yearB = getRecordingsForStyle(b, style.id)[0]?.year ?? b.born;
+        const yearA = getRecordingsForStyle(a, style.id)[0]?.year ?? a.born ?? style.startYear;
+        const yearB = getRecordingsForStyle(b, style.id)[0]?.year ?? b.born ?? style.startYear;
         return yearA !== yearB ? yearA - yearB : a.name.localeCompare(b.name);
       });
       const isExpanded = expandedStyleIds.has(style.id) && styleMusicians.length > 0;
@@ -278,7 +278,7 @@ export const computeAmericanJazzGraphLayout = (options: {
         for (const musician of item.musicians) {
           const musicianKey = `${item.style.id}:${musician.id}`;
           const recordings = getRecordingsForStyle(musician, item.style.id);
-          const earliestYear = recordings[0]?.year ?? musician.born;
+          const earliestYear = recordings[0]?.year ?? musician.born ?? item.style.startYear;
           const musicianX = getJazzGraphYearX(earliestYear, trackWidthPx, endYear);
           const musicianY = nextExpansionY + Math.round(MUSICIAN_ROW_HEIGHT / 2);
           nextExpansionY += MUSICIAN_ROW_HEIGHT;

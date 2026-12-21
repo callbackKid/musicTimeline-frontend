@@ -1,5 +1,3 @@
-import { Input } from 'antd';
-
 import type { AmericanJazzStyle, AmericanJazzStyleId } from '@/entities/american-jazz-styles';
 import { joinClasses } from '@/shared/lib/joinClasses';
 import { AppButton, Text } from '@/shared/ui';
@@ -37,17 +35,18 @@ const AmericanJazzCriteriaBar = ({
       <Text variant="label" className={styles.sectionLabel}>
         Search
       </Text>
-      <Input
-        allowClear
-        size="small"
-        value={search}
-        prefix={<IconSearch />}
-        placeholder="Musician, recording, label, year…"
-        aria-label="Search American jazz musicians and recordings"
-        onChange={(event) => {
-          onSearchChange(event.target.value);
-        }}
-      />
+      <div className={styles.search}>
+        <IconSearch />
+        <input
+          type="search"
+          value={search}
+          placeholder="Musician, recording, label, year…"
+          aria-label="Search American jazz musicians and recordings"
+          onChange={(event) => {
+            onSearchChange(event.target.value);
+          }}
+        />
+      </div>
     </div>
 
     <div className={styles.section}>

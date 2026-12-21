@@ -139,7 +139,7 @@ const ActiveCriteriaStrip = ({
         <Tag
           closable
           className={styles.activeChip ?? ''}
-          data-tooltip="Reset year range to 1955–1986"
+          data-tooltip="Reset year range to 1955–2018"
           onClose={() =>
             onFiltersChange((previous) => ({
               ...previous,

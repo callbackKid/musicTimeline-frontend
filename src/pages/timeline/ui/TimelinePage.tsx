@@ -9,8 +9,11 @@ import JazzRegionTabs, { type JazzRegion } from './JazzRegionTabs';
 
 import styles from './TimelinePage.module.css';
 
-const AmericanJazzSection = lazy(() => import('./AmericanJazzSection'));
-const JapaneseJazzSection = lazy(() => import('./JapaneseJazzSection'));
+const JAZZ_SECTIONS = {
+  america: lazy(() => import('./AmericanJazzSection')),
+  japan: lazy(() => import('./JapaneseJazzSection')),
+  world: lazy(() => import('./WorldJazzSection')),
+};
 
 type TimelinePageProps = {
   isActive: boolean;
@@ -20,13 +23,13 @@ type TimelinePageProps = {
 
 const readInitialJazzRegion = (): JazzRegion => {
   const country = new URLSearchParams(window.location.search).get('country');
-  return country === 'america' ? 'america' : 'japan';
+  return country === 'america' || country === 'world' ? country : 'japan';
 };
 
 const TimelinePage = ({ isActive, filtersContainer, headerContainer }: TimelinePageProps) => {
   const [region, setRegion] = useState<JazzRegion>(readInitialJazzRegion);
   const [regionFiltersContainer, setRegionFiltersContainer] = useState<HTMLDivElement | null>(null);
-  const JazzSection = region === 'japan' ? JapaneseJazzSection : AmericanJazzSection;
+  const JazzSection = JAZZ_SECTIONS[region];
 
   useEffect(() => {
     const handlePopState = () => {
@@ -47,7 +50,7 @@ const TimelinePage = ({ isActive, filtersContainer, headerContainer }: TimelineP
       return;
     }
     url.searchParams.set('country', region);
-    if (region === 'america') {
+    if (region !== 'japan') {
       for (const key of TIMELINE_QUERY_KEYS) {
         url.searchParams.delete(key);
       }

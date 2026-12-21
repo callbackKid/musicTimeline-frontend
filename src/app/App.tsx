@@ -220,7 +220,7 @@ const App = () => {
 
               {activeTab === 'jazz' && (
                 <Text variant="title" level={1} className={styles.srOnly}>
-                  Japanese Jazz Timeline
+                  Jazz Timeline
                 </Text>
               )}
 

@@ -10,7 +10,8 @@ import {
   getWorkTimelineDateLabel,
   workBelongsToMovement,
 } from '@/entities/academic-movements';
-import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
+import DirectLinkControls from '@/shared/ui/DirectLinkControls';
 
 import type { GroupedComposerSection } from '../model/types';
 

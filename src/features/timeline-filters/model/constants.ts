@@ -50,12 +50,13 @@ export const ERA_PRESETS: readonly {
   start: number;
   end: number;
 }[] = [
-  { id: 'all', label: 'All (1955–86)', start: MIN_YEAR, end: MAX_YEAR },
+  { id: 'all', label: 'All (1955–2018)', start: MIN_YEAR, end: MAX_YEAR },
   { id: 'fifties', label: 'Postwar 50s', start: 1955, end: 1959 },
   { id: 'sixties', label: '60s Bop & Modal', start: 1960, end: 1969 },
   { id: 'early70s', label: '70–75 Golden Era', start: 1970, end: 1975 },
   { id: 'late70s', label: '76–81 Fusion Wave', start: 1976, end: 1981 },
-  { id: 'eighties', label: '82–86', start: 1982, end: MAX_YEAR },
+  { id: 'eighties', label: '82–86', start: 1982, end: 1986 },
+  { id: 'later', label: '1995–2018', start: 1995, end: MAX_YEAR },
 ];
 
 export const DEFAULT_FILTERS: FilterState = {

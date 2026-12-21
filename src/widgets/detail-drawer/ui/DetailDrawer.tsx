@@ -11,7 +11,8 @@ import {
   type TimelineAlbumEntry,
 } from '@/entities/music';
 import { joinClasses } from '@/shared/lib/joinClasses';
-import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
+import DirectLinkControls from '@/shared/ui/DirectLinkControls';
 
 import styles from './DetailDrawer.module.css';
 
@@ -64,7 +65,7 @@ const DetailDrawer = ({
     .filter((item): item is Artist => Boolean(item));
 
   let lifespan = '';
-  if (artist !== null) {
+  if (artist !== null && artist.born !== null) {
     const startLabel = artist.isEnsemble === true ? 'Formed' : 'Born';
     lifespan =
       artist.died !== null ? `${artist.born} – ${artist.died}` : `${startLabel} ${artist.born}`;
@@ -161,7 +162,8 @@ const DetailDrawer = ({
                     {artist.artistName}
                   </Text>
                   <Text variant="mono" paragraph className={styles.lifespan}>
-                    {artist.nationality} · {lifespan}
+                    {artist.nationality}
+                    {lifespan.length > 0 && ` · ${lifespan}`}
                   </Text>
                 </Flex>
                 <AppButton variant="ghost" size="small" onClick={() => onFilterByArtist(artist.id)}>

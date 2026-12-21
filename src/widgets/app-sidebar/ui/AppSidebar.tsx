@@ -25,7 +25,7 @@ type AppSidebarProps = {
 
 const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
   { id: 'academic', label: 'Academic', period: ACADEMIC_PERIOD },
-  { id: 'jazz', label: 'Jazz', period: 'Japan · USA' },
+  { id: 'jazz', label: 'Jazz', period: 'Japan · USA · World' },
 ];
 
 const FOCUSABLE_SELECTOR = 'a[href], button, input, select, textarea, [tabindex]';

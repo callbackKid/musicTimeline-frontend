@@ -1,6 +1,7 @@
 import {
   ALL_GENRES,
   ALL_INSTRUMENTS,
+  ALL_YEARS,
   type Artist,
   type Genre,
   GENRE_META,
@@ -81,7 +82,7 @@ export const filterAlbumEntries = (
 export const getVisibleYears = (yearStart: number, yearEnd: number): number[] => {
   const start = Math.min(yearStart, yearEnd);
   const end = Math.max(yearStart, yearEnd);
-  return Array.from({ length: end - start + 1 }, (_item, index) => start + index);
+  return ALL_YEARS.filter((year) => year >= start && year <= end);
 };
 
 export const groupEntriesByYear = (
@@ -220,8 +221,13 @@ export const buildSwimlanes = (
       return Array.from(byArtist.values())
         .map(({ artist, list }) => {
           const startLabel = artist.isEnsemble === true ? 'est.' : 'b.';
-          const lifespan =
-            artist.died !== null ? `${artist.born}–${artist.died}` : `${startLabel} ${artist.born}`;
+          let lifespan = '';
+          if (artist.born !== null) {
+            lifespan =
+              artist.died !== null
+                ? `${artist.born}–${artist.died}`
+                : `${startLabel} ${artist.born}`;
+          }
           const instrumentsText = artist.instruments
             .map((instrument) => INSTRUMENT_LABELS[instrument])
             .join(', ');
@@ -229,7 +235,7 @@ export const buildSwimlanes = (
           return finalizeSwimlane(artist.id, artist.artistName, list, {
             artist,
             ...(primaryGenre !== undefined ? { accentColor: GENRE_META[primaryGenre].color } : {}),
-            subtitle: `${instrumentsText} · ${lifespan}`,
+            subtitle: artist.born === null ? instrumentsText : `${instrumentsText} · ${lifespan}`,
           });
         })
         .sort((a, b) => {

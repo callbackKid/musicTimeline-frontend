@@ -83,6 +83,16 @@ export const AMERICAN_JAZZ_STYLE_LANE: Record<AmericanJazzStyleId, AmericanJazzB
   'free-funk': 'groove',
   'free-jazz': 'avant',
   aacm: 'avant',
+  soul: 'groove',
+  'third-stream': 'cool',
+  modal: 'cool',
+  'avant-garde': 'avant',
+  'post-bop': 'modern',
+  'spiritual-jazz': 'avant',
+  'jazz-funk': 'groove',
+  'jazz-rock': 'groove',
+  ambient: 'cool',
+  'jazz-hop': 'groove',
 };
 
 export const AMERICAN_JAZZ_EDGES: readonly AmericanJazzEdge[] = [
@@ -271,5 +281,55 @@ export const AMERICAN_JAZZ_EDGES: readonly AmericanJazzEdge[] = [
     to: 'jazz-today',
     kind: 'overlap',
     label: 'Creative composition and downtown avant-garde',
+  },
+  { from: 'blues', to: 'soul', kind: 'overlap', label: 'Gospel phrasing over rhythm and blues' },
+  {
+    from: 'progressive-jazz',
+    to: 'third-stream',
+    kind: 'lineage',
+    label: 'Written counterpoint in jazz ensembles',
+  },
+  { from: 'cool', to: 'modal', kind: 'lineage', label: 'Extended improvisation on scales' },
+  {
+    from: 'progressive-jazz',
+    to: 'avant-garde',
+    kind: 'lineage',
+    label: 'Experimental approaches to form and orchestration',
+  },
+  {
+    from: 'hard-bop',
+    to: 'post-bop',
+    kind: 'lineage',
+    label: 'Flexible forms and interplay in the rhythm section',
+  },
+  {
+    from: 'modal',
+    to: 'spiritual-jazz',
+    kind: 'lineage',
+    label: 'Modal improvisation and devotional themes',
+  },
+  {
+    from: 'funk',
+    to: 'jazz-funk',
+    kind: 'lineage',
+    label: 'Funk rhythm sections in improvised music',
+  },
+  {
+    from: 'fusion',
+    to: 'jazz-rock',
+    kind: 'overlap',
+    label: 'Rock rhythm and electric instrumentation',
+  },
+  {
+    from: 'third-stream',
+    to: 'ambient',
+    kind: 'overlap',
+    label: 'Composed textures and improvised lines',
+  },
+  {
+    from: 'jazz-funk',
+    to: 'jazz-hop',
+    kind: 'lineage',
+    label: 'Sampled jazz and programmed drums',
   },
 ];

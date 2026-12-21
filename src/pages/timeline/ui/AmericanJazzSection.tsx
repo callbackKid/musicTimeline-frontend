@@ -1,4 +1,5 @@
 import { Flex } from 'antd';
+import { lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 
 import { AppButton, Text } from '@/shared/ui';
@@ -6,9 +7,10 @@ import { AppButton, Text } from '@/shared/ui';
 import { useAmericanJazzState } from '../model/useAmericanJazzState';
 import AmericanJazzBranchGraph from './AmericanJazzBranchGraph';
 import AmericanJazzCriteriaBar from './AmericanJazzCriteriaBar';
-import AmericanJazzDetailDrawer from './AmericanJazzDetailDrawer';
 
 import styles from './TimelinePage.module.css';
+
+const AmericanJazzDetailDrawer = lazy(() => import('./AmericanJazzDetailDrawer'));
 
 type AmericanJazzSectionProps = {
   filtersContainer: HTMLElement | null;
@@ -24,6 +26,7 @@ const AmericanJazzSection = ({ filtersContainer, headerContainer }: AmericanJazz
     selectedStyleIds,
     handleToggleStyle,
     handleClearStyles,
+    hasOpenedDrawer,
     selectedMusician,
     highlightedRecordingId,
     filteredMusicians,
@@ -90,12 +93,16 @@ const AmericanJazzSection = ({ filtersContainer, headerContainer }: AmericanJazz
         />
       )}
 
-      <AmericanJazzDetailDrawer
-        musician={selectedMusician}
-        highlightedRecordingId={highlightedRecordingId}
-        onClose={handleCloseDrawer}
-        onFilterByStyle={handleFilterByStyle}
-      />
+      {hasOpenedDrawer && (
+        <Suspense fallback={<span role="status">Loading recording details…</span>}>
+          <AmericanJazzDetailDrawer
+            musician={selectedMusician}
+            highlightedRecordingId={highlightedRecordingId}
+            onClose={handleCloseDrawer}
+            onFilterByStyle={handleFilterByStyle}
+          />
+        </Suspense>
+      )}
     </>
   );
 };

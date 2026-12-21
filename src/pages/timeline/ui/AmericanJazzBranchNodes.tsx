@@ -91,7 +91,11 @@ const AmericanJazzBranchNodes = ({
                   aria-expanded={
                     musicianNode.recordings.length > 0 ? musicianNode.isExpanded : undefined
                   }
-                  data-tooltip={`${musicianNode.musician.name} · ${musicianNode.recordings.length} recordings — Click to ${musicianNode.isExpanded ? 'collapse' : 'branch recordings'}`}
+                  data-tooltip={
+                    musicianNode.recordings.length === 0
+                      ? `Inspect ${musicianNode.musician.name}`
+                      : `${musicianNode.musician.name} · ${musicianNode.recordings.length} recordings — Click to ${musicianNode.isExpanded ? 'collapse' : 'branch recordings'}`
+                  }
                 >
                   <span
                     className={styles.musicianDot}

@@ -20,6 +20,9 @@ type AmericanJazzDetailDrawerProps = {
 };
 
 const formatLifespan = ({ born, died, isEnsemble }: AmericanJazzMusician): string => {
+  if (born === null) {
+    return 'Dates unknown';
+  }
   if (died !== null) {
     return `${born}–${died}`;
   }

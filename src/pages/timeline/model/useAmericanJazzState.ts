@@ -12,6 +12,8 @@ import {
 export const useAmericanJazzState = () => {
   const [search, setSearch] = useState('');
   const [selectedStyleIds, setSelectedStyleIds] = useState<AmericanJazzStyleId[]>([]);
+  // Keep the drawer mounted after first use so it can restore focus on close.
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const [selectedMusician, setSelectedMusician] = useState<AmericanJazzMusician | null>(null);
   const [highlightedRecordingId, setHighlightedRecordingId] = useState<string | null>(null);
 
@@ -61,6 +63,7 @@ export const useAmericanJazzState = () => {
 
   const handleSelectMusician = useCallback(
     (musician: AmericanJazzMusician, recordingId: string | null = null) => {
+      setHasOpenedDrawer(true);
       setSelectedMusician(musician);
       setHighlightedRecordingId(recordingId);
     },
@@ -86,6 +89,7 @@ export const useAmericanJazzState = () => {
     selectedStyleIds,
     handleToggleStyle,
     handleClearStyles,
+    hasOpenedDrawer,
     selectedMusician,
     highlightedRecordingId,
     filteredMusicians,

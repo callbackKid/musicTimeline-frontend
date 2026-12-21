@@ -11,7 +11,8 @@ import {
   getWorkTimelineDateLabel,
 } from '@/entities/academic-movements';
 import { joinClasses } from '@/shared/lib/joinClasses';
-import { AppButton, DirectLinkControls, Text } from '@/shared/ui';
+import { AppButton, Text } from '@/shared/ui';
+import DirectLinkControls from '@/shared/ui/DirectLinkControls';
 
 import AcademicHistoricalConnections from './AcademicHistoricalConnections';
 import AcademicWorkPermalink from './AcademicWorkPermalink';

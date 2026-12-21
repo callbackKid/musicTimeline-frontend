@@ -1,18 +1,18 @@
 .regionTabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 10px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.regionBtn {
+.regionTabs .regionBtn {
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 6px 8px;
+  padding: 6px 4px;
 }
 
 .regionTabs .regionBtnActive {

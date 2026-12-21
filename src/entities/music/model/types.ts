@@ -21,7 +21,7 @@ export type Album = {
 export type Artist = {
   id: string;
   artistName: string;
-  born: number;
+  born: number | null;
   isEnsemble?: boolean;
   died: number | null;
   nationality: string;

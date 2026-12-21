@@ -190,7 +190,7 @@ const JapaneseJazzSection = ({ filtersContainer, headerContainer }: JapaneseJazz
               Japanese Jazz Timeline
             </Text>
             <Text variant="mono" className={styles.americaHeaderPeriod}>
-              1955–1986
+              1955–2018
             </Text>
           </Flex>,
           headerContainer

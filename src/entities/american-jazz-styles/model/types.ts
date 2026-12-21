@@ -24,6 +24,16 @@ export const AMERICAN_JAZZ_STYLE_IDS = [
   'fusion',
   'free-funk',
   'jazz-today',
+  'soul',
+  'third-stream',
+  'modal',
+  'avant-garde',
+  'post-bop',
+  'spiritual-jazz',
+  'jazz-funk',
+  'jazz-rock',
+  'ambient',
+  'jazz-hop',
 ] as const;
 
 export type AmericanJazzStyleId = (typeof AMERICAN_JAZZ_STYLE_IDS)[number];
@@ -75,7 +85,7 @@ export type AmericanJazzRecording = {
 export type AmericanJazzMusician = {
   id: string;
   name: string;
-  born: number;
+  born: number | null;
   isEnsemble?: boolean;
   died: number | null;
   instruments: string[];

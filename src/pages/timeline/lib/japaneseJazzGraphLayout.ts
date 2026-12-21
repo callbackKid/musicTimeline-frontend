@@ -85,6 +85,14 @@ const GENRE_LANE: Record<Genre, JapanBranchLaneId> = {
   'spiritual jazz': 'avant',
   'jazz-funk': 'groove',
   fusion: 'groove',
+  'bossa nova': 'cool-modal',
+  'soul jazz': 'groove',
+  'avant-garde jazz': 'avant',
+  'jazz-rock': 'groove',
+  'contemporary jazz': 'bop',
+  funk: 'groove',
+  'city pop': 'groove',
+  'jazz hop': 'groove',
 };
 
 const GENRE_START_YEAR: Record<Genre, number> = {
@@ -98,6 +106,14 @@ const GENRE_START_YEAR: Record<Genre, number> = {
   'spiritual jazz': 1969,
   'jazz-funk': 1970,
   fusion: 1973,
+  'bossa nova': 1962,
+  'soul jazz': 1967,
+  'avant-garde jazz': 1968,
+  'jazz-rock': 1969,
+  'contemporary jazz': 1975,
+  funk: 1970,
+  'city pop': 1977,
+  'jazz hop': 1995,
 };
 
 const JAPAN_GENRE_EDGES: ReadonlyArray<{
@@ -117,6 +133,14 @@ const JAPAN_GENRE_EDGES: ReadonlyArray<{
   { from: 'hard bop', to: 'jazz-funk', kind: 'lineage' },
   { from: 'jazz-funk', to: 'fusion', kind: 'lineage' },
   { from: 'modal', to: 'fusion', kind: 'overlap' },
+  { from: 'cool', to: 'bossa nova', kind: 'overlap' },
+  { from: 'hard bop', to: 'soul jazz', kind: 'lineage' },
+  { from: 'free jazz', to: 'avant-garde jazz', kind: 'lineage' },
+  { from: 'post-bop', to: 'jazz-rock', kind: 'lineage' },
+  { from: 'post-bop', to: 'contemporary jazz', kind: 'overlap' },
+  { from: 'soul jazz', to: 'funk', kind: 'lineage' },
+  { from: 'fusion', to: 'city pop', kind: 'overlap' },
+  { from: 'jazz-funk', to: 'jazz hop', kind: 'lineage' },
 ];
 
 export type JapanAxisMark = {

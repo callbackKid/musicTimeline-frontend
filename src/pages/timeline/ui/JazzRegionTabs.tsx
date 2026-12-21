@@ -3,7 +3,7 @@ import { AppButton, Text } from '@/shared/ui';
 
 import styles from './JazzRegionTabs.module.css';
 
-export type JazzRegion = 'japan' | 'america';
+export type JazzRegion = 'japan' | 'america' | 'world';
 
 type JazzRegionTabsProps = {
   region: JazzRegion;
@@ -11,8 +11,9 @@ type JazzRegionTabsProps = {
 };
 
 const REGION_ITEMS: ReadonlyArray<{ id: JazzRegion; label: string; period: string }> = [
-  { id: 'japan', label: 'Japan', period: '1955–1986' },
+  { id: 'japan', label: 'Japan', period: '1955–2018' },
   { id: 'america', label: 'America', period: '1895–2026' },
+  { id: 'world', label: 'World', period: 'By country' },
 ];
 
 const JazzRegionTabs = ({ region, onRegionChange }: JazzRegionTabsProps) => (
