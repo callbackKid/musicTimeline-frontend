@@ -4494,6 +4494,7 @@ export const americanJazzMusicians: readonly AmericanJazzMusician[] = [
         styleId: 'aacm',
         relatedStyleIds: ['free-jazz'],
         label: 'Delmark',
+        youtubeUrl: 'https://www.youtube.com/watch?v=aEk-VtMILUw',
       },
     ],
   },
