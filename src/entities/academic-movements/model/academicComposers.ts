@@ -2242,6 +2242,32 @@ export const academicComposers: readonly AcademicComposer[] = [
     ],
   },
   {
+    id: 'othmar-schoeck',
+    name: 'Othmar Schoeck',
+    born: 1886,
+    died: 1957,
+    nationality: 'Swiss',
+    country: 'Switzerland',
+    primaryMovementId: 'late-romanticism',
+    movementIds: ['late-romanticism', 'expressionism'],
+    eras: ['interwar-mid-century'],
+    summary:
+      'Leading Swiss composer of song cycles, operas, and chamber music whose late-Romantic lyricism darkened into stark expressionist chromaticism in the 1920s.',
+    works: [
+      {
+        id: 'schoeck-string-quartet-2',
+        title: 'String Quartet No. 2 in C major, Op. 37',
+        year: 1923,
+        movementId: 'late-romanticism',
+        relatedMovementIds: ['expressionism'],
+        leadInstrument: 'String quartet',
+        genre: 'String quartet',
+        note: 'Spans taut expressionist chromaticism and dark, intensely lyrical late-Romantic counterpoint.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=Pfu3v6wvp_8',
+      },
+    ],
+  },
+  {
     id: 'heitor-villa-lobos',
     name: 'Heitor Villa-Lobos',
     born: 1887,
@@ -5842,7 +5868,7 @@ export const academicComposers: readonly AcademicComposer[] = [
         genre: 'Piano sonata',
         note: 'Composed in 1950–52.',
         reference: 'Griffiths, Modern Music and After, ex. 13',
-        youtubeUrl: 'https://www.youtube.com/watch?v=56meCHqk3XY',
+        youtubeUrl: 'https://www.youtube.com/watch?v=0OE7UmKmix0',
         spotifyUrl: 'https://open.spotify.com/album/4NtvS1s4mvXHFVRfsVBqy4',
       },
       {
