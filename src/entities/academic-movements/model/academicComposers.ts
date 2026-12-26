@@ -6560,6 +6560,17 @@ export const academicComposers: readonly AcademicComposer[] = [
         youtubeUrl: 'https://www.youtube.com/watch?v=OptW3PfIv40',
       },
       {
+        id: 'schnittke-sketches',
+        title: 'Sketches',
+        year: 1985,
+        movementId: 'musical-collage-and-polystylism',
+        relatedMovementIds: ['postwar-soviet-modernism'],
+        leadInstrument: 'Orchestra',
+        genre: 'Ballet',
+        note: 'This one-act ballet combines six movements from the Gogol Suite with seven new pieces and a march that opens and closes the work.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=h4rKh2JvC-I',
+      },
+      {
         id: 'schnittke-string-trio',
         title: 'String Trio',
         year: 1985,
