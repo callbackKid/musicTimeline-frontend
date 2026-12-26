@@ -4716,6 +4716,15 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Close artistic confidant of Shostakovich whose vast symphonic, quartet, and operatic catalog channels Polish, Jewish, and Soviet memory.',
     works: [
       {
+        id: 'weinberg-piano-sonata-5',
+        title: 'Piano Sonata No. 5 in A minor, Op. 58',
+        year: 1956,
+        movementId: 'soviet-classical-music',
+        leadInstrument: 'Piano',
+        genre: 'Piano sonata',
+        youtubeUrl: 'https://www.youtube.com/watch?v=7Yi1OWemc8M',
+      },
+      {
         id: 'weinberg-symphony-4',
         title: 'Symphony No. 4 in A minor, Op. 61',
         year: 1957,
@@ -6056,6 +6065,17 @@ export const academicComposers: readonly AcademicComposer[] = [
         year: 1968,
         movementId: 'musical-collage-and-polystylism',
         leadInstrument: 'Voices, instruments and tape',
+      },
+      {
+        id: 'pousseur-la-rose-des-voix',
+        title: 'La Rose des Voix',
+        year: 1982,
+        movementId: 'musical-collage-and-polystylism',
+        relatedMovementIds: ['postwar-serialism'],
+        leadInstrument: 'Voices and chamber ensemble',
+        genre: 'Vocal chamber work',
+        note: 'Sets texts by Michel Butor across interlocking harmonic networks and vocal ensembles.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=c955m0x4cG0',
       },
     ],
   },
