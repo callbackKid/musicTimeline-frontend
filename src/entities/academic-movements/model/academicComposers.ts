@@ -3440,11 +3440,22 @@ export const academicComposers: readonly AcademicComposer[] = [
     nationality: 'Austrian-American',
     country: 'Austria',
     primaryMovementId: 'new-objectivity',
-    movementIds: ['new-objectivity', 'twelve-tone-composition'],
+    movementIds: ['new-objectivity', 'expressionism', 'twelve-tone-composition'],
     eras: ['interwar-mid-century'],
     summary:
       'Krenek’s stage works ranged from the topical opera Jonny spielt auf to twelve-tone opera. His career links interwar musical theatre with serial composition.',
     works: [
+      {
+        id: 'krenek-symphony-3',
+        title: 'Symphony No. 3, Op. 16',
+        year: 1922,
+        movementId: 'expressionism',
+        relatedMovementIds: ['new-objectivity'],
+        leadInstrument: 'Orchestra',
+        genre: 'Symphony',
+        note: 'Turbulent, freely atonal early symphony written at age twenty-two during Krenek’s Weimar expressionist period.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=UJR--obdijo',
+      },
       {
         id: 'krenek-jonny-spielt-auf',
         title: 'Jonny spielt auf',
@@ -4613,6 +4624,16 @@ export const academicComposers: readonly AcademicComposer[] = [
     summary:
       'Uncompromising voice of stark dynamic extremes, pounding clusters, and unusual chamber instrumentations.',
     works: [
+      {
+        id: 'ustvolskaya-symphony-1',
+        title: 'Symphony No. 1',
+        year: 1955,
+        movementId: 'postwar-soviet-modernism',
+        leadInstrument: 'Two boys’ voices and orchestra',
+        genre: 'Symphony',
+        note: 'Sets Italian poems by Gianni Rodari for two trebles and large orchestra in stark, austere contrapuntal lines.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=ZzRV226uV1E',
+      },
       {
         id: 'ustvolskaya-dies-irae',
         title: 'Composition No. 2, "Dies irae"',

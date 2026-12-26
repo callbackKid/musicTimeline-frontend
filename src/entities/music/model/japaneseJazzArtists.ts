@@ -792,6 +792,16 @@ export const japaneseJazzArtists: readonly Artist[] = [
         label: 'Three Blind Mice',
         youtubeUrl: 'https://www.youtube.com/watch?v=g0eD_IRkjIs',
       },
+      {
+        id: 'isao-suzuki-nows-the-time',
+        title: 'Now’s The Time',
+        creditedAs:
+          'Isao Suzuki & Sunao Wada with The Tsuyoshi Yamamoto Trio, George Otsuka Quintet +2',
+        year: 1974,
+        genres: ['hard bop', 'modal'],
+        label: 'Three Blind Mice',
+        youtubeUrl: 'https://www.youtube.com/watch?v=tkuQl6g9zlk',
+      },
     ],
   },
   {
