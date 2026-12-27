@@ -11,10 +11,10 @@ import {
   useState,
 } from 'react';
 
+import type { AdditionArchive } from '@/pages/new-additions';
 import { TimelinePage } from '@/pages/timeline';
 import { ACADEMIC_PERIOD } from '@/shared/lib/academicPeriod';
-import { isAcademicDetailPath, TIMELINE_QUERY_KEYS } from '@/shared/lib/archivePaths';
-import { load, save } from '@/shared/lib/storage';
+import { save } from '@/shared/lib/storage';
 import { toggleTheme, useTheme } from '@/shared/lib/theme';
 import { isMobileViewport, useIsMobileViewport } from '@/shared/lib/useIsMobileViewport';
 import { AppButton, Text, TooltipLayer } from '@/shared/ui';
@@ -32,75 +32,25 @@ import {
 } from '@/widgets/app-sidebar';
 
 import { applyThemeCssVars, getAntdTheme } from './antdTheme';
+import {
+  getArchiveUrl,
+  readInitialSidebarExpanded,
+  readInitialTab,
+  SIDEBAR_STORAGE_KEY,
+} from './archiveNavigation';
 import ErrorBoundary from './ErrorBoundary';
 
 import styles from './App.module.css';
-
-const SIDEBAR_STORAGE_KEY = 'music-timeline:sidebar-open';
-const ACADEMIC_QUERY_PREFIX = 'academic-';
 
 const AcademicMusicPage = lazy(async () => {
   const { AcademicMusicPage } = await import('@/pages/academic-music');
   return { default: AcademicMusicPage };
 });
 
-const hasJazzFilters = (params: URLSearchParams): boolean =>
-  TIMELINE_QUERY_KEYS.some((key) => params.has(key));
-
-const readInitialTab = (): ArchiveTab => {
-  if (isAcademicDetailPath(window.location.pathname)) {
-    return 'academic';
-  }
-  const params = new URLSearchParams(window.location.search);
-  const tab = params.get('tab');
-  if (tab === 'jazz' || tab === 'academic') {
-    return tab;
-  }
-  // Older shared jazz links contain filter parameters without a tab parameter.
-  if (Array.from(params.keys()).some((key) => key.startsWith(ACADEMIC_QUERY_PREFIX))) {
-    return 'academic';
-  }
-  return hasJazzFilters(params) ? 'jazz' : 'academic';
-};
-
-const getArchiveUrl = (tab: ArchiveTab, academicPath?: string): URL => {
-  const url = new URL(window.location.href);
-  if (tab === 'jazz') {
-    if (isAcademicDetailPath(url.pathname)) {
-      url.pathname = '/';
-    }
-    for (const key of Array.from(url.searchParams.keys())) {
-      if (key.startsWith(ACADEMIC_QUERY_PREFIX)) {
-        url.searchParams.delete(key);
-      }
-    }
-    url.searchParams.set('tab', tab);
-  } else {
-    if (academicPath !== undefined) {
-      url.pathname = academicPath;
-    }
-    for (const key of TIMELINE_QUERY_KEYS) {
-      url.searchParams.delete(key);
-    }
-    url.searchParams.delete('country');
-    url.searchParams.delete('tab');
-  }
-  return url;
-};
-
-const readInitialSidebarExpanded = (): boolean => {
-  if (isMobileViewport()) {
-    return false;
-  }
-  const stored = load(SIDEBAR_STORAGE_KEY);
-  if (stored === 'false') {
-    return false;
-  }
-  if (stored === 'true') {
-    return true;
-  }
-  return true;
-};
+const NewAdditionsPage = lazy(async () => {
+  const { NewAdditionsPage } = await import('@/pages/new-additions');
+  return { default: NewAdditionsPage };
+});
 
 const App = () => {
   const theme = useTheme();
@@ -113,6 +63,7 @@ const App = () => {
   const [historyRevisions, setHistoryRevisions] = useState<Record<ArchiveTab, number>>({
     academic: 0,
     jazz: 0,
+    new: 0,
   });
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(readInitialSidebarExpanded);
   const isSidebarModal = isMobile && isSidebarExpanded;
@@ -121,6 +72,7 @@ const App = () => {
   const [academicFiltersContainer, setAcademicFiltersContainer] = useState<HTMLDivElement | null>(
     null
   );
+  const [newFiltersContainer, setNewFiltersContainer] = useState<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
     applyThemeCssVars(theme);
@@ -163,6 +115,20 @@ const App = () => {
       }
     },
     [activeTab, showTab]
+  );
+
+  const handleOpenAdditionArchive = useCallback(
+    (archive: AdditionArchive) => {
+      if (archive === 'academic') {
+        handleTabChange('academic');
+        return;
+      }
+      const country = archive === 'american-jazz' ? 'america' : 'japan';
+      window.history.pushState(null, '', getArchiveUrl('jazz', undefined, country));
+      setHistoryRevisions((previous) => ({ ...previous, jazz: previous.jazz + 1 }));
+      showTab('jazz');
+    },
+    [handleTabChange, showTab]
   );
 
   const setSidebarOpen = useCallback((nextOpen: boolean) => {
@@ -232,6 +198,17 @@ const App = () => {
                 </Flex>
               )}
 
+              {activeTab === 'new' && (
+                <Flex align="baseline" gap={10} className={styles.academicTitleGroup}>
+                  <Text variant="title" level={1} className={styles.title}>
+                    New Additions
+                  </Text>
+                  <Text variant="mono" className={styles.periodTag}>
+                    Artists · Albums · Works
+                  </Text>
+                </Flex>
+              )}
+
               <AppButton
                 className={styles.themeBtn}
                 onClick={toggleTheme}
@@ -259,6 +236,7 @@ const App = () => {
             >
               <div ref={setJazzFiltersContainer} hidden={activeTab !== 'jazz'} />
               <div ref={setAcademicFiltersContainer} hidden={activeTab !== 'academic'} />
+              <div ref={setNewFiltersContainer} hidden={activeTab !== 'new'} />
             </AppSidebar>
 
             <div className={styles.archiveContent} inert={isSidebarModal}>
@@ -303,6 +281,33 @@ const App = () => {
                         <AcademicMusicPage
                           key={historyRevisions.academic}
                           filtersContainer={academicFiltersContainer}
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </Activity>
+                )}
+              </section>
+              <section
+                className={styles.archivePanel}
+                id={getArchivePanelId('new')}
+                role="tabpanel"
+                aria-labelledby={getArchiveTabId('new')}
+                hidden={activeTab !== 'new'}
+              >
+                {visitedTabs.has('new') && (
+                  <Activity mode={activeTab === 'new' ? 'visible' : 'hidden'}>
+                    <ErrorBoundary sectionName="New Additions">
+                      <Suspense
+                        fallback={
+                          <Flex justify="center" role="status">
+                            <Text paragraph>Loading New Additions…</Text>
+                          </Flex>
+                        }
+                      >
+                        <NewAdditionsPage
+                          key={historyRevisions.new}
+                          filtersContainer={newFiltersContainer}
+                          onOpenArchive={handleOpenAdditionArchive}
                         />
                       </Suspense>
                     </ErrorBoundary>

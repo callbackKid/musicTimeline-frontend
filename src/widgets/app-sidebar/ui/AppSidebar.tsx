@@ -7,7 +7,7 @@ import { AppButton, Text } from '@/shared/ui';
 
 import styles from './AppSidebar.module.css';
 
-export type ArchiveTab = 'jazz' | 'academic';
+export type ArchiveTab = 'jazz' | 'academic' | 'new';
 
 export const getArchiveTabId = (tab: ArchiveTab): string => `archive-tab-${tab}`;
 
@@ -26,6 +26,7 @@ type AppSidebarProps = {
 const TAB_ITEMS: { id: ArchiveTab; label: string; period: string }[] = [
   { id: 'academic', label: 'Academic', period: ACADEMIC_PERIOD },
   { id: 'jazz', label: 'Jazz', period: 'Japan · USA · World' },
+  { id: 'new', label: 'New', period: 'Latest additions' },
 ];
 
 const FOCUSABLE_SELECTOR = 'a[href], button, input, select, textarea, [tabindex]';
@@ -94,22 +95,28 @@ const AppSidebar = ({
   }, [isModal, onClose]);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    let nextTab: ArchiveTab;
+    const currentIndex = TAB_ITEMS.findIndex((item) => item.id === activeTab);
+    let nextTab: ArchiveTab | undefined;
     switch (event.key) {
       case 'ArrowLeft':
+        nextTab = TAB_ITEMS[(currentIndex - 1 + TAB_ITEMS.length) % TAB_ITEMS.length]?.id;
+        break;
       case 'ArrowRight':
-        nextTab = activeTab === 'jazz' ? 'academic' : 'jazz';
+        nextTab = TAB_ITEMS[(currentIndex + 1) % TAB_ITEMS.length]?.id;
         break;
       case 'Home':
-        nextTab = 'academic';
+        nextTab = TAB_ITEMS[0]?.id;
         break;
       case 'End':
-        nextTab = 'jazz';
+        nextTab = TAB_ITEMS[TAB_ITEMS.length - 1]?.id;
         break;
       default:
         return;
     }
 
+    if (nextTab === undefined) {
+      return;
+    }
     event.preventDefault();
     onTabChange(nextTab);
     document.getElementById(getArchiveTabId(nextTab))?.focus();
