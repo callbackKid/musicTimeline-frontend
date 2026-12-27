@@ -3031,6 +3031,33 @@ export const academicComposers: readonly AcademicComposer[] = [
     ],
   },
   {
+    id: 'roberto-gerhard',
+    name: 'Roberto Gerhard',
+    born: 1896,
+    died: 1970,
+    nationality: 'Catalan-British',
+    country: 'Spain',
+    primaryMovementId: 'twelve-tone-composition',
+    movementIds: ['twelve-tone-composition', 'postwar-avant-garde'],
+    eras: ['interwar-mid-century', 'postwar-avant-garde'],
+    summary:
+      'Catalan Schoenberg pupil who settled in Cambridge after the Spanish Civil War, fusing combinatorial twelve-tone craft with explosive postwar orchestral color and early tape electronics.',
+    works: [
+      {
+        id: 'gerhard-symphony-4-new-york',
+        title: 'Symphony No. 4 ("New York")',
+        year: 1967,
+        dateLabel: '1966–1967',
+        movementId: 'postwar-avant-garde',
+        relatedMovementIds: ['twelve-tone-composition'],
+        leadInstrument: 'Orchestra',
+        genre: 'Symphony',
+        note: 'Commissioned for the New York Philharmonic’s 125th anniversary; weaves serial time-scales, Catalan folk fragments, and volatile orchestral constellations.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=wGp-EAhqxGs',
+      },
+    ],
+  },
+  {
     id: 'henry-cowell',
     name: 'Henry Cowell',
     born: 1897,
