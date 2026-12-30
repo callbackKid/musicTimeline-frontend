@@ -1414,6 +1414,15 @@ export const japaneseJazzArtists: readonly Artist[] = [
     relatedArtistIds: ['tsuyoshi-yamamoto', 'ryo-fukui'],
     albums: [
       {
+        id: 'masaru-imada-now',
+        title: 'Now!',
+        creditedAs: 'Masaru Imada Quartet',
+        year: 1970,
+        genres: ['post-bop', 'modal'],
+        label: 'Three Blind Mice',
+        youtubeUrl: 'https://www.youtube.com/watch?v=z2mwCoHZXpU',
+      },
+      {
         id: 'masaru-imada-yokohama-concert',
         title: 'Yokohama Concert',
         creditedAs: 'Masaru Imada Trio + Shigeto Toya',

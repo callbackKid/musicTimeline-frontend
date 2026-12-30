@@ -13,6 +13,7 @@ export const ALL_ACADEMIC_COUNTRIES = [
   'Estonia',
   'Finland',
   'France',
+  'Georgia',
   'Germany',
   'Greece',
   'Hungary',
