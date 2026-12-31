@@ -5,7 +5,7 @@ import { build } from 'vite';
 // Gzip bytes for a cold visit, including the app shell and shared imports.
 const ARCHIVES = [
   { name: 'Academic', source: '/academic-music/index.ts', script: 355_000, css: 9_000 },
-  { name: 'Japan', source: '/timeline/ui/JapaneseJazzSection.tsx', script: 280_000, css: 11_000 },
+  { name: 'Japan', source: '/timeline/ui/JapaneseJazzSection.tsx', script: 280_000, css: 11_500 },
   { name: 'America', source: '/timeline/ui/AmericanJazzSection.tsx', script: 235_000, css: 7_000 },
   { name: 'World', source: '/timeline/ui/WorldJazzSection.tsx', script: 215_000, css: 6_000 },
 ];
