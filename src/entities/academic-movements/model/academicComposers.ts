@@ -4742,6 +4742,16 @@ export const academicComposers: readonly AcademicComposer[] = [
       'Close artistic confidant of Shostakovich whose vast symphonic, quartet, and operatic catalog channels Polish, Jewish, and Soviet memory.',
     works: [
       {
+        id: 'weinberg-string-quartet-5',
+        title: 'String Quartet No. 5 in B-flat major, Op. 27',
+        year: 1945,
+        movementId: 'soviet-classical-music',
+        leadInstrument: 'String quartet',
+        genre: 'String quartet',
+        note: 'Five-movement wartime quartet spanning a hushed Melancholia, biting Humoresque, and elegiac Finale.',
+        youtubeUrl: 'https://www.youtube.com/watch?v=YM9Gk1_ZEMU',
+      },
+      {
         id: 'weinberg-piano-sonata-5',
         title: 'Piano Sonata No. 5 in A minor, Op. 58',
         year: 1956,

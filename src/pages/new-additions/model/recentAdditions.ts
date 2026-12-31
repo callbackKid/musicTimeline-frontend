@@ -53,6 +53,14 @@ export type ResolvedAddition = {
 
 const RECENT_ADDITION_SEEDS: readonly AdditionSeed[] = [
   {
+    id: 'add-weinberg-quartet-5',
+    addedDate: '2026-12-31',
+    archive: 'academic',
+    kind: 'work',
+    composerId: 'mieczyslaw-weinberg',
+    workId: 'weinberg-string-quartet-5',
+  },
+  {
     id: 'add-chargeishvili-symphony',
     addedDate: '2026-12-30',
     archive: 'academic',
